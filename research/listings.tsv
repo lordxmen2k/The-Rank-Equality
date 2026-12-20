@@ -1,0 +1,30 @@
+key|path|first|last|note
+W_curve|code/weierstrass.py|25|36|The curve and its b-invariants
+W_height|code/weierstrass.py|140|170|Height sequence, canonical height with tail bound, pairing
+W_torsion|code/weierstrass.py|191|230|Torsion from the reduction bound and a bounded search
+W_count|code/weierstrass.py|232|254|#E(F_p) by the character sum
+L_dirc|code/lfunction.py|132|173|Dirichlet coefficients from the Euler factors
+L_series|code/lfunction.py|175|209|Completed L-function, L(s) and the tail bound
+L_wps|code/lfunction.py|243|270|The weighted prime sum T_L
+B_local|code/bsd.py|53|85|Local data at the bad primes (semistable)
+B_period|code/bsd.py|123|147|The real period by AGM on g2, g3
+B_rank|code/bsd.py|155|193|Points, saturation and the regulator
+B_analyse|code/bsd.py|199|223|The refined identity and the quotient Sha
+B_selftest|code/bsd.py|234|248|Selftest assertions for 11a1 and 37a1
+BSD_defs|lean/ComparatorChallenges/BSD.lean|24|47|HasMeromorphicContinuation and WeakBSD
+BSD_thm|lean/ComparatorChallenges/BSD.lean|44|57|The statement with its sorry
+BSD_json|lean/ComparatorChallenges/BSD.json|1|8|Comparator configuration
+FF_formula|lean/ComparatorChallenges/FunctionFieldBSD.lean|707|717|Sha and the predicted leading coefficient
+FF_thm|lean/ComparatorChallenges/FunctionFieldBSD.lean|719|749|Full function-field BSD statement
+Tate_thm|lean/ComparatorChallenges/TateDivisorsSurface.lean|325|335|Tate conjecture, rational coefficients
+Tate_thm_int|lean/ComparatorChallenges/TateDivisorsSurface.lean|337|347|Tate conjecture, integral coefficients
+ShaFin_thm|lean/ComparatorChallenges/ShaFiniteness.lean|62|75|Sha finiteness for E/Q
+ShaAV_thm|lean/ComparatorChallenges/ShaAV.lean|117|128|Sha finiteness for abelian varieties
+Weak_imports|lean/OAI/NumberTheory/BSD/WeakBSD.lean|18|28|Module, imports, namespace
+Weak_atlas|lean/OAI/NumberTheory/BSD/WeakBSD.lean|30|48|atlas_coeff
+Weak_lseries|lean/OAI/NumberTheory/BSD/WeakBSD.lean|50|58|lSeries_eq
+Weak_proof|lean/OAI/NumberTheory/BSD/WeakBSD.lean|95|104|The proof of weakBSD
+L_scope|lean/docs/386.md|10|20|Scope of the formalisation
+C_readme|lean/ComparatorChallenges/README.md|1|10|The comparator recipe
+F_law|code/flags.py|120|143|Joint law of two filtrations and its check
+G_gram|code/flags.py|182|192|Gram matrix and independence

@@ -1,0 +1,35 @@
+1	openai/math, README.md, commit 25d68c071b4859f800ddbe07a3d51f37830104d2, github.com/openai/math.
+2	openai/math, history.md, commit 25d68c071b4859f800ddbe07a3d51f37830104d2.
+3	openai/math, pull request #10, “Add December 19 mathematics manuscripts and Lean formalizations”.
+4	openai/math, lean/docs/386.md, scope of the Lean formalization, commit 25d68c071b4859f800ddbe07a3d51f37830104d2.
+5	OpenAI, “On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q”, preprint, 19 December 2026, 896 pp., openai/math.
+6	Joseph Howlett, “OpenAI solves million-dollar math problem, the Birch and Swinnerton-Dyer conjecture”, Scientific American, 20 December 2026.
+7	OpenAI, “Finiteness of Tate–Shafarevich groups of abelian varieties over number fields”, preprint, 19 December 2026, 606 pp., openai/math.
+8	OpenAI, “The Riemann hypothesis for elliptic curves over Q and their symmetric powers”, preprint, 19 December 2026, 988 pp., openai/math.
+9	OpenAI, “The Tate conjecture for divisors in positive characteristic”, preprint, 19 December 2026, 79 pp., openai/math.
+10	openai/math, preprint README for the Birch and Swinnerton-Dyer paper, commit 25d68c071b4859f800ddbe07a3d51f37830104d2.
+11	Andrew Sutherland, “Lean exports of OpenAI’s proofs of weak BSD and related results”, math.mit.edu/~drew/openai-bsd/, page updated 20 December 2026, 13:19 UTC.
+12	Clay Mathematics Institute, “Birch and Swinnerton-Dyer Conjecture”, problem page, accessed 20 December 2026.
+13	Clay Mathematics Institute, “Rules for the Millennium Prize Problems”, revised 26 September 2018.
+14	Clay Mathematics Institute, “Millennium Prize Description and Rules” (PDF).
+15	openai/math, commit 82134501e62799757b9ca899d24403885c3dd1bf, 20 December 2026, 00:31:14 UTC.
+16	openai/math, repository metadata; main branch at commit 25d68c071b4859f800ddbe07a3d51f37830104d2, 20 December 2026, 01:19:36 UTC.
+17	alphaXiv, “On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q”, version 2, accessed 20 December 2026.
+18	openai/math, CONTENTS.md, commit 25d68c071b4859f800ddbe07a3d51f37830104d2.
+19	Andrew Wiles, “The Birch and Swinnerton-Dyer Conjecture”, official problem description, Clay Mathematics Institute.
+20	OpenAI, “Exact Birch–Swinnerton-Dyer Formula from Low Selmer Corank”, preprint, 7 October 2026, 94 pp., openai/math.
+21	openai/math, lean/ComparatorChallenges/BSD.lean, commit 25d68c071b4859f800ddbe07a3d51f37830104d2.
+22	openai/math, lean/OAI/NumberTheory/BSD/WeakBSD.lean, commit 25d68c071b4859f800ddbe07a3d51f37830104d2.
+23	openai/math, lean/ComparatorChallenges/BSD.json, commit 25d68c071b4859f800ddbe07a3d51f37830104d2.
+24	openai/math, lean/ComparatorChallenges/README.md, commit 25d68c071b4859f800ddbe07a3d51f37830104d2.
+25	Wikipedia, “List of mathematical discoveries made with artificial intelligence”, accessed 20 December 2026.
+26	Post-Cutoff, “OpenAI’s BSD rank conjecture proof”, 20 December 2026.
+27	Robert Hart, “OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics”, The Verge, 20 December 2026, 11:59 UTC.
+28	TechPulse Wire, “OpenAI’s 896-page BSD proof: why the $1M prize isn’t won yet”, 20 December 2026.
+29	Hacker News, item 50972208, 20 December 2026.
+30	Clay Mathematics Institute, “Millennium Prize Problems update”, 4 December 2026.
+31	Wikipedia, “Alpöge’s proof of the Riemann hypothesis”, accessed 20 December 2026.
+32	“Math’s metamorphosis: The AI revolution in math”, Science, Breakthrough of the Year, 17 December 2026.
+33	Josef Waples, “Birch and Swinnerton-Dyer Conjecture: OpenAI’s AI Proof Claim Explained”, DataCamp, 20 December 2026.
+34	The Formal Conjectures Authors, FormalConjectures/Millennium/BSD.lean and FormalConjectures/Wikipedia/HasseWeil.lean, commit 6d4b1f31.
+35	leanprover/comparator, github.com/leanprover/comparator.
