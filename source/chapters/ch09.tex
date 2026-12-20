@@ -1,0 +1,194 @@
+\chapter{From points to vanishing (Theorem 1.2)}
+\label{ch:09}
+\chapterlead{This chapter sets out how the paper deduces the vanishing of the first Taylor coefficients of $L(E,s)$ from independent rational points, and it reduces the analytic content of the proof to two height estimates. It states Theorem~1.2, records the chain $2m \le W \le m+Q$ from which $Q \ge m$ follows, and identifies the two places where the arithmetic of the curve enters: the heights of the spaces of sections cut out by vanishing conditions, and the common quotients of pairs of evaluations. It then states the joint law of two filtrations, exhibits its failure for three lines, and describes the exact finite model of that device in the code of the book. The chapter is a map of Part~I of the paper rather than a reproduction of its estimates; the estimates themselves are quoted and are not re-derived here.}
+
+
+\section{The vanishing from points}
+Write $r_{\mathrm{alg}} = \operatorname{rank} E(\mathbb Q)$ and $r_{\mathrm{an}} = \operatorname{ord}_{s=1} L(E,s)$, and expand $L(E,s) = \sum_{j \ge 0} c_j (s-1)^j$ at the centre as in Chapter~1. Theorem~1.2 of the paper \src{5} is the first half of the rank equality:
+
+\emph{If $E(\mathbb Q)$ contains $m$ points independent modulo torsion, then $c_j = 0$ for $0 \le j < m$. Thus $r_{\mathrm{alg}} \le r_{\mathrm{an}}$.}
+
+In the theorem $m$ is a nonnegative integer and independence is always understood modulo torsion. Since $r_{\mathrm{an}} = \min\{j : c_j \ne 0\}$, the conclusion $c_j = 0$ for $0 \le j < m$ is the inequality $m \le r_{\mathrm{an}}$; taking $m = r_{\mathrm{alg}}$ gives $r_{\mathrm{alg}} \le r_{\mathrm{an}}$. The case $r_{\mathrm{alg}} = 0$ is immediate because $L(E,s)$ is holomorphic at $s = 1$, so $r_{\mathrm{an}} \ge 0$. For $m > 0$ we choose $m$ points $P_1, \dots, P_m$ lifting a basis of $E(\mathbb Q)$ modulo torsion; we may take a maximal independent set, since this only strengthens the conclusion.
+
+The rest of the chapter describes the route from $P_1, \dots, P_m$ to the vanishing. The paper's device is not to compute the coefficients $c_j$ from the points. It translates vanishing conditions on spaces of sections, measures how the height of these conditions changes, and compares two different counts of the same total change. Those counts give the lower bound $2m$ and the upper bound $m+Q$ below; the prime sum $Q$ then has to supply at least $m$ units, and its mean tends to $r_{\mathrm{an}}$.
+
+
+\section{The architecture of the proof}
+Let $I$ be a main interval of length $L$ in the coordinate $x = \log s$, and let $W$ denote the total decrease in height that the paper assembles from its array of short intervals and rounds of translation, after dividing by the square of the displacement \src{5}. The array has one row for each short interval of $I$ and one column for each round. Two estimates are proved for the same $W$.
+
+The upper bound compares the flags prescribed on the intervals with the restrictions of one flag on the bundle of sections. Down a column, translating the reference flag on the global sections contributes $m$ in the limit, one unit for each independent direction. Two local conditions can agree modulo a prime; the correction $Q$ records these collapsed local conditions, a sum over prime powers in which a condition shared by two evaluations counts once, and interpolation in the score threshold gives $W \le m+Q$.
+
+The lower bound goes along a row. There we keep an extra copy of each subspace and arrange that the combined height of the copies increases by at most a small error. The extra copy gains height, so the remaining copies must lose at least as much between them. By the calculation that gives $mt^2$ for the translations of a reference flag, each direction contributes one unit after division by $t^2$. The row for a short interval $J \subset I$ contributes $m \int_J f(x)\,dx$ to leading order, where the weight $f$ has average $2/L$ on $I$; summing over the rows gives $m \int_I f = 2m$. Hence, suppressing the error terms,
+\begin{equation}\label{eq:ch09-two-bounds}
+2m \;\le\; W \;\le\; m+Q, \qquad \text{so} \qquad Q \ge 2m - m = m.
+\end{equation}
+The right-hand inequality is the statement that the prime sum must supply one unit per independent direction. This is the whole reduction: what has to be proved is $Q \ge m$, with an error tending to zero.
+
+\begin{findingbox}[Two bounds and one divisor]
+Suppressing the errors, $2m \le W \le m+Q$, so the argument reduces to $Q \ge m$. The lower bound carries two copies of each direction: an extra copy of each subspace, and the height that the canonical pairing assigns to it. The upper bound already pays one copy of each direction through the translation of the reference flag on the global sections. The difference, one unit per direction, is what the local correction $Q$ has to supply.
+\end{findingbox}
+
+
+\section{The chapter map of Part I}
+The six chapters of Part~I of the paper supply the pieces just described, and Table~\ref{tab:ch09-part1} lists them in the order in which the paper uses them \src{5}. Chapters 4 and 5 construct the flags that are compared, Chapter 6 computes the local contributions at a prime, and Chapter 7 proves the two height estimates. Chapter 2 identifies the mean of the prime sum with $r_{\mathrm{an}}$, and Chapter 3 reduces the lower bound to a comparison of heights.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The six chapters of Part~I of the paper and what each supplies to the proof of Theorem~1.2.}
+\label{tab:ch09-part1}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}P{0.30\textwidth}P{0.64\textwidth}@{}}
+\toprule
+Chapter & What it supplies \\
+\midrule
+2\quad The analytic rank as a limit of prime sums & The mean of the weighted prime sum tends to $r_{\mathrm{an}}$; translation by rational points and the recurrence at a good prime. \\
+3\quad Two estimates for the change in height & Reduces the lower bound to a comparison of heights; states the two estimates with their error terms. \\
+4\quad The canonical height and translation of flags & The height pairing and the change of the height of a flag under translation. \\
+5\quad Translated flags on a common space of sections & Places the translated flags in one space, so that the two estimates compare the same objects. \\
+6\quad Comparing translated flags at a prime & The local contributions at a prime: common quotients and the point counts at prime powers. \\
+7\quad The upper bound for the Mordell--Weil rank & The two height estimates, assembled into $2m \le W \le m+Q$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Heights of spaces of sections}
+The plane cubic model of $E$ gives the simplest height calculation in the argument. Let $Q = (x:y:z) \in E(\mathbb Q)$ with $x,y,z$ relatively prime integers. The linear forms vanishing at $Q$ form the plane
+\begin{equation}\label{eq:ch09-WQ}
+W_Q = \{(a,b,c) \in \mathbb Q^3 : ax + by + cz = 0\}.
+\end{equation}
+The space of linear forms on the plane cubic is three-dimensional and evaluation at $Q$ is a nonzero functional, so $\dim W_Q = 2$. Endow $W_Q$ with the restriction of the Euclidean norm on $\mathbb R^3$ and its integral points with the lattice structure $W_Q \cap \mathbb Z^3$. The arithmetic height of the plane is, with the sign convention of the paper \src{5},
+\begin{equation}\label{eq:ch09-WQheight}
+\begin{aligned}
+-\deg W_Q &= \log \operatorname{covol}_{W_Q,\mathbb R}(W_Q \cap \mathbb Z^3) \\
+&= \frac{1}{2} \log(x^2 + y^2 + z^2).
+\end{aligned}
+\end{equation}
+To see the formula, use that $x,y,z$ are coprime: Bézout's identity gives an integer vector $(a_0,b_0,c_0)$ with $a_0x + b_0y + c_0z = 1$. Adjoining this vector to a $\mathbb Z$-basis of $W_Q \cap \mathbb Z^3$ gives a basis of $\mathbb Z^3$, because the quotient $\mathbb Z^3/(W_Q \cap \mathbb Z^3)$ is isomorphic to $\mathbb Z$ by the functional $(a,b,c) \mapsto ax+by+cz$, and the added vector maps to $1$. The resulting parallelepiped has volume one, so the covolume of $W_Q \cap \mathbb Z^3$ in the plane equals the reciprocal of the altitude of $(a_0,b_0,c_0)$ over $W_Q$. That altitude is the distance from the vector to the plane, namely $1/\sqrt{x^2+y^2+z^2}$. Hence the covolume is $\sqrt{x^2+y^2+z^2}$, and its logarithm is the right-hand side of \eqref{eq:ch09-WQheight}.
+
+For a line bundle $\mathcal L$ on $E$ one filters the space of sections\idx{space of sections} by the order of vanishing at $Q$:
+\begin{equation}\label{eq:ch09-filter}
+F_Q^k = H^0(E, \mathcal L(-k[Q])) \subset H^0(E, \mathcal L), \qquad k = 0, 1, \dots .
+\end{equation}
+For the hyperplane bundle of the plane cubic, $F_Q^1 = W_Q$. For a flag $V \supset W_1 \supset W_2 \supset \cdots$ that is eventually zero, the paper adds the heights $-\deg W_i$ and divides by $\dim V$; for real weights the sum becomes an integral over the thresholds \src{5}. The arithmetic construction uses flags both on the source of the evaluation maps and on the bundles of values over the short intervals.
+
+Translation by $P_i$ moves the vanishing condition from $Q$ to $Q + P_i$. Since translation by a rational point is a bijection of the curve, the plane $W_{Q+P_i}$ has the same dimension two, but it is the kernel of a different functional and its normal vector need not have the same Euclidean norm; the height \eqref{eq:ch09-WQheight} therefore changes. On a space of sections of higher degree the same phenomenon governs a flag, and the size of the change is measured by the canonical height.
+
+Take an orthonormal basis $e_1, \dots, e_m$ of $E(\mathbb Q) \otimes \mathbb R$ for the canonical height pairing\idx{canonical height}
+\begin{equation}\label{eq:ch09-pairing}
+\langle P, Q \rangle_{\hat h} = \frac{1}{2}\bigl(\hat h(P+Q) - \hat h(P) - \hat h(Q)\bigr).
+\end{equation}
+For the reference flag of Section~7.6 of the paper, and with the normalisation used there, the increase in limiting height under translation in the $m$ directions by $t e_i$ is
+\begin{equation}\label{eq:ch09-mt2}
+\sum_{i=1}^m \|t e_i\|^2 = m t^2
+\end{equation}
+\src{5}. Dividing by $t^2$ counts the independent points. The value $m$ in \eqref{eq:ch09-two-bounds} is this one: the height paid by the reference flag when it is translated by a basis of the Mordell--Weil lattice.
+
+
+\section{Common quotients of two evaluations}
+At a short interval and its translate by $j \log p$ the two evaluations have the same source and can agree modulo $p$ on part of their targets. The paper's Definition~1.6 names the object that records this agreement, a common quotient\idx{common quotient} of the two evaluations \src{5}. It is defined as follows: \emph{Suppose two evaluation maps have the same source. A common quotient at a place above $p$ is a quotient of each target, with the two quotients identified so that the composite maps from the source agree.}
+
+The example that gives the definition its content is on $\mathbb Z_2$. The two linear forms $u$ and $u + pv$ agree modulo $p$. Requiring either value to vanish modulo $p$ cuts the lattice down by index $p$, and requiring both to vanish still gives index $p$, because $u \equiv 0 \pmod p$ already forces $u + pv \equiv 0 \pmod p$. Thus the logarithm of the covolume increases by $\log p$, where counting the two conditions separately would have given $2 \log p$.
+
+In the application the two restrictions also carry information about the curve. At a good prime of the system the corresponding elliptic coordinates are related by $F^j$, the $j$-th power of Frobenius (the paper's citation is Proposition~9.23 of its reference~[36]); this is how $A(p^j)$ enters the calculation. The computation of the local contribution from these coincidences is the content of Chapter~6 of the paper. Several pairs can share a quotient, so as not to count its length twice the paper activates the intervals independently with small probability and retains at most one partner in each comparison \src{5}.
+
+
+\section{The joint law of two filtrations}
+Let $V$ be a vector space of finite positive dimension and let $F, G$ be two decreasing, exhaustive, separated left-continuous real filtrations of $V$ with finitely many jumps. Definition~2.1 of the paper \src{5} determines the joint law\idx{joint law of two filtrations} of the two scores $(X,Y)$ on upper rectangles by
+\begin{equation}\label{eq:ch09-joint}
+\Pr(X \ge u,\; Y \ge v) = \frac{\dim(F^uV \cap G^vV)}{\dim V}.
+\end{equation}
+For two finite flags of subobjects one uses additive length in place of dimension, assuming that the ambient length at the chosen scale is finite and positive. Write $F^{>u}V$ for the union of the $F^{u'}V$ with $u' > u$, and similarly for $G$. Set
+\begin{equation}\label{eq:ch09-D}
+\begin{aligned}
+D(u,v) &= \dim(F^uV \cap G^vV), \\
+D(>u,v) &= \dim(F^{>u}V \cap G^vV).
+\end{aligned}
+\end{equation}
+Taking successive differences in the two thresholds gives the mass at $(u,v)$:
+\begin{equation}\label{eq:ch09-mass}
+m_{u,v} = \frac{D(u,v) - D(>u,v) - D(u,>v) + D(>u,>v)}{\dim V}.
+\end{equation}
+This number is a dimension: the denominator of the quotient is the sum $(F^{>u}V \cap G^vV) + (F^uV \cap G^{>v}V)$, which has dimension $D(>u,v) + D(u,>v) - D(>u,>v)$, and the numerator is $\dim(F^uV \cap G^vV)$; subtracting gives the dimension of the quotient. Hence every mass is nonnegative.
+
+The masses also sum to one. If the jumps of $F$ are at $u_1 > \cdots > u_r$ and those of $G$ at $v_1 > \cdots > v_s$, chosen so that $F^{u_1}V = G^{v_1}V = V$ and $F^{u_{r+1}}V = G^{v_{s+1}}V = 0$, then summing \eqref{eq:ch09-mass} over $i$ and $j$ telescopes twice:
+\begin{equation}\label{eq:ch09-telescoping}
+\begin{aligned}
+\sum_{i,j} m_{u_i,v_j}
+&= \frac{D(u_1,v_1) - D(u_{r+1},v_1) - D(u_1,v_{s+1}) + D(u_{r+1},v_{s+1})}{\dim V} \\
+&= \frac{\dim V}{\dim V} = 1.
+\end{aligned}
+\end{equation}
+The second line uses $D(u_1,v_1) = \dim V$ and the vanishing of the three remaining terms. This is the telescoping mentioned after Definition~2.1.
+
+\emph{Example 2.2 (Three lines).} Consider three distinct lines in a plane, as in the paper \src{5}. For each line take the flag giving the line score one and the quotient score zero. Since any two of the lines intersect trivially, the law of two scores gives mass $1/2$ to each of $(1,0)$ and $(0,1)$. These three pair laws cannot come from a joint law: the first two scores would both be complementary to the third, hence equal. More concretely, each pair law puts zero mass on $(0,0)$ and on $(1,1)$, so an atom $(a,b,c) \in \{0,1\}^3$ compatible with all three pair laws would need $a \ne b$, $b \ne c$ and $a \ne c$; among three bits two are equal, so no atom exists.
+
+Thus in comparing filtrations the paper works with pair laws without assuming that they come from a joint law. The choice of filtration is itself a variational problem: one maximises degree minus half the squared norm over filtrations of a modular lattice of finite length, and here optimisers on many restrictions have to be compared at once while their scores vary under translation \src{5}.
+
+The listing below is the joint law of Definition~2.1 and its check, lines 120--143 of \texttt{code/flags.py}. The code works in exact arithmetic over $\mathbb Q$ with fractions. It defines a filtration by the subspaces at its jumps and the scores of the successive quotients, computes the four-term alternating sum of \eqref{eq:ch09-mass} with each intersection dimension obtained as $\operatorname{rank} A + \operatorname{rank} B - \operatorname{rank}(A \cup B)$, divides by the dimension of the ambient space, and checks that every mass is nonnegative and that the total mass is one.
+
+\listing{F_law}
+
+The selftest of \texttt{code/flags.py} builds two filtrations of $\mathbb Q^2$ from the lines $(1,0)$ and $(1,1)$ and a two-step filtration of $\mathbb Q^3$ from a plane and a line inside it, together with a line filtration of $\mathbb Q^3$, and verifies that the total mass is one in the two joint laws; it checks that each pair law of the three lines $(1,0)$, $(0,1)$ and $(1,1)$ is $1/2$ on $(1,0)$ and $1/2$ on $(0,1)$ and that the list of compatible atoms of $\{0,1\}^3$ is empty; and it checks the Gram criterion of Part~II by computing that the determinant of the Gram matrix of $(1,0,0)$ and $(1,1,0)$ is $1$, and that the determinant for the triple completed by $(2,1,0)$ is $0$. It prints \emph{flags selftest ok; joint law total = 1; three lines: 3 pair laws, 0 compatible atoms; Gram det = 1 (independent) and 0 (dependent)}.
+
+\begin{caveatbox}[A finite model is not the argument]
+The computation in \texttt{code/flags.py} checks the linear algebra of Definition~2.1 and the combinatorial obstruction of Example~2.2 in exact arithmetic: the masses are nonnegative, the total is one, the three pair laws admit no common atom, and the Gram determinants behave as the criterion requires. It does not check the height estimates, the uniformity of the errors over auxiliary choices, the averaging, or the explicit formula. Those are analytic statements of the paper \src{5}; they are quoted in this chapter and are not verified by the finite model.
+\end{caveatbox}
+
+
+\section{The averaging and the triangular weight}
+The lower bound $Q \ge m$ is not yet a limit statement: the paper proves it up to an error that tends to zero as the range of prime powers grows, uniformly in the auxiliary choices used to form $Q$, namely the position and subdivision of the intervals \src{5}. The bound therefore passes to the mean over those choices. The paper first lets $L \to \infty$ with its auxiliary parameter fixed and then lets the parameter tend to infinity, and it obtains
+\begin{equation}\label{eq:ch09-liminf}
+\liminf_{L \to \infty} \inf Q \ge m
+\end{equation}
+(Proposition~3.1 and Theorem~2.8 of the paper), where the infimum is taken over those choices.
+
+To see where the mean comes from, put $C = E_{\mathbb F_p}$ at a prime $p$ of good reduction and define
+\begin{equation}\label{eq:ch09-Apj}
+A(p^j) = 1 + p^j - \#C(\mathbb F_{p^j}) \qquad (j \ge 1),
+\end{equation}
+so that $A(p) = a_p$. Over $\mathbb F_p$ the graphs $\Gamma_i$ of powers of Frobenius have frequencies in the ratio $p^j$, and among $M$ consecutive graphs the $M - j$ pairs give the same count for $0 < j < M$. Over $\mathbb Q$ the frequency $s = e^x$ ranges over the positive reals, and the analogue of a pair of graphs is a pair of frequencies $s$ and $p^j s$. For an interval $I$ of length $L$ and a shift $u$,
+\begin{equation}\label{eq:ch09-overlap}
+|I \cap (I - u)| = \int_I \mathbf{1}_I(x + u)\,dx = (L - |u|)_+.
+\end{equation}
+This is the triangular weight: at $u = j \log p < L$ it is exactly $L - j \log p$. The overlap is the set of positions $x$ for which both $x$ and $x + j \log p$ lie in $I$, so the factor $L - j \log p$ in the prime sum is the length of the admitted positions.
+
+The weighted prime sum of the paper is
+\begin{equation}\label{eq:ch09-TL}
+T_L = -\frac{2}{L^2} \sum_{\substack{p \nmid N,\; j \ge 1 \\ p^j < e^L}} (L - j \log p)\, \frac{A(p^j) \log p}{p^j}.
+\end{equation}
+By the explicit formula, which the paper quotes as Corollary~1.4 of its reference~[36] \src{5}, $T_L = r_{\mathrm{an}} + O_E(L^{-1})$ as $L \to \infty$. The primes of bad reduction contribute only $O_E(L^{-1})$ after normalisation.
+
+The remaining ingredient is the recurrence at a good prime. The paper compares velocities at frequencies $s$ and $p^j s$, separated in $x = \log s$ by $j \log p$; at successive steps of length $\log p$ the velocities satisfy the recurrence with characteristic polynomial
+\begin{equation}\label{eq:ch09-frobenius}
+T^2 - \frac{a_p}{\sqrt p}\,T + 1,
+\end{equation}
+as stated in Section~2 of the paper \src{5}. Its roots have modulus one: with $a_p = 2\sqrt p \cos\theta_p$ they are $e^{\pm i\theta_p}$. When $a_p = 0$, two steps reverse the sign, and the joint law at adjacent steps is undetermined; the paper recovers the Frobenius power traces by averaging over the origin of the intervals of integration. After that averaging, the correlation of the velocities $j$ steps apart is $2\cos(j\theta_p) = p^{-j/2} A(p^j)$ \src{5}. This is how the mean of $Q$ recovers the coefficient of $A(p^j)\log p / p^j$ in \eqref{eq:ch09-TL}.
+
+The steps combine into the chain
+\begin{equation}\label{eq:ch09-chain}
+\begin{aligned}
+m &\;\le\; \liminf_{L\to\infty} \inf Q \;\le\; \lim_{L\to\infty} \mathbb E Q \\
+  &\;=\; \lim_{L\to\infty} T_L \;=\; r_{\mathrm{an}}.
+\end{aligned}
+\end{equation}
+The first inequality is the averaged lower bound, the second compares the infimum with the mean, and the two equalities identify the mean with the weighted prime sum and the prime sum with the analytic rank. Since $m$ is the size of an arbitrary independent set, we may take $m = r_{\mathrm{alg}}$, and Theorem~1.2 follows.
+
+
+\section{Exercises}
+\begin{exercise}
+Let $F$ and $G$ be two decreasing, exhaustive, separated filtrations of a finite-dimensional space $V$ with finitely many jumps. Using \eqref{eq:ch09-mass}, prove that the masses sum to one by telescoping. Explain where the assumptions that the filtrations are exhaustive and separated are used.
+\end{exercise}
+\begin{exercise}
+Let $V$ be a plane, let $L \subset V$ be a line, and let $F$ be the filtration with $F^uV = V$ for $u \le 0$, $F^uV = L$ for $0 < u \le 1$ and $F^uV = 0$ for $u > 1$, so that $L$ has score $1$ and $V/L$ has score $0$. Let $G$ be the trivial filtration with one jump at the top, $G^vV = V$ for $v \le 1$ and $G^vV = 0$ for $v > 1$. Compute the joint law of the two scores and verify that its masses sum to one.
+\end{exercise}
+\begin{exercise}
+Verify the three-lines statement of Example~2.2: show that for any two distinct lines in a plane, with the filtration giving the line score one and the quotient score zero, the pair law has mass $1/2$ on $(1,0)$ and $1/2$ on $(0,1)$, and that the three such pair laws admit no joint law on $\{0,1\}^3$.
+\end{exercise}
+\begin{exercise}
+Let $Q = (1:2:3)$ and let $W_Q = \{(a,b,c) \in \mathbb Q^3 : a + 2b + 3c = 0\}$. Using \eqref{eq:ch09-WQheight}, compute $-\deg W_Q$. Check the value by computing the covolume of $W_Q \cap \mathbb Z^3$ from an explicit lattice basis.
+\end{exercise}
+\begin{exercise}
+Translation by a rational point $P$ sends the vanishing condition at $Q$ to the vanishing condition at $Q + P$. Explain why the plane of linear forms vanishing at $Q + P$ has the same dimension as $W_Q$ but can have a different height, and say what controls the change.
+\end{exercise}

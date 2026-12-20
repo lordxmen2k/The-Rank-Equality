@@ -1,0 +1,116 @@
+\chapter{The three companion papers, and where the proof uses them}
+\label{ch:08}
+\chapterlead{The manuscript that proves the rank equality is the trunk of a family of four papers released on 19 December 2026. This chapter states what each of the three companion papers proves, at its own level of generality, and identifies the point of the rank argument that consumes it. Two companions supply more than their headline theorems: the restriction families and the analytic limit of a weighted prime sum. The chapter separates what the four papers establish from the leading coefficient over $\mathbb Q$, which none of them determines, and it records where the formalisation stops.}
+
+\section{Finiteness of the Tate--Shafarevich group}
+\idx{Tate--Shafarevich group}
+Let $k$ be a number field and $A$ an abelian variety over $k$. The Tate--Shafarevich group is the kernel of the localisation map in first Galois cohomology,
+\begin{equation}\label{eq:ch08-sha}
+  \Sha(A/k) = \ker\Bigl(H^1(k,A) \longrightarrow \prod_v H^1(k_v,A)\Bigr),
+\end{equation}
+where $v$ runs over the places of $k$. The first companion paper \src{7}, 606 pages, proves the following statement as its Theorem 1.1: for every number field $k$ and every abelian variety $A$ over $k$, the group $\Sha(A/k)$ is finite. The statement carries no hypothesis on the dimension of $A$ or on its endomorphisms, and the scope document repeats it in the same generality \src{4}. The scope document also lists a separate comparator statement for elliptic curves over $\mathbb Q$, in the file \texttt{ShaFiniteness.lean}. There the theorem \texttt{finite\_tateShafarevich} at line 74 has the form \texttt{finite\_tateShafarevich (E : Affine $\mathbb Q$) [E.IsElliptic] : Finite E.tateShafarevich} \src{4}. The general statement is the theorem in the listing below.
+
+\listing{ShaAV_thm}
+
+Lines 117--128 of \texttt{lean/ComparatorChallenges/ShaAV.lean} define the subgroup \texttt{tateShafarevich} as the intersection of two kernels, one for the infinite places and one for the finite places, and then state \texttt{finite\_tateShafarevich (k) [Field k] [NumberField k] (A : AbVar k) : Finite A.tateShafarevich} with a \texttt{sorry} on line 128.
+
+The Kummer sequence shows what finiteness of $\Sha$ contributes to the arithmetic. For a prime $\ell$ let $s_\ell$ be the $\mathbb Z_\ell$-corank of the full $\ell^\infty$-Selmer group of $E/\mathbb Q$, as defined in Section 16.3 of \src{5}. Section 1.2 of the same manuscript records the relation \src{5}
+\begin{equation}\label{eq:ch08-kummer}
+  s_\ell = r_{\mathrm{alg}} + \operatorname{corank}_{\mathbb Z_\ell} \Sha(E/\mathbb Q)[\ell^\infty].
+\end{equation}
+The Kummer sequence for multiplication by $\ell^n$ on $E$ gives an exact sequence $E(\mathbb Q)/\ell^n E(\mathbb Q)\to H^1(\mathbb Q,E[\ell^n])$; the Selmer group is the subgroup of classes whose localisations lie in the images of the local Kummer maps, and the quotient of the Selmer group by $E(\mathbb Q)/\ell^n E(\mathbb Q)$ is $\Sha(E/\mathbb Q)[\ell^n]$. Passing to the direct limit in $n$ yields \eqref{eq:ch08-kummer}. If $\Sha(E/\mathbb Q)$ is finite \src{7}, its $\ell$-primary part is finite, its $\mathbb Z_\ell$-corank is zero, and \eqref{eq:ch08-kummer} reads $s_\ell = r_{\mathrm{alg}}$ for every prime $\ell$, in particular for every $\ell$ not dividing the order of $\Sha(E/\mathbb Q)$. Its Corollary 1.8 sharpens this: once finiteness of $\Sha$ is known, the maximal divisible subgroup of $\operatorname{Sel}_{\ell^\infty}(A/K)$ is $A(K)\otimes(\mathbb Q_\ell/\mathbb Z_\ell)$ for every prime $\ell$ and every finite extension $K/k$, and hence that the $\mathbb Z_\ell$-corank of the Selmer group equals the rank of $A(K)$ \src{7}. The scope document records that the formalisation also proves, for each prime $p$, that the $p$-primary Selmer corank equals the Mordell--Weil rank \src{4}.
+
+Here, however, is the point that must not be blurred. The two inequalities that prove the rank equality do not use finiteness of $\Sha$. In its account of its inputs the manuscript states that \emph{neither proof uses finiteness of the Tate--Shafarevich group} \src{5}. Finiteness enters the paper through Chapter 16, where the rank equality is combined with it to compute the Selmer coranks for every prime (Corollary 16.5 of \src{5}, which cites Theorem 1.1 and Corollary 1.8 of \src{7}). What the rank argument takes from \src{7} is its machinery: the restriction families shared with \src{8} and the packing results, Theorems 17.5 and 18.5 of \src{7} \src{5}.
+
+\section{The elliptic Riemann hypothesis}
+\idx{Riemann hypothesis}
+The second companion \src{8}, 988 pages, is devoted to the arithmetic analogue of the Riemann hypothesis for the $L$-functions attached to an elliptic curve. Its Theorem 1.1 states that for every elliptic curve $E$ over $\mathbb Q$, every zero of the completed $L$-function $\Lambda(E,s)$ has real part $1$. Its Theorem 1.3 states that for every $E/\mathbb Q$ and every integer $m \ge 1$, all zeros of the completed $L$-function of the $m$-th symmetric power $\operatorname{Sym}^m E$ have real part $(m+1)/2$. In the arithmetic normalisation of \src{8} the completion is written $\Lambda_m(s-m/2)$, and the assertion is that its zeros lie on $\Re s=(m+1)/2$. When $E$ has complex multiplication and $4\mid m$ there are simple poles at $m/2$ and $m/2+1$; otherwise it is entire \src{8}.
+
+The scope document says that for every elliptic curve over $\mathbb Q$ every zero of its completed $L$-function has real part $1$, that the elliptic Riemann hypothesis is proved inside the rank argument, and that the extension to the higher symmetric powers is not part of the formalisation \src{4}. Sutherland's page records a sixth, extracted comparator challenge for the elliptic statement: the challenge is named \texttt{EllipticRH}, its theorem \texttt{OAI.NumberTheory.EllipticRank.arithmetic}, and it passed all eight of its checks with a verdict at 06:30 UTC on 20 December 2026 \src{11}. The page totals six challenges and 48 checks, all passed; the five files of the release itself \src{4} do not contain this statement.
+The rank argument consumes this paper at three further points, all recorded in the sketch of \src{5}. The synthetic intersection theory on which the arithmetic analogue rests is developed in Sections 1.2 and 9 of \src{8}; the weighted prime sum $T_L$ of Chapter 5 satisfies $T_L = r_{\mathrm{an}} + O_E(L^{-1})$ by Corollary 1.4 of \src{8}; and the quadratic term in Theorem 1.3 is supplied by Theorem 1.10 of \src{8} \src{5}. Corollary 1.4 is the point that converts an averaged count of arithmetic intersections into the order of vanishing; Theorem 1.10 is the point that turns the quadratic coefficient into $r$ independent directions. The manuscript also records that a Dedekind zeta theorem enters through this paper \src{5}, so the analytic input of the rank argument is routed through \src{8} rather than assumed separately.
+
+\section{The Tate conjecture for divisors}
+\idx{Tate conjecture}
+The third companion \src{9}, 79 pages, is the shortest of the four and the only one set in positive characteristic. Let $k$ be a finite field and let $X$ be a smooth projective scheme over $k$ of dimension at most two. For a prime $\ell$ invertible in $k$ the divisor cycle map
+\begin{equation}\label{eq:ch08-cycle}
+  c_1\colon \operatorname{Pic}(X)\otimes_{\mathbb Z}\mathbb Q_\ell \longrightarrow
+  H^2_{\text{ét}}(X_{\bar k},\mathbb Q_\ell(1))
+\end{equation}
+maps into the geometric Frobenius invariants; the conjecture asserts that its image is the full invariant subspace. The paper's Theorem 1.1 states this for a smooth projective surface over a finite field and adds the identity $-\operatorname{ord}_{s=1}\zeta(S,s) = \rho_S$ for the rank of the image of the Picard group in the Néron--Severi group \src{9}. The paper's Main Theorem is stronger: for a smooth proper variety $Y$ of any dimension over a finitely generated field $K$ of characteristic $p>0$, and every prime $\ell\ne p$, the divisor cycle map $c_1\colon \operatorname{Pic}(Y)\otimes_{\mathbb Z}\mathbb Q_\ell \to H^2_{\text{ét}}(Y_{\bar K},\mathbb Q_\ell(1))^{\operatorname{Gal}(\bar K/K)}$ is surjective; if $K$ is finite the conclusion holds with $\mathbb Z_\ell$ in place of $\mathbb Q_\ell$ \src{9}.
+
+The two Lean statements fix the hypotheses explicitly. Each asks for a smooth and projective morphism $f$ from a scheme $X$ over a finite field $k$, with $\operatorname{krullDim} X \le 2$, and for a prime $\ell$ with $(\ell:k)\ne0$; the conclusion equates the range of the cycle map with the fixed points of pullback by geometric Frobenius. The first listing uses the rational map \texttt{cycleQ} and the second the integral map \texttt{cycleZ}.
+
+\listing{Tate_thm}
+
+\listing{Tate_thm_int}
+
+Lines 325--335 and 337--347 of \texttt{lean/ComparatorChallenges/}\allowbreak\texttt{TateDivisorsSurface.lean} are the two statements; each ends in \texttt{sorry}. The scope document states the same in words, with both $\mathbb Q_\ell$ and $\mathbb Z_\ell$ coefficients, and records the limit: the fourth paper's extension to smooth proper varieties of arbitrary dimension over finitely generated fields of positive characteristic is outside the formalisation \src{4}. The difference between the two formulations is worth stating exactly: the paper's Main Theorem has no dimension bound and allows any finitely generated base field, while the Lean statements require dimension at most two, a projective model and a finite base field.
+The role of \src{9} in the rank equality over $\mathbb Q$ is indirect. Neither inequality of the rank argument is a theorem about varieties in positive characteristic, and the Tate conjecture itself does not enter either proof. What the argument borrows is the geometric picture that \src{9} makes available in the function field case: the diagonal and the graphs of Frobenius on a surface, and the interpretation of their intersection as a point count. The sketch of \src{5} opens with that function field calculation and then transports it to an arithmetic analogue on the square over $\operatorname{Spec}\mathbb Z$ \src{5}; the translation is carried out by the synthetic intersection theory of \src{8}. The companion supplies the model and the neighbouring theorem, not a step in the proof over $\mathbb Q$.
+
+\section{Full BSD over global function fields}
+\idx{global function field}
+The second half of \src{9} proves the Birch and Swinnerton-Dyer conjecture in the one setting where the release establishes it in full. Let $K=\mathbb F_q(B)$ be the function field of a smooth projective geometrically connected curve $B$ over a finite field $\mathbb F_q$, and let $A$ be an abelian variety over $K$. Write $r=\operatorname{rk} A(K)$. Theorem 1.2 of \src{9} states that $\Sha(A/K)$ is finite, including its $p$-primary part, that $\operatorname{ord}_{s=1}L(A,s)=r$, and that
+\begin{equation}\label{eq:ch08-ffcoef}
+  \lim_{s\to1} \frac{L(A,s)}{(s-1)^r}
+  = \frac{\#\Sha(A/K)\,\mathrm{Reg}(A/K)\,q^{\chi(B,\operatorname{Lie}A)}
+    \prod_{v} c_v}
+  {\#A(K)_{\mathrm{tors}}\,\#A^{\vee}(K)_{\mathrm{tors}}}.
+\end{equation}
+Here $v$ runs over the closed points of $B$; $c_v=\#\pi_0(A_v)(\kappa(v))$ is the number of components of the special fibre of the Néron model of $A$; $\chi(B,\operatorname{Lie}A)$ is the Euler characteristic of its Lie algebra bundle; and $\mathrm{Reg}(A/K)$ is the absolute determinant, in integral bases, of the bilinear Néron--Tate height pairing for the Poincaré bundle on the free quotients of $A(K)$ and $A^\vee(K)$ \src{9}. The scope document adds that the leading coefficient has the predicted value and that finiteness includes the $p$-primary part in characteristic $p$ \src{4}.
+
+The listing states the theorem in Lean. Its conclusion assembles the components of \eqref{eq:ch08-ffcoef} in the definition \texttt{formula} at lines 712--717 of the file: \texttt{Nat.card (Sha A R) * reg} divided by \texttt{Nat.card A.tor * Nat.card D.tor}, multiplied by \texttt{B.q} to the power \texttt{V.χ} and by the product of the local numbers \texttt{M.c v}. The theorem requires a dual $D$ of $A$ with \texttt{A.rank = D.rank}, a unique height pairing and regulator for the pair, a Néron model, a unique family of local polynomials and a continuation, and it asserts that the resulting $L$-function is meromorphic, that its order at $1$ is \texttt{A.rank}, and that $f(s)/(s-1)^{\texttt{A.rank}}$ tends to the non-zero value \texttt{formula}.
+
+\listing{FF_thm}
+
+Lines 719--749 of \texttt{lean/ComparatorChallenges/FunctionFieldBSD.lean} contain the statement. The finiteness assertions at lines 727--729 give finiteness of $\Sha$, finite generation of the Mordell--Weil group and finiteness of the torsion subgroup; the rank identity is line 747; the leading coefficient is the limit at lines 745--748.
+Wiles's Remark 3 records that there is an analogous conjecture for elliptic curves over function fields; that Artin and Tate proved in this case that the $L$-series has a zero of order at least $r$; that the conjecture itself remains unproved; and that in the function field case it is now known to be equivalent to finiteness of the Tate--Shafarevich group \src{19}. The theorem of \src{9} proves the finiteness whose equivalence Wiles records, and more: the rank identity and the leading coefficient for all abelian varieties over global function fields, including the $p$-primary part of $\Sha$ in characteristic $p$ \src{9}\src{4}. Artin and Tate's order at least $r$ is thereby upgraded to equality. Remark 3 is stated for elliptic curves, whereas \src{9} treats every abelian variety. Nothing in either statement bears on number fields.
+
+\section{What the companions contribute, and what none proves}
+\idx{comparator statement}
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The four papers of family 386, what each proves and where the rank argument uses it.}
+\label{tab:ch08-papers}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}P{0.16\textwidth}P{0.36\textwidth}P{0.38\textwidth}@{}}
+\toprule
+Paper & What it proves & Where the rank argument uses it \\
+\midrule
+BSD rank \src{5} & For every $E/\mathbb Q$, $\operatorname{rank}E(\mathbb Q)=\operatorname{ord}_{s=1}L(E,s)$; 896 pp. & The trunk: Theorems 1.2 and 1.3 and the two inequalities. \\
+Sha finiteness \src{7} & $\Sha(A/k)$ finite for every abelian variety over every number field; 606 pp. & Not in the two inequalities; enters the Selmer coranks of Chapter 16. \\
+Elliptic RH \src{8} & Zeros of $\Lambda(E,s)$ on $\Re s=1$; zeros of $\Lambda_m$ on $\Re s=(m+1)/2$; 988 pp. & Corollary 1.4 and Theorem 1.10 give the limit and the quadratic term; $E/\mathbb Q$ only in Lean. \\
+Tate, function field \src{9} & Divisor cycle map onto Frobenius invariants (dimension at most two in Lean); full BSD over global function fields; 79 pp. & Not over $\mathbb Q$; supplies the function-field case and the geometric model. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A companion may be used through a lemma rather than a theorem. The Riemann hypothesis paper \src{8} is a working input to both inequalities: the averaged count of arithmetic intersections converges to $r_{\mathrm{an}}$ by Corollary 1.4 of \src{8}, and the quadratic term that produces $r$ independent directions is Theorem 1.10 of \src{8} \src{5}. The Tate--Shafarevich paper \src{7} contributes restriction families and packing, with \src{8}, but its headline theorem is not used in either proof; finiteness enters when the rank equality is combined with it to compute the Selmer coranks in Chapter 16 of \src{5}, and Corollary 1.8 of \src{7} records the Selmer corank formula \src{4}\src{7}. The Tate paper \src{9} is not an input to the argument over $\mathbb Q$ at all: it proves a theorem in characteristic $p$ and the full conjecture over global function fields, and its surface theorem supplies a model for the intersection count rather than a premise \src{5}\src{9}.
+What no companion, and not the trunk, proves is the refined formula over $\mathbb Q$. The paper's own sentence is that it does not determine $c_{r_{\mathrm{alg}}}$ in general \src{5}; the preprint README says that the release leaves the leading coefficient undetermined in general \src{10}. Wiles's refined version expresses that coefficient through $\#\Sha(E)$, the regulator, the real period and the local factors \src{19}. The function-field analogue \eqref{eq:ch08-ffcoef} is a theorem in characteristic $p$ \src{9}, but nothing in the four papers transfers it to number fields. The rank equality is therefore proved, the leading coefficient is computed over global function fields, and over $\mathbb Q$ it remains open; Chapters 3 and 15 keep the gap in view.
+
+\begin{findingbox}[What the companions supply]
+The three companions supply finiteness of the Tate--Shafarevich group for every abelian variety over a number field \src{7}; the Riemann hypothesis for $E/\mathbb Q$ and for every symmetric power $\operatorname{Sym}^m E$ \src{8}; and the Tate conjecture for divisors and the full Birch and Swinnerton-Dyer formula over global function fields \src{9}. Over $\mathbb Q$ the rank argument consumes \src{8} through the limit of a weighted prime sum (Corollary 1.4) and the quadratic term (Theorem 1.10), and it takes the restriction families and packing of \src{8} and \src{7}. It does not use finiteness of $\Sha$, and it does not use \src{9}. The leading coefficient over $\mathbb Q$ is proved by none of the four.
+\end{findingbox}
+
+\begin{caveatbox}[Claims outside the kernel]
+The formalised statements are narrower than the papers. The Lean development covers six comparator statements in five files: the rank equality, finiteness of $\Sha$ for $E/\mathbb Q$ and for every abelian variety over a number field, the full function-field formula, and the Tate conjecture with $\mathbb Q_\ell$ and $\mathbb Z_\ell$ coefficients in dimension at most two \src{4}. The symmetric powers of \src{8} for $m \ge 2$, the arbitrary-dimension form of the theorem of \src{9}, and the leading coefficient over $\mathbb Q$ are outside the formalisation \src{4}. The check replays proof terms for the six challenges; it does not referee the prose of the four papers \src{11}.
+\end{caveatbox}
+
+\section{Exercises}
+\begin{exercise}
+Let $E$ be an elliptic curve over $\mathbb Q$ and let $\ell$ be a prime. Starting from the Kummer sequence for multiplication by $\ell^n$ on $E$, write out the exact sequence of Selmer groups and deduce \eqref{eq:ch08-kummer} for the $\mathbb Z_\ell$-corank $s_\ell$ of $\operatorname{Sel}_{\ell^\infty}(E/\mathbb Q)$. State precisely which quotient of the Selmer group is $\Sha(E/\mathbb Q)[\ell^\infty]$.
+\end{exercise}
+\begin{exercise}
+Suppose that $\Sha(E/\mathbb Q)$ is finite. Using \eqref{eq:ch08-kummer}, show that $s_\ell = r_{\mathrm{alg}}$ for every prime $\ell$. In particular, show that $\Sha(E/\mathbb Q)[\ell^\infty]$ vanishes for every prime $\ell$ not dividing $\#\Sha(E/\mathbb Q)$, and explain why a finite $\ell$-primary group has $\mathbb Z_\ell$-corank zero even when $\ell$ divides its order.
+\end{exercise}
+\begin{exercise}
+Read the two Tate listings. (a) List the hypotheses imposed on the base field $k$, on the morphism $f$ and on $\ell$. (b) Check that a smooth projective curve and a smooth projective surface over a finite field satisfy them. (c) State the difference between the Lean statement with \texttt{Order.krullDim X} $\le 2$ and the paper's Main Theorem for smooth proper varieties of arbitrary dimension over finitely generated fields, and say why the bound is not a formality.
+\end{exercise}
+\begin{exercise}
+State Wiles's Remark 3 in your own words. Say what the result of Artin and Tate supplies, what the equivalence in the remark says, and why the theorem of \src{9} for global function fields settles the case Wiles calls unproved. Mention one difference between Wiles's formulation and the theorem of \src{9}.
+\end{exercise}
+\begin{exercise}
+The leading coefficient \eqref{eq:ch08-ffcoef} carries a regulator for the pair $(A,A^\vee)$ and divides by the orders of $A(K)_{\mathrm{tors}}$ and $A^\vee(K)_{\mathrm{tors}}$. Explain why both torsion orders appear, what the Néron--Tate height pairing of the Poincaré bundle pairs, and check that for an elliptic curve $E$ the formula reduces to one with $|E(K)_{\mathrm{tors}}|^2$.
+\end{exercise}

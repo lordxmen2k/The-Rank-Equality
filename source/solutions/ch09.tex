@@ -1,0 +1,36 @@
+% Solutions for chapter 9.
+\chapter*{Chapter 9}
+\begin{solution}
+Let the jumps of $F$ be at $u_1 > \cdots > u_r$ and those of $G$ at $v_1 > \cdots > v_s$, with $F^{u_1}V = G^{v_1}V = V$ and $F^{u_{r+1}}V = G^{v_{s+1}}V = 0$. Put $D(u,v) = \dim(F^uV \cap G^vV)$ and $D(u_{r+1},v) = D(u,v_{s+1}) = 0$. By \eqref{eq:ch09-mass}, the mass at $(u_i,v_j)$ is $(D(u_i,v_j) - D(u_{i+1},v_j) - D(u_i,v_{j+1}) + D(u_{i+1},v_{j+1}))/\dim V$. Summing over $i$ for fixed $j$ gives $(D(u_1,v_j) - D(u_{r+1},v_j) - D(u_1,v_{j+1}) + D(u_{r+1},v_{j+1}))/\dim V$, and summing that over $j$ gives $(D(u_1,v_1) - D(u_{r+1},v_1) - D(u_1,v_{s+1}) + D(u_{r+1},v_{s+1}))/\dim V$. The first term is $\dim V$, because $F^{u_1}V = G^{v_1}V = V$; the other three vanish by the choice of $u_{r+1}$ and $v_{s+1}$. The total is $\dim V/\dim V = 1$. Exhaustiveness gives $F^{u_1}V = V$ and $G^{v_1}V = V$, hence $D(u_1,v_1) = \dim V$; separation gives $F^{u_{r+1}}V = 0$ and $G^{v_{s+1}}V = 0$, hence the three boundary terms vanish. Each mass is nonnegative because it is the dimension of $F^uV \cap G^vV$ modulo $(F^{>u}V \cap G^vV) + (F^uV \cap G^{>v}V)$, as shown in the chapter.
+\end{solution}
+\begin{solution}
+Here $\dim V = 2$. The filtration $F$ has two layers: $F^1V/F^{>1}V = L$ of dimension $1$, and $F^0V/F^{>0}V = V/L$ of dimension $1$. The trivial filtration $G$ has the single layer $G^1V = V$, of dimension $2$, with $G^{>1}V = 0$. In \eqref{eq:ch09-mass} the four dimensions for $(u,v) = (1,1)$ are $\dim(L \cap V) = 1$, $\dim(0 \cap V) = 0$, $\dim(L \cap 0) = 0$ and $\dim(0 \cap 0) = 0$, so $m_{1,1} = (1 - 0 - 0 + 0)/2 = 1/2$. For $(u,v) = (0,1)$ they are $\dim(V \cap V) = 2$, $\dim(L \cap V) = 1$, $\dim(V \cap 0) = 0$ and $\dim(L \cap 0) = 0$, so $m_{0,1} = (2 - 1 - 0 + 0)/2 = 1/2$. Mass at any score $v \ne 1$ is zero: for $v < 1$ one has $G^vV = G^{>v}V = V$, and for $v > 1$ both are zero, so the differences in the $v$-direction cancel. The joint law therefore has mass $1/2$ at $(1,1)$ and mass $1/2$ at $(0,1)$, and its total mass is one. In a space of dimension $n$ the same computation gives mass $1/n$ at $(1,1)$ and $(n-1)/n$ at $(0,1)$.
+\end{solution}
+\begin{solution}
+Take three distinct lines $L_1,L_2,L_3$ in the plane $V$, and for each $i$ let $F_i$ be the filtration with $F_i^uV = V$ for $u \le 0$, $F_i^uV = L_i$ for $0 < u \le 1$ and $F_i^uV = 0$ for $u > 1$. For $i \ne j$ we have $L_i \cap L_j = 0$, while $\dim(L_i \cap V) = \dim(V \cap L_j) = 1$ and $\dim(V \cap V) = 2$. Applying \eqref{eq:ch09-mass} to the pair $(F_i,F_j)$ gives
+\begin{align*}
+m_{1,1} &= \tfrac{1}{2}\dim(L_i \cap L_j) = 0, \\
+m_{1,0} &= \tfrac{1}{2}(1 - 0 - 0 + 0) = \tfrac{1}{2}, \\
+m_{0,1} &= \tfrac{1}{2}(1 - 0 - 0 + 0) = \tfrac{1}{2}, \\
+m_{0,0} &= \tfrac{1}{2}(2 - 1 - 1 + 0) = 0.
+\end{align*}
+Thus every pair law is $1/2$ on $(1,0)$ and $1/2$ on $(0,1)$, and its total mass is one.
+
+Suppose that these three pair laws came from a joint law on $\{0,1\}^3$. Each pair law gives zero mass to $(0,0)$ and to $(1,1)$, so an atom $(a,b,c)$ with positive mass would have to satisfy $a \ne b$, $b \ne c$ and $a \ne c$. That is impossible: among three bits two are equal, and $a \ne b$ together with $b \ne c$ already forces $a = c$. Hence no joint law exists. The empty list of atoms is what the check in \texttt{code/flags.py} reports as $0$ compatible atoms.
+\end{solution}
+\begin{solution}
+With $x = 1$, $y = 2$, $z = 3$, equation \eqref{eq:ch09-WQheight} gives
+\begin{equation*}
+-\deg W_Q = \tfrac{1}{2}\log(1 + 4 + 9) = \tfrac{1}{2}\log 14.
+\end{equation*}
+For the check, every $(a,b,c)$ with $a + 2b + 3c = 0$ is determined by $b$ and $c$: $(a,b,c) = (-2b-3c, b, c)$. The vectors $u = (2,-1,0)$ (from $b = -1$, $c = 0$) and $v = (3,0,-1)$ (from $b = 0$, $c = -1$) therefore form a $\mathbb Z$-basis of $W_Q \cap \mathbb Z^3$, since $(-1,0)$ and $(0,-1)$ form a $\mathbb Z$-basis of $\mathbb Z^2$. Their Gram matrix is
+\begin{equation*}
+\begin{pmatrix} 5 & 6 \\ 6 & 10 \end{pmatrix},
+\end{equation*}
+with determinant $50 - 36 = 14$. The covolume is the square root of the determinant, namely $\sqrt{14}$, and its logarithm is $\tfrac{1}{2}\log 14$, as predicted.
+\end{solution}
+\begin{solution}
+Translation by $P \in E(\mathbb Q)$ is an automorphism of the curve. Pullback by the translation by $-P$ identifies the space of sections of the hyperplane bundle with itself and carries the sections vanishing at $Q$ to the sections vanishing at $Q + P$, because $(\tau_{-P}^*s)(Q + P) = s(Q)$ for a section $s$. Hence the two hyperplanes have the same dimension: evaluation at any point of the plane cubic is one nonzero linear condition on the three-dimensional space of linear forms, so both kernels have dimension $3 - 1 = 2$.
+
+The identification is only $\mathbb Q$-linear; it is not defined over $\mathbb Z$ and it does not preserve the Euclidean norm of the coordinate vector. By \eqref{eq:ch09-WQheight} the height of $W_{Q+P}$ is $\frac{1}{2}\log(x'^2 + y'^2 + z'^2)$, where $(x',y',z')$ is a primitive coordinate vector of $Q + P$, and this sum of squares need not equal $x^2 + y^2 + z^2$; the height therefore changes even though the dimension does not. On a flag the change under translation is measured by the canonical height: in an orthonormal basis for the canonical height pairing the reference flag gains $\sum_i \|t e_i\|^2 = mt^2$ in limiting height \eqref{eq:ch09-mt2}, so each direction contributes one unit after division by $t^2$.
+\end{solution}

@@ -1,0 +1,79 @@
+% Solutions for chapter 13.
+\chapter*{Chapter 13}
+\begin{solution}
+The lemma \texttt{lSeries\_eq} states that for an elliptic curve $E$ over $\mathbb Q$ and a
+function $L:\mathbb C\to\mathbb C$ in the class \texttt{EllipticRank.IsLFunction E L},
+one has $L\,s=E.\texttt{LSeries}\,s$ for every $s$ with $\operatorname{Re}s>3/2$. Its proof
+uses the uniqueness of the limit of a product: a \texttt{HasProd} statement has at most one
+limit, so two convergent products with the same factors have the same limit.
+
+For a meromorphic version, let $f$ and $g$ be meromorphic on a connected domain $D$ and
+suppose they agree on a set $S\subset D$ possessing an accumulation point $a\in D$; let
+$h=f-g$. If $h$ were not identically zero, then near $a$ we could write
+$h(z)=(z-a)^m u(z)$ with $u$ meromorphic and $u(a)\neq0$ (or $h$ holomorphic and not
+identically zero after clearing poles). A non-zero meromorphic germ has only isolated zeros,
+so $a$ would have a neighbourhood in which $h$ has no zeros other than $a$. This contradicts
+the accumulation point of $S$ unless $h\equiv0$ near $a$. The set on which $h$ is
+identically zero is therefore non-empty and open in $D$; its complement is open as well,
+since every point where $h$ is not identically zero has a neighbourhood in which it is not
+identically zero. Connectedness of $D$ forces the set to be all of $D$, and $f=g$ on $D$.
+\end{solution}
+\begin{solution}
+A meromorphic function on $\mathbb C$ is a function on a connected domain; the difference
+of two meromorphic functions is meromorphic, and its zero set is either all of $\mathbb C$
+or discrete. If two meromorphic functions on $\mathbb C$ agree on the half-plane
+$\operatorname{Re}s>3/2$, their difference vanishes on that non-empty open set, so it is
+identically zero, and the functions are equal on $\mathbb C$. The hypothesis
+$\operatorname{Re}s>3/2$ is where the Euler product converges absolutely
+(Chapter 1; Section 1.1 of \src{5}), so it is the region on which the equality of the
+$L$-series with the product is available. Without meromorphy on $\mathbb C$, agreement on
+the half-plane would not determine the values elsewhere, and there would be no continuation
+to speak of; meromorphy plus agreement is what makes the continuation unique.
+\end{solution}
+\begin{solution}
+The chain is: the import \texttt{OAI.NumberTheory.BSD.RADCOM} (line 21) provides
+\texttt{RADCOM.main}, called at line 97, which produces the L-function $L$, the proof
+\texttt{hL} that $L$ belongs to \texttt{EllipticRank.IsLFunction E L}, and the order and
+rank data \texttt{hrank}; the lemma \texttt{lSeries\_eq} (lines 50--58), built on
+\texttt{RankCircuits.LT.modularity} (line 53) and \texttt{atlas\_coeff} (lines 31--48),
+matches $L$ with \texttt{E.LSeries} on $\operatorname{Re}s>3/2$; and the theorem
+\texttt{weakBSD} (line 96) packages these into \texttt{HasMeromorphicContinuation E L} and
+the order equality. Equivalently:
+\texttt{RADCOM.main} (line 97) $\longrightarrow$ \texttt{hex}, \texttt{hrank} (lines
+98--99) $\longrightarrow$ \texttt{lSeries\_eq} (line 100) $\longrightarrow$
+\texttt{weakBSD} (line 96).
+\end{solution}
+\begin{solution}
+From Table~\ref{tab:ch13-size} and the 108 lines of the solution module:
+\[
+  \frac{2{,}088{,}968}{108}=19{,}342.296\ldots,\qquad
+  \frac{1{,}623{,}746}{108}=15{,}034.685\ldots .
+\]
+So the BSD closure carries about 19,342 total lines and about 15,035 code lines for each
+line of the solution module. For all six challenges:
+\[
+  \frac{2{,}937{,}788}{108}=27{,}201.740\ldots,\qquad
+  \frac{2{,}266{,}284}{108}=20{,}984.111\ldots .
+\]
+That is about 27,202 total lines and 20,984 code lines per line of the module.
+\end{solution}
+\begin{solution}
+The scope list of Chapter 3 contains six comparator statements: the rank equality over
+$\mathbb Q$, finiteness of $\Sha$ for $E/\mathbb Q$, finiteness of $\Sha$ for abelian
+varieties over number fields, full BSD over global function fields, and the Tate
+conjecture for divisors in dimension at most two with rational coefficients and with
+integral coefficients \src{4}. The symmetric powers do not appear. The Riemann hypothesis
+paper asserts that for every $m\ge1$ every zero of the completed $L$-function of
+$\operatorname{Sym}^{m}E$ has real part $(m+1)/2$ \src{8}, and the scope document states
+that the extension to higher symmetric powers is not part of the formalisation \src{4}.
+
+To cover the symmetric-power assertion the closure would need, first, a definition of
+$\operatorname{Sym}^{m}E$ and of its completed $L$-function, including the local factors at
+the bad primes, none of which occurs in any of the six comparator statements;
+secondly, a challenge declaration with that statement and a solution module proving it;
+thirdly, the formalisation of the argument of \src{8} for all $m\ge1$ (the case $m=1$ is in
+the rank development, but not as a separate comparator statement). Adding the statement
+alone would enlarge the six-statement closure; proving it would add a development of its
+own. The Tate conjecture beyond dimension two is outside the scope for the same reason
+\src{4}.
+\end{solution}

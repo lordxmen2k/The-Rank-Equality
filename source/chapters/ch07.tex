@@ -1,0 +1,432 @@
+\chapter{The invariants of the refined conjecture: a table of nine curves}
+\label{ch:07}
+\chapterlead{This chapter computes, one at a time, the quantities that appear in the
+refined Birch and Swinnerton-Dyer identity for nine semistable elliptic curves over the
+rational numbers whose bad primes are all at least five. The local data at the bad primes,
+the real period, the torsion subgroup, the regulator, the analytic rank and the leading
+Taylor coefficient are produced by the code of the book, and the quotient of the analytic
+side by the arithmetic side is reported for each curve. The nine quotients equal $1$ to
+five decimal places. The last section states what the computation establishes, which is a
+numerical consistency check on nine curves, and what it leaves open, which is the identity
+itself.}
+
+\section{The refined identity}
+
+Fix an elliptic curve $E$ over $\mathbb{Q}$ and write $r_{\mathrm{alg}} =
+\operatorname{rank} E(\mathbb{Q})$ and $r_{\mathrm{an}} = \operatorname{ord}_{s=1} L(E,s)$.
+The Taylor coefficients at the centre are written $c_j = L^{(j)}(E,1)/j!$, so that
+$c_{r}$ is the first non-zero coefficient when $r = r_{\mathrm{an}}$. The \emph{refined}
+form of the conjecture of Birch and Swinnerton-Dyer predicts the equality of the two ranks
+and the value of that coefficient. In the conventions of Section~1.1 of the manuscript of
+19 December 2026 \src{5} and of the companion paper of 7 October 2026 \src{20} it reads
+\begin{equation}\label{eq:ch07-refined}
+  c_{r_{\mathrm{alg}}} = \frac{L^{(r_{\mathrm{alg}})}(E,1)}{r_{\mathrm{alg}}!}
+  = \frac{\Omega\,\operatorname{Reg}\,|\Sha(E)|\,\prod_p c_p}
+         {\bigl|E(\mathbb{Q})_{\mathrm{tors}}\bigr|^2}.
+\end{equation}
+A reader who meets the formula first in Wiles's official description \src{19} should read
+the right-hand side as the same product with the period normalised as $R_\infty$ and the
+local factors placed differently; Chapter~1 records the correspondence, and the book keeps
+to \eqref{eq:ch07-refined} throughout.
+
+Every factor on the right of \eqref{eq:ch07-refined} is computed in this chapter. The
+\emph{real period}\idx{real period} $\Omega$ is the integral of $|\omega|$ over the real
+points $E(\mathbb{R})$ for the invariant differential $\omega = dx/(2y + a_1x + a_3)$; the
+\emph{regulator}\idx{regulator} $\operatorname{Reg}$ is the determinant
+$\det(B(P_i,P_j))$ of the height pairing on a basis of $E(\mathbb{Q})$ modulo torsion,
+taken to be $1$ for the empty basis; $\bigl|E(\mathbb{Q})_{\mathrm{tors}}\bigr|$ is the
+order of the \emph{torsion subgroup}\idx{torsion subgroup}; $c_p$ is the \emph{Tamagawa
+number}\idx{Tamagawa number} at $p$, equal to $1$ at every prime of good reduction, so that
+$\prod_p c_p$ is a product over the primes dividing the conductor; and $|\Sha(E)|$ is the
+order of the \emph{Tate--Shafarevich group}\idx{Tate--Shafarevich group}, which the
+companion manuscript \src{7} reports to be finite for every abelian variety over a number
+field.
+
+The identity \eqref{eq:ch07-refined} is not among the theorems of the release. The
+manuscript proves the equality of ranks and then says of the coefficient: \emph{We do not
+determine $c_{r_{\mathrm{alg}}}$ in general} \src{5}; the preprint README says that the
+release \emph{leaves the leading coefficient undetermined in general} \src{10}. This
+chapter makes no attempt on the general statement. It computes both sides of
+\eqref{eq:ch07-refined} for nine curves and prints the quotient
+\begin{equation}\label{eq:ch07-quotient}
+  Q(E) = \frac{c_{r}\,\bigl|E(\mathbb{Q})_{\mathrm{tors}}\bigr|^2}
+              {\Omega\,\operatorname{Reg}\,\prod_p c_p},
+  \qquad r = r_{\mathrm{alg}},
+\end{equation}
+which \eqref{eq:ch07-refined} predicts to be the integer $|\Sha(E)|$. Where the quotient is
+$1$ at the printed precision the two sides agree; Section~\ref{sec:ch07-limits} is explicit
+about how much that agreement is worth.
+
+\section{The nine curves}
+
+The nine curves are listed in Table~\ref{tab:ch07-curves}. Each is given by an integral
+Weierstrass model in the coordinates of the curve file of the book.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The nine curves, by the coefficients of their Weierstrass models.}
+\label{tab:ch07-curves}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+curve & equation \\
+\midrule
+11a1   & $y^2 + y = x^3 - x^2 - 10x - 20$ \\
+17a1   & $y^2 + xy + y = x^3 - x^2 - x - 14$ \\
+19a1   & $y^2 + y = x^3 + x^2 - 9x - 15$ \\
+37a1   & $y^2 + y = x^3 - x$ \\
+43a1   & $y^2 + y = x^3 + x^2$ \\
+53a1   & $y^2 + xy + y = x^3 - x^2$ \\
+61a1   & $y^2 + xy = x^3 - 2x + 1$ \\
+389a1  & $y^2 + y = x^3 + x^2 - 2x$ \\
+5077a1 & $y^2 + y = x^3 - 7x + 6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All nine are semistable, and for each of them bad reduction is confined to a single prime,
+the conductor $N$ itself: $11$, $17$, $19$, $37$, $43$, $53$, $61$, $389$ and $5077$. The
+ranks run through $0$, $1$, $2$ and $3$: the rank-zero curves 11a1, 17a1 and 19a1, the
+rank-one curves 37a1, 43a1, 53a1 and 61a1, the rank-two curve 389a1 and the rank-three
+curve 5077a1, as recorded in Table~\ref{tab:ch07-main}. For 389a1 and 5077a1 the height
+pairing is evaluated at $8$ doubling steps instead of the default $9$, a choice recorded in
+the curve file; the tail bound of Chapter~6 then applies at that depth.
+
+The selection is constrained by what the routines can certify. The routine
+\texttt{local\_data} of \texttt{code/bsd.py} (lines 53--85) raises a
+\texttt{SemistableError} on five tests: a coefficient that is not an integer (line 56), a
+vanishing discriminant (line 60), a bad prime below $5$ (line 63), a bad prime at which
+$v_p(\Delta) \ge 12$, where the model may not be minimal (line 65), and a bad prime at which
+$v_p(c_4) > 0$, which is additive reduction (line 70). Two of the tests refuse candidates
+that would otherwise be natural. The curve $y^2 + y = x^3 - 7$ has $\Delta = -3^9$ and is
+refused for the bad prime $3$; the curve $y^2 + y = x^3 - 2x^2 - 9x - 6$ has
+$\Delta = 4805 = 5\cdot 31^2$ and $c_4 = 496 = 16\cdot 31$, so $v_{31}(c_4) = 1$, and it is
+refused as additive at $31$. The refusal is a limit of the code and not a property of the
+curve: the routine implements the semistable multiplicative fibres, and the cases $p = 2, 3$
+and the additive fibres are not implemented. A curve of conductor $89$, for instance
+$y^2 + xy = x^3 + x^2 - x$ with $\Delta = 89$, passes every test and would give a tenth row
+with $c_{89} = 1$. The nine are therefore a selection among the admitted curves, chosen to
+span the four ranks, and not the complete list. The numbers in this paragraph are computed
+by the code of this chapter.
+
+\section{Local data at the bad primes}
+
+Let $E$ be an integral Weierstrass model with discriminant $\Delta \ne 0$ and let $p$ be a
+prime dividing $\Delta$. The reduction at $p$ is multiplicative exactly when
+$v_p(c_4) = 0$; a curve is \emph{semistable}\idx{semistable curve} when this holds at every
+bad prime. In the semistable case the conductor is the product of the bad primes,
+$N = \prod_{p\mid\Delta} p$, which is the semistable form of Ogg's formula; the routine
+forms $N$ by multiplying the primes of $\Delta$ (lines 75--77 of the listing below). At each
+bad prime two bits determine the local factor: whether the reduction is split, and the
+valuation $v_p(\Delta)$. The routine below is the whole of the local computation.
+
+\listing{B_local}
+
+Line 71 tests the splitting by Euler's criterion: $p$ is split exactly when $-c_6$ is a
+square in $\mathbb{F}_p$. In the multiplicative case and for $p \ge 5$ this is the criterion
+of Tate's algorithm, and $v_p(\Delta)$ then determines $c_p$ through \eqref{eq:ch07-cp}. The
+two bits determine $c_p$, $a_p$ and the local root number $w_p$:
+\begin{equation}\label{eq:ch07-cp}
+  c_p = \begin{cases}
+    v_p(\Delta), & p \text{ split},\\
+    2, & p \text{ nonsplit and } v_p(\Delta) \text{ even},\\
+    1, & p \text{ nonsplit and } v_p(\Delta) \text{ odd},
+  \end{cases}
+\end{equation}
+and
+\begin{equation}\label{eq:ch07-root}
+  a_p = \begin{cases} +1, & p \text{ split},\\ -1, & p \text{ nonsplit},\end{cases}
+  \qquad
+  w_p = \begin{cases} -1, & p \text{ split},\\ +1, & p \text{ nonsplit}.\end{cases}
+\end{equation}
+The three cases for $c_p$ are recorded on line 72, the signs of $a_p$ and $w_p$ on lines
+73--74. The global sign of the functional equation is then
+\begin{equation}\label{eq:ch07-eps}
+  \epsilon = -\prod_{p\mid N} w_p,
+  \qquad\text{so that}\qquad
+  \Lambda(E,s) = \epsilon\,\Lambda(E,2-s),
+\end{equation}
+which the routine forms on lines 78--80, and which must satisfy
+$\epsilon = (-1)^{r_{\mathrm{an}}}$.
+
+Since all nine conductors are prime, each row has one bad prime and one local factor. Three
+curves have $v_p(\Delta) > 1$: $\Delta(11a1) = -11^5$, $\Delta(17a1) = -17^4$ and
+$\Delta(19a1) = -19^3$. For these $-c_6$ is a square modulo $p$ --- for 11a1, $c_6 = 20008$
+and $-20008 \equiv 1$ modulo $11$ --- so $c_{11} = 5$, $c_{17} = 4$ and $c_{19} = 3$,
+reproducing the column $\prod c_p$ of Table~\ref{tab:ch07-main} in its first three rows. The
+remaining six curves have $v_p(\Delta)$ equal to $1$, so $c_p = 1$ whether or not the
+reduction is split, and only the sign $\epsilon$ records the splitting: of the six, only
+389a1 is split, and it is the only one of the six with $\epsilon = +1$. The four rows with
+$\epsilon = +1$ (11a1, 17a1, 19a1 and 389a1) carry analytic ranks $0, 0, 0, 2$, and the five
+rows with $\epsilon = -1$ carry $1, 1, 1, 1, 3$, in agreement with
+$\epsilon = (-1)^{r_{\mathrm{an}}}$.
+
+\section{The real period}
+
+Put $Y = 2y + a_1x + a_3$; the curve becomes $Y^2 = 4X^3 - g_2X - g_3$ with
+\begin{equation}\label{eq:ch07-g2g3}
+  g_2 = c_4/12, \qquad g_3 = c_6/216,
+\end{equation}
+and $\omega = dX/Y$. The period is $\Omega = \int_{E(\mathbb{R})}|\omega|$. Let
+$e_1, e_2, e_3$ be the roots of $4X^3 - g_2X - g_3$, ordered with $e_1$ first and the other
+two by decreasing imaginary part (lines 98--120 of \texttt{code/bsd.py}); when $\Delta > 0$
+the three roots are real and $e_1 > e_2 > e_3$, while for $\Delta < 0$ the roots $e_2$ and
+$e_3$ are complex conjugates. Put
+\begin{equation}\label{eq:ch07-agm}
+  A = M\bigl(\sqrt{e_1 - e_3},\ \sqrt{e_1 - e_2}\bigr),
+  \qquad
+  \omega_1 = \int_{e_1}^{\infty}\frac{dX}{\sqrt{4X^3 - g_2X - g_3}} = \frac{\pi}{2A},
+\end{equation}
+where $M$ is the arithmetic-geometric mean\idx{arithmetic-geometric mean}, the common limit
+of $a_{n+1} = (a_n + b_n)/2$ and $b_{n+1} = \sqrt{a_nb_n}$ from positive initial terms. The
+integral of $|\omega|$ over $E(\mathbb{R})$ is then
+\begin{equation}\label{eq:ch07-omega}
+  \Omega = \begin{cases}
+    2\omega_1 = \pi/A, & \Delta < 0 \text{ ($E(\mathbb{R})$ connected)},\\
+    4\omega_1 = 2\pi/A, & \Delta > 0 \text{ ($E(\mathbb{R})$ has two components)}.
+  \end{cases}
+\end{equation}
+In the second case $E(\mathbb{R})$ has an unbounded component and an egg; the unbounded
+component contributes $2\omega_1$ and the egg contributes another $2\omega_1$, which is the
+factor $4$. The routine below carries out \eqref{eq:ch07-agm} and \eqref{eq:ch07-omega}.
+
+\listing{B_period}
+
+The code follows the formulas exactly: lines 125--126 form $g_2$ and $g_3$; lines 128--131
+solve $X^3 - (g_2/4)X - (g_3/4) = 0$ and take the two square roots; lines 132--138 iterate
+the mean; lines 140--143 set out the branch of \eqref{eq:ch07-omega}. Two conventions
+should be read from the listing. First, the square root $\sqrt{a_nb_n}$ in the loop is
+taken on the branch for which $|a_n - b_n| \le |a_n + b_n|$ (line 135); the same rule selects
+the root in the complex case, so that the iteration converges when $e_2$ and $e_3$ are
+conjugate. Second, the variable named \texttt{omega1} on line 140 equals $\pi/A = 2\omega_1$
+and not $\omega_1$: the function returns twice it when $\Delta > 0$ (line 142) and once
+when $\Delta < 0$ (line 143), which is the piecewise formula \eqref{eq:ch07-omega}. Six of
+the nine curves have $\Delta < 0$ and three (37a1, 389a1, 5077a1) have $\Delta > 0$, so the
+branch is exercised both ways; the periods in the table are $1.26920930$ for 11a1,
+$5.98691729$ for 37a1, $4.98042512$ for 389a1 and $4.15168798$ for 5077a1.
+
+\section{Torsion and the reduction bound}
+
+For a prime $p \ge 5$ of good reduction the reduction map
+$E(\mathbb{Q})_{\mathrm{tors}} \to E(\mathbb{F}_p)$ is injective, so the order of the
+torsion subgroup divides $\#E(\mathbb{F}_p)$ and therefore divides the gcd of the counts at
+the first three good primes $p \ge 5$. The routine \texttt{Curve.torsion} (lines 191--230 of
+\texttt{code/weierstrass.py}) computes that gcd, then searches points of small height, keeps
+those of finite order at most the bound, closes them under addition, and reports the order
+of the resulting subgroup together with a flag which is true when that order divides the
+bound.
+
+\listing{W_torsion}
+
+For the nine curves the bound and the reported order are as follows. For 11a1 the primes
+are $5$, $7$ and $13$ (the bad prime $11$ is skipped) with counts $5$, $10$ and $10$; the
+bound is $5$ and the reported order $5$. For 17a1 the primes are $5$, $7$, $11$ with counts
+$8$, $4$, $12$; bound $4$, order $4$. For 19a1 they are $5$, $7$, $11$ with counts $3$, $9$,
+$9$; bound $3$, order $3$. For 37a1, 43a1, 61a1 and 389a1 the bound is $1$ and the order is
+$1$. For 53a1 the counts are $6$, $12$, $12$, the bound is $6$ and the order is $1$; for
+5077a1 the counts are $10$, $12$, $18$, the bound is $2$ and the order is $1$. The table
+prints the order so found, and the flag is true in every case.
+
+The check built into the routine is one-directional. A searched point is retained only if
+its order is at most the bound, and the subgroup generated by such points has order dividing
+the bound by construction; the flag therefore records a consistency between the search and
+the reduction bound rather than completeness of the subgroup. In the rows for 53a1 and
+5077a1 the reported order $1$ is a proper divisor of the bound, so the statement that the
+torsion is trivial there rests on the bounded search: a torsion point of height beyond the
+search bounds would not have been found. In the rows where the order attains the bound
+(11a1, 17a1, 19a1) the search leaves no room.
+
+\section{The analytic rank and the leading coefficient}
+
+The code evaluates $L(E,s)$ at points of a circle around $s=1$ by the approximate functional
+equation of Chapter~4 and recovers the Taylor coefficients by Cauchy's theorem. For
+$\rho > 0$ and $m \ge 1$ put $\zeta = e^{2\pi i/m}$. Then
+\begin{equation}\label{eq:ch07-cauchy}
+  c_k = \frac{1}{2\pi i}\oint_{|s-1|=\rho}\frac{L(E,s)}{(s-1)^{k+1}}\,ds,
+  \qquad
+  \frac{1}{m}\sum_{j=0}^{m-1}\frac{L(E,1+\rho \zeta^j)\,\zeta^{-jk}}{\rho^k}
+  = \sum_{\ell \ge 0} c_{k+\ell m}\,\rho^{\ell m}.
+\end{equation}
+The identity on the right is the discrete version of the integral: expanding
+$L(E,1+w) = \sum_n c_n w^n$ and averaging the characters $\zeta^{j(n-k)}$ leaves exactly the
+terms with $n \equiv k$ modulo $m$. The first omitted term is $c_{k+m}\rho^{m}$, so with
+$m = 32$ and $\rho = 0.25$ the quadrature error is of the order of $\rho^{32} = 2^{-64}$.
+The defaults of \texttt{LSeries.taylor} (line 211 of \texttt{code/lfunction.py}) and of
+\texttt{LSeries.analytic\_rank} (line 232) are $\rho = 0.25$, $m = 32$ and $k_{\max} = 6$;
+the analytic rank is the first $k \le 6$ whose coefficient exceeds the threshold
+$10^{-9}\max(S,1)/\rho^k$, where $S$ is the largest $|L|$ on the circle (lines 232--237),
+and the leading coefficient printed is the real part of that coefficient (line 206 of
+\texttt{code/bsd.py}).
+
+For rank zero the leading coefficient is $c_0 = L(1)$, the value the integral in
+\eqref{eq:ch07-cauchy} gives at $k = 0$; the rows for 11a1, 17a1 and 19a1 print
+$L(1) = 0.25384186$, $0.38676994$ and $0.45325324$. For 37a1 the first coefficient is
+$c_1 = 0.30599977$, for 389a1 $c_2 = 0.75931650$ and for 5077a1 $c_3 = 1.73184990$. The
+largest index needed is $3$, well inside $k_{\max} = 6$.
+
+\section{The quotient and the table}
+
+The routine \texttt{analyse} of \texttt{code/bsd.py} (lines 199--223) assembles the pieces
+in order: the local data and the coefficients $a_p$ at the bad primes (lines 201--204), the
+analytic rank and the Taylor coefficients (lines 205--206), a basis of the rational points
+with its regulator and saturation (line 207), the torsion (line 208), the period (line 209),
+the product of the local factors (lines 210--212), and the quotient (line 214). Its body is
+the listing below.
+
+\listing{B_analyse}
+
+Table~\ref{tab:ch07-main} is the result. It is the main arithmetic table of the book: eleven
+columns, one row per curve.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{The nine curves: conductor, sign, the two ranks, leading coefficient, real period,
+regulator, torsion order, product of the local factors, and the quotient computed by the
+code of this chapter.}
+\label{tab:ch07-main}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+curve & $N$ & $\epsilon$ & $r_{\mathrm{an}}$ & $r_{\mathrm{alg}}$ & $c_r$ & $\Omega$ &
+$\operatorname{Reg}$ & $|{\mathrm{tors}}|$ & $\prod c_p$ & $\Sha$ \\
+\midrule
+11a1   & 11   & $+1$ & 0 & 0 & 0.25384186 & 1.26920930 & 1.00000000 & 5 & 5 & 1.00000 \\
+17a1   & 17   & $+1$ & 0 & 0 & 0.38676994 & 1.54707975 & 1.00000000 & 4 & 4 & 1.00000 \\
+19a1   & 19   & $+1$ & 0 & 0 & 0.45325324 & 1.35975973 & 1.00000000 & 3 & 3 & 1.00000 \\
+37a1   & 37   & $-1$ & 1 & 1 & 0.30599977 & 5.98691729 & 0.05111141 & 1 & 1 & 1.00000 \\
+43a1   & 43   & $-1$ & 1 & 1 & 0.34352397 & 5.46868953 & 0.06281677 & 1 & 1 & 1.00000 \\
+53a1   & 53   & $-1$ & 1 & 1 & 0.43586382 & 4.68764105 & 0.09298221 & 1 & 1 & 0.99999 \\
+61a1   & 61   & $-1$ & 1 & 1 & 0.48567365 & 6.13319315 & 0.07918801 & 1 & 1 & 1.00000 \\
+389a1  & 389  & $+1$ & 2 & 2 & 0.75931650 & 4.98042512 & 0.15246177 & 1 & 1 & 0.99999 \\
+5077a1 & 5077 & $-1$ & 3 & 3 & 1.73184990 & 4.15168798 & 0.41714522 & 1 & 1 & 1.00000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The last column is the quotient \eqref{eq:ch07-quotient}. It is $1.00000$ in seven rows and
+$0.99999$ in the rows for 53a1 and 389a1; the two values $0.99999$ are reported as the code
+prints them and are not rounded to $1.00000$. Since the factors are printed to eight
+decimals and the quotient to five, the loss of three digits between the two sides is the
+numerical error of the computation and not a feature of the curves. The columns
+$r_{\mathrm{an}}$ and $r_{\mathrm{alg}}$ agree in every row.
+
+\begin{findingbox}[Nine quotients]
+For the nine curves of Table~\ref{tab:ch07-main} the quotient \eqref{eq:ch07-quotient} lies
+between $0.99999$ and $1.00000$: the arithmetic product
+$\Omega\operatorname{Reg}\prod_p c_p/|E(\mathbb{Q})_{\mathrm{tors}}|^2$ reproduces the
+analytic leading coefficient $c_r$ to five decimal places in all nine rows, and the analytic
+rank and the rank of the searched rational points agree in all nine. The computation is
+consistent with refined Birch and Swinnerton-Dyer for these nine curves with $|\Sha(E)| = 1$.
+\end{findingbox}
+
+\section{The limits of the table}\label{sec:ch07-limits}
+
+The table is a bounded computation on nine curves, and the bounds can be listed. They are
+stated in the box below and discussed in the paragraphs that follow.
+
+\begin{caveatbox}[What the table does not prove]
+The nine curves are semistable with prime conductor at least $5$; the cases $p = 2, 3$ and
+the additive fibres lie outside the routines. The heights are taken at $9$ doubling steps
+($8$ for 389a1 and 5077a1) with the tail bound of Chapter~6, and the regulator is built from
+a bounded point search and a saturation against roots of order $2, 3, 5, 7$. The point
+search covers $x = a/b^2$ with $|a| \le 400$ and $1 \le b \le 20$, and the rank is read from
+it with the analytic rank as target. The torsion is the subgroup generated by searched
+points, certified only by dividing the reduction bound. The Taylor coefficients come from
+$32$ points on a circle of radius $0.25$ with a threshold of $10^{-9}$. Agreement of nine
+quotients to five decimals is a consistency check on those nine computations; it is not a
+proof of \eqref{eq:ch07-refined} for the nine curves, let alone for all curves.
+\end{caveatbox}
+
+The restriction to semistable curves with all bad primes at least $5$ is a restriction of the
+code and not of the conjecture. The routine \texttt{local\_data} implements the
+multiplicative fibres only; at $p = 2$ and $p = 3$ the classification of the reduced fibre
+needs more cases, and the additive fibres need more still. The nine curves have prime
+conductor, one bad fibre each, and the local factors of \eqref{eq:ch07-cp}. A curve with a
+bad prime below $5$ or with additive reduction is refused, as Section~2 records.
+
+The heights and the regulator. The canonical heights are those of Chapter~6, the limit of
+$4^{-n} h_x([2^n]P)$, evaluated at depth $n = 9$, or $n = 8$ for 389a1 and 5077a1, together
+with the tail bound $\tfrac{4}{3}|A_n - A_{n-1}|$; the table prints the regulator, not its
+bound. The regulator is the determinant of the pairing matrix of a basis found by a greedy
+search over points of bounded height (Chapter~6) and then saturated against $n$-th roots for
+$n \in \{2, 3, 5, 7\}$. A basis that were a proper sublattice of index $d$ would inflate the
+regulator by $d^2$ and deflate the quotient by the same $d^2$; the nine quotients being $1$
+to five decimals says that no such sublattice passed undetected for these nine curves within
+the search bounds.
+
+The search. Rational points are sought in the range $x = a/b^2$ with $|a| \le 400$ and
+$1 \le b \le 20$, at most $36$ candidates are kept, and the independence test uses the
+height pairing at $5$ doubling steps. The rank $r_{\mathrm{alg}}$ in the table is the number
+of independent points found; since the search is asked for $r_{\mathrm{an}}$ independent
+points and stops on reaching them, the agreement $r_{\mathrm{alg}} = r_{\mathrm{an}}$ in all
+nine rows is a check that the search reached its target, not an independent determination of
+the rank. A point of large height missed by the search would have produced a smaller
+$r_{\mathrm{alg}}$ and a different row.
+
+The analytic side. The rank and $c_r$ are read from Taylor coefficients computed on a circle
+of radius $0.25$ with $32$ nodes. The quadrature error falls as $\rho^{32} = 2^{-64}$, but
+the evaluation of $L$ itself carries the truncation bound of the finite series of Chapter~4,
+and the rank test declares $c_k$ zero when it lies below $10^{-9}\max(S,1)/\rho^k$. A
+coefficient that is small but non-zero could thus be read as zero, and a coefficient read as
+non-zero is accurate only to the threshold. The two rows that print $0.99999$ show the size
+of the accumulated error, of order $10^{-5}$ in the quotient.
+
+The identity itself. Nothing computed here is a proof of \eqref{eq:ch07-refined} for the
+nine curves, and the nine curves are not a sample from which the general statement could be
+inferred. The general statement is open: the release of 19 December 2026 does not determine
+$c_{r_{\mathrm{alg}}}$ \src{5}, and the theorem of 7 October 2026 \src{20} covers the curves
+whose full $q$-power Selmer group has corank $0$ or $1$ at some prime $q$, a hypothesis that
+is not checked against the nine curves here. What the table offers is a check on the
+conventions: the local factors, the period branch, the height normalisation and the sign
+combine to the analytic coefficient in nine cases. An error in any of these conventions
+would move the quotient off $1$.
+
+Finally, the source of the numbers. No invariant in the table is quoted from a database;
+each is computed by the code of this chapter. Where a value agrees with one tabulated in the
+literature, the agreement is a check on the computation and not a source for the table.
+
+\section{Exercises}
+
+\begin{exercise}
+For 11a1, $y^2 + y = x^3 - x^2 - 10x - 20$, compute $c_4 = 496$ and $c_6 = 20008$.
+(a) Show that $-c_6 \equiv 1 \pmod{11}$, so that the reduction at $11$ is split
+multiplicative. (b) Deduce $c_{11} = 5$ from \eqref{eq:ch07-cp} and $w_{11} = -1$ from
+\eqref{eq:ch07-root}, and then $\epsilon = +1$ from \eqref{eq:ch07-eps}. (c) Compare with the 11a1 row of
+Table~\ref{tab:ch07-main} and say which column records the splitting.
+\end{exercise}
+
+\begin{exercise}
+Let $c_k$ be the Taylor coefficients of $L(E,s)$ at $s = 1$. Show that the integral in
+\eqref{eq:ch07-cauchy} gives $c_k$ for every $k$, and that for a curve with
+$r_{\mathrm{an}} = 0$ the leading coefficient of \eqref{eq:ch07-refined} is $c_0 = L(E,1)$.
+Explain why the discrete sum in \eqref{eq:ch07-cauchy} agrees with $c_k$ up to the term
+$c_{k+32}\rho^{32}$ when $m = 32$, and why $m = 32$ is more than enough for the indices
+$k \le 6$ used here.
+\end{exercise}
+
+\begin{exercise}
+Suppose that \eqref{eq:ch07-refined} held exactly for every elliptic curve over
+$\mathbb{Q}$. Show that the quotient \eqref{eq:ch07-quotient} would then be a positive
+integer for every curve. Explain why the printed value $0.99999$ for 53a1 is therefore an
+error of the computation and not evidence against the integrality of $|\Sha(E)|$, and why
+agreement to five decimals is not a proof that $|\Sha(E)| = 1$.
+\end{exercise}
+
+\begin{exercise}
+The curve $E : y^2 + y = x^3 - 2x^2 - 9x - 6$ has $\Delta = 4805 = 5\cdot 31^2$ and
+$c_4 = 496$. Show that $v_{31}(c_4) = 1$ and explain which test of \texttt{local\_data}
+refuses $E$, quoting the message. Then show that $E' : y^2 + xy = x^3 + x^2 - x$ has
+$\Delta = 89$ and is accepted with $c_{89} = 1$, and that $E'' : y^2 + y = x^3 - 7$ is
+refused for a different reason, quoting that message too.
+\end{exercise}
+
+\begin{exercise}
+Use the 11a1 row of Table~\ref{tab:ch07-main}: compute
+\[
+  0.25384186 \times 25 \big/ \bigl(1.26920930 \times 1.00000000 \times 5\bigr)
+\]
+and verify that the result is $1.00000$ to five decimal places. State which of the factors
+of \eqref{eq:ch07-quotient} equal $1$ in this row and why.
+\end{exercise}

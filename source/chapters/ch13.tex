@@ -1,0 +1,335 @@
+\chapter{The solution module and the shape of its proof}
+\label{ch:13}
+\chapterlead{The comparator challenge of Chapter 12 is discharged by a Lean 4 file of 108
+lines, and this chapter reads the file rather than its subject matter. It names the imports
+the file prints, the two private lemmas that carry the local polynomials to the coefficients
+and then to equality on the half-plane of absolute convergence, and the count of the closure
+on which those lemmas stand. It also records the namespaced restatement of the definitions,
+the native compilation of nine Chase modules and the review note of pull request 10. The
+chapter closes with what the shape of the file does and does not establish.}
+
+\section{The file and its imports}
+\idx{solution module}%
+The solution module for the rank-equality challenge is
+\texttt{lean/\allowbreak OAI/\allowbreak NumberTheory/\allowbreak BSD/\allowbreak WeakBSD.lean}, a file of 108 lines \src{22}. Its header,
+reproduced below, is eleven lines: the \texttt{module} command, one public import, four
+further imports, the namespace \texttt{OAI.NumberTheory.BSD} and two opened namespaces
+(lines 18--28).
+
+\listing{Weak_imports}
+
+\texttt{public import Mathlib} is the only public import; the four development imports are
+private to the file. Mathlib supplies the objects named in the statements: the Weierstrass
+curve and its affine model, the predicate \texttt{IsElliptic}, the coefficient function
+\texttt{E.LFunction} and the series \texttt{E.LSeries}, with the polynomial and
+\texttt{ArithmeticFunction} vocabulary of the first lemma (lines 32 and 42). The docstring
+at line 30 calls the object \emph{Mathlib's L-series}, which identifies the series on the
+right of \texttt{lSeries\_eq}.
+
+The import \texttt{OAI.NumberTheory.BSD.RADCOM} is the RADCOM development. The only name of
+that development called in the file is \texttt{RADCOM.main}, at line 97; it supplies the
+pair \texttt{hex} and \texttt{hrank} from which the proof of \texttt{weakBSD} is assembled.
+The import \texttt{OAI.NumberTheory.RankCircuits.LT.Coda} brings the
+\texttt{RankCircuits.LT} namespace into scope, and the only call into that namespace is
+\texttt{RankCircuits.LT.modularity} at line 53, which returns the \texttt{Atlas} \texttt{A}
+and the hypothesis \texttt{hp} that the local polynomials of \texttt{E} match the atlas.
+This is the atlas of local polynomials on which the first lemma works.\idx{atlas}
+
+The remaining two imports are opened at line 28, under the namespaces
+\texttt{RankCircuits.XL.Classic} and \texttt{Transcendence.Modularity}. The first is the
+import that names the L-series machinery: the file's second lemma uses the class
+\texttt{EllipticRank.IsLFunction} (line 51), the local factor
+\texttt{EllipticRank.localFactor} (lines 55--56) and the product operator
+\texttt{HasProd}. The second, whose module path ends in
+\texttt{GalEC.EulerProof}, is the modularity and Euler-product side of the same
+development; the file closes the comparison of products with \texttt{A.euler hs} at line
+58. The listing records the module names but not the declaration that each supplies; the
+book attributes only the uses that the file's text prints.
+
+The import list explains in one glance why a short file can rest on a long development. The
+module imports the whole analytic theory and then names, outside its own two private lemmas,
+a single entry point, \texttt{RADCOM.main}. The solution is short because the proof is a
+call, and Chapter 14 describes the check that the call is sound.
+
+\section{The coefficients from the atlas}
+\idx{local polynomial}%
+The first private lemma, lines 30--48, is stated inside
+\texttt{namespace OAI.NumberTheory.BSD} and marked \texttt{private}. Its docstring says that
+the matching local polynomials determine all coefficients of Mathlib's L-series. The
+listing below is the whole of it.
+
+\listing{Weak_atlas}
+
+The type of \texttt{atlas\_coeff} takes an elliptic curve \texttt{E} over $\mathbb Q$, an
+\texttt{Atlas} \texttt{A}, the hypothesis
+\[
+\begin{aligned}
+  &\texttt{hp}:\quad \forall q:\texttt{Nat.Primes},\\
+  &\qquad (\texttt{E.baseChange}\ \mathbb Q_{[q]}).\texttt{localPolynomial}\ \mathbb Z_{[q]}\\
+  &\qquad = \texttt{A.poly}\ q,
+\end{aligned}
+\]
+and a natural number $n$; it concludes \texttt{E.LFunction n = A.coeff n}. In words: if at
+every prime $q$ the local polynomial of $E$ over $\mathbb Q_q$ equals the polynomial of the
+atlas at $q$, then the $n$-th Dirichlet coefficient of the $L$-series of $E$ equals the
+$n$-th coefficient of the atlas.
+
+The proof has three steps and no analysis. Lines 34--41 form the pair identity
+\texttt{EC.pair E q = (A.trace q, A.det q)}: the proof takes the equality of local
+polynomials \texttt{hp q}, rewrites it by \texttt{EC.localPolynomial\_eq} and
+\texttt{Atlas.poly}, and compares the coefficients of $X$ and $X^2$ in the resulting
+polynomial identity. Lines 42--45 identify the arithmetic function built from
+\texttt{A.coeff} with the Euler product of \texttt{A.trace} and \texttt{A.det}, using
+\texttt{eq\_euler\_iff} together with \texttt{A.coeff\_one} and the recurrence
+\texttt{A.coeff\_rec}. Lines 46--48 rewrite \texttt{E.LFunction} by
+\texttt{EC.LFunction\_eq}, substitute the pair identity and evaluate at $n$.
+
+The atom that the lemma encodes is a dictionary: local data at every prime determine the
+Dirichlet coefficients. It is a lemma about the atlas, not a global analytic fact. Its
+hypothesis is a pointwise matching of polynomials at each prime; its conclusion is an
+equality of two integers at an index $n$; and nothing in its type mentions complex numbers,
+convergence, continuation, a zero or an order. The recurrence \texttt{A.coeff\_rec} is the
+arithmetic engine that produces the coefficients of an Euler product from the trace and the
+determinant, and the only input from $E$ is the matching hypothesis. The global inputs, the
+existence of the atlas and the agreement with $E$ at every prime, are supplied from outside,
+in \texttt{lSeries\_eq} by the modularity development. The Euler product itself is the
+object of Section 1.1 of \src{5}; the lemma is the arithmetic step that makes it usable in
+the comparison that follows.
+
+\section{Uniqueness on the half-plane}
+\idx{meromorphic continuation}%
+The second private lemma, lines 50--58, is the bridge from the atlas to the $L$-series on
+the half-plane where the Euler product converges. The listing below gives its type and its
+proof.
+
+\listing{Weak_lseries}
+
+Lines 50--52 declare, for an elliptic curve $E$ over $\mathbb Q$, a function
+$L:\mathbb C\to\mathbb C$ satisfying \texttt{EllipticRank.IsLFunction E L}, a point
+$s\in\mathbb C$ with $3/2<\operatorname{Re}s$, the equality \texttt{L s = E.LSeries s}.
+The hypothesis on $s$ is the half-plane of absolute convergence of the Euler product, the
+same half-plane as in Chapter 1 and in Section 1.1 of \src{5}.
+
+The proof is the uniqueness of the limit of a product. Line 53 obtains from
+\texttt{RankCircuits.LT.modularity} a triple whose first and third components are the atlas
+$A$ and the matching hypothesis \texttt{hp}; the middle component is not used. Line 54
+applies \texttt{(hL.2 s hs).unique}: the class \texttt{IsLFunction} gives, for $s$ in the
+half-plane, a product representation of $L$, and a product has at most one limit. Line 55
+restates the goal as
+\[
+\begin{aligned}
+  &\texttt{HasProd}\ (\texttt{EllipticRank.localFactor}\ E\ s)\\
+  &\qquad(\texttt{LSeries}\ (\texttt{fun}\ n \Rightarrow
+   (\texttt{E.LFunction}\ n : \mathbb C))\ s).
+\end{aligned}
+\]
+Lines 56--58 unfold the local factor, rewrite with \texttt{hp} and
+\texttt{atlas\_coeff E A hp}, and close with \texttt{A.euler hs}, the convergence of the
+atlas's Euler product for $\operatorname{Re}s>3/2$. Since the local polynomial at every
+prime matches, the Euler factors of $E$ are those of $A$; by \texttt{atlas\_coeff} the
+coefficients are those of $A$; and by \texttt{A.euler} the product converges and has a
+limit. The unique limit is therefore both \texttt{L s} and \texttt{E.LSeries s}.
+
+This is the uniqueness step that turns the atlas into a continuation. In the statement of
+the challenge, the second conjunct of \texttt{HasMeromorphicContinuation} is exactly
+$\forall s,\ 3/2 < \operatorname{Re}s \Rightarrow L\,s = E.\texttt{LSeries}\,s$, so
+\texttt{lSeries\_eq} is that conjunct for any $L$ in the class. The first conjunct,
+meromorphy, is supplied separately in the proof of \texttt{weakBSD} at line 100 from the
+analyticity component \texttt{hL.1} of the same class. Once two functions are meromorphic on
+$\mathbb C$ and agree on the half-plane, the identity theorem on the connected domain
+$\mathbb C$ makes the agreement global; the lemma is stated on the half-plane because that
+is the form in which the challenge asks for it.
+
+\section{The proof of weakBSD}
+The theorem \texttt{weakBSD} is lines 95--104. It is declared under the namespaces
+\texttt{WeierstrassCurve.Affine} and \texttt{Rat} (lines 77 and 91) and its type is
+\texttt{NumberField.WeakBSD E}. The listing below shows the docstring, the statement and
+the proof.
+
+\listing{Weak_proof}
+
+Lines 96--104 are nine lines. Line 97 calls
+\texttt{OAI.NumberTheory.BSD.\allowbreak RADCOM.main E inferInstance} and receives \texttt{hex} and
+\texttt{hrank}. Line 98 extracts from \texttt{hex} a function $L$ and a proof \texttt{hL}
+that $L$ lies in the class \texttt{EllipticRank.IsLFunction E L}, discarding the third
+component. Line 99 applies \texttt{hrank L hL} and receives a natural number $a$, a proof
+\texttt{ha} used in the rewriting of the order at $1$, and \texttt{hr}, which states in
+cardinals that \texttt{Module.rank}\ $\mathbb Z$\ \texttt{E.Point = (a : Cardinal)}. Line 100 assembles the witness: the meromorphy conjunct is
+\texttt{fun z => (hL.1.analyticAt z).meromorphicAt}, analyticity at every point giving
+meromorphy there, and the agreement conjunct is
+\texttt{OAI.NumberTheory.BSD.lSeries\_eq E hL}. Lines 101--104 convert the cardinal
+identity \texttt{hr} to an equality of natural numbers by
+\texttt{Module.finrank\_eq\_of\_rank\_eq}, rewrite the order with the analyticity of $L$ at
+$1$ and with \texttt{ha}, and close the goal by \texttt{rfl}.
+
+The proof term is short because its content sits in the imported development. The
+continuation, the relation between the order of vanishing at $1$ and the rank, and the
+computation of the rank are all produced by \texttt{RADCOM.main}; the module contributes the
+packaging of that output into the challenge's existential, the agreement step of
+\texttt{lSeries\_eq} and the bookkeeping that identifies \texttt{Module.rank} with
+\texttt{Module.finrank}. No case analysis over curves, no estimate and no analytic lemma is
+proved in this file.
+
+Two properties of the file are recorded. It contains no \texttt{sorry}: a search of the 108
+lines finds none, and the only \texttt{sorry} of the release stands in the challenge file
+described in Chapter 12. And the exported term is the one rechecked in the replay reported
+in Chapter 14; the page reports 48 of 48 checks passed for the six challenges, with the
+three axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} and no
+others \src{11}.
+
+\section{The namespaced restatement}
+\idx{namespace}%
+The module ends \texttt{namespace OAI.NumberTheory.BSD} at line 60 and opens a public
+section at line 62. There, in lines 64--89, it states again the two definitions of the
+challenge, and in lines 91--104 the theorem. The restatement is textual: the definition of
+\texttt{HasMeromorphicContinuation} at lines 68--72 reproduces lines 28--32 of the
+challenge file, and the definition of \texttt{WeakBSD} at lines 84--87 reproduces lines
+44--47; the two ranges were compared for this edition and agree line for line \src{22}.
+
+The namespaces are those of the challenge file: \texttt{namespace HasseWeil} at line 64,
+then \texttt{namespace WeierstrassCurve.Affine} and \texttt{namespace NumberField} at lines
+76 and 80, and \texttt{namespace Rat} at line 91. The fully qualified names are therefore
+the names of the challenge: \texttt{HasseWeil.\allowbreak HasMeromorphicContinuation},
+\texttt{WeierstrassCurve.\allowbreak Affine.\allowbreak NumberField.\allowbreak WeakBSD}
+and \texttt{WeierstrassCurve.\allowbreak Affine.\allowbreak Rat.\allowbreak weakBSD}. The namespacing does not weaken the statement,
+because a namespace is a qualification of a name and not a caveat on it: the theorem's type,
+after unfolding the two definitions, is the challenge's
+$\exists L,\ \texttt{HasMeromorphicContinuation}\ E\ L \land
+\texttt{meromorphicOrderAt}\ L\ 1 = \texttt{Module.finrank}\ \mathbb Z\ E.\texttt{Point}$,
+with no extra hypothesis, no change of order and no replacement of meromorphic order by a
+coarser notion.
+
+Three details of the restatement are worth naming. The attribute
+\texttt{@[expose] public section} at line 62 is the challenge file's own device (line 22 of
+the challenge) and exposes the definitions of the section. The module's helper lemmas at
+lines 31 and 50 are \texttt{private} and do not appear in the statement. The
+\texttt{open HasseWeil} at line 78 lets \texttt{HasMeromorphicContinuation} be written
+without qualification inside \texttt{WeierstrassCurve.Affine}; the full name in the type is
+still \texttt{HasseWeil.HasMeromorphicContinuation}. The comparator's harness was tested on
+a changed statement, which it rejected, as well as on an unpermitted axiom and on a
+\texttt{sorry} \src{11}; the match between the two texts is therefore not left to the
+reader's eye alone.
+
+\section{The size of the closure}
+\idx{closure}%
+The counts of the Lean closure are reported on the page of Sutherland \src{11}; this edition
+did not rebuild the development and quotes the figures as printed. The table gives the
+closure for the rank-equality challenge and for all six comparator challenges.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Size of the Lean closure for the rank-equality challenge and for all six comparator
+challenges, as reported on Sutherland's page. The columns are the page's: modules, total
+lines and code lines.}
+\label{tab:ch13-size}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Development & Modules & Lines & Code lines \\
+\midrule
+BSD closure & 14,694 & 2,088,968 & 1,623,746 \\
+All six challenges & 19,775 & 2,937,788 & 2,266,284 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first row is the closure of the rank-equality challenge: 14,694 modules, 2,088,968
+lines and 1,623,746 code lines \src{11}. The second row adds the five other challenges:
+19,775 modules, 2,937,788 lines and 2,266,284 code lines \src{11}. The difference is 5,081
+modules, 848,820 lines and 642,538 code lines for the five challenges beyond the rank
+equality.
+
+The ratio to the solution module is the number the chapter has in view. Dividing the
+2,088,968 lines of the BSD closure by the 108 lines of the file gives
+$2{,}088{,}968/108 = 19{,}342.296\ldots$; in code lines the ratio is
+$1{,}623{,}746/108 = 15{,}034.685\ldots$. In words, the 108-line file sits on a closure of
+about 2.1 million lines, roughly 19,000 lines of development for every line of the module.
+For all six challenges the ratios are $2{,}937{,}788/108 = 27{,}201.740\ldots$ lines and
+$2{,}266{,}284/108 = 20{,}984.111\ldots$ code lines. The figures are counts of Lean text;
+they measure the distance between a statement and the development that discharges it, not
+the coverage of the papers. The scope document lists the six statements \src{4}, and the
+higher symmetric powers of the Riemann hypothesis paper \src{8} are not among them; the
+scope document states that the extension to higher symmetric powers is not part of the
+formalisation \src{4}.
+
+\begin{findingbox}[What the module's shape tells the reader]
+The final block of the file, lines 61--108, is forty-eight lines; in it the two
+definitions of the challenge are restated and \texttt{weakBSD} is proved from
+\texttt{RADCOM.main} \src{22}. That 108-line file sits on a closure of 14,694 modules and
+2,088,968 lines, of which 1,623,746 are code lines \src{11}; the ratio is about 19,342
+lines of closure for each line of the solution module.
+\end{findingbox}
+
+\section{Native compilation}
+\idx{native compilation}%
+The same page reports that nine modules of the family
+\texttt{OAI.NumberTheory.BSD.\allowbreak RADCOM.Chase} were compiled to native code during the build,
+and that the build used Lean v4.34.1 with Mathlib v4.34.1 \src{11}. The nine modules
+belong to the RADCOM development imported at line 21 of the solution module, not to the
+108-line file.
+
+Native compilation affects evaluation. Definitions from the imported development are
+translated into machine code, so that closed computations evaluate quickly during the
+build and the check of the export stays within the time of the replay. In a closure of
+14,694 modules this is a practical matter; it does not change the definitions and it is not
+a proof rule. What it does not add to the kernel check is any trust beyond the kernel's:
+the kernel receives the exported proof term and checks it against the stated type, and the
+page reports the permitted axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound} and no others \src{11}. The native compilation of the nine Chase modules
+does not appear as a fourth axiom and does not turn a computation into a theorem. A reader
+who relies on the kernel for the term, and on the comparator for the match of statements,
+is not relying on the native compiler for either: the compiler's role is speed of
+evaluation, and any failure of the compiler would show in the result of evaluation rather
+than in the validity of the checked term.
+
+\section{The repository's own review note}
+\idx{pull request}%
+Pull request \#10 \src{3} is the change that adds the December 19 manuscripts and the Lean
+formalisation. Its own review note reads, in the repository's wording: \emph{I did not run
+Lean or Comparator locally}. The sentence is the author's statement of what the pull
+request does not itself establish. The merge of the pull request is therefore not a build
+log of the pull request, and the reader should not read it as one. The same pull request
+is where 23,659 changed files, 23,624 new files and 23,600 new Lean sources enter the
+repository \src{3}; those are counts of a change, not of a successful run.
+
+What the note leaves to Sutherland's page \src{11} is the execution: the fresh build, the
+comparator invocation on each of the six challenges and the kernel recheck of each exported
+term, with the report of 48 of 48 checks passed, the three axioms and the verdict times.
+Chapter 14 describes that page and its protocol. The two records do not contradict each
+other: the pull request records what its author did not run, and the page records what the
+replay ran, and the reader should keep both in view.
+
+\begin{caveatbox}[What a short proof term does not mean]
+A nine-line proof term does not mean that the argument is short. It means that the
+reduction to the imported theorem \texttt{RADCOM.main} is short, and the argument itself
+sits in the closure of 2,088,968 lines \src{11}. It also does not mean that the imported
+development was independently refereed: the kernel check covers the exported term, and the
+page's report concerns the six exports, not the 896 pages of prose \src{5}\src{11}.
+\end{caveatbox}
+
+\section{Exercises}
+\begin{exercise}
+State the uniqueness claim that \texttt{lSeries\_eq} implements (lines 50--58), and prove
+the corresponding statement for meromorphic functions: if two functions meromorphic on a
+connected domain $D\subset\mathbb C$ agree on a subset of $D$ with an accumulation point
+in $D$, then they agree on $D$.
+\end{exercise}
+\begin{exercise}
+Explain why agreement on $\operatorname{Re}s>3/2$ together with meromorphy on
+$\mathbb C$ determines a meromorphic function. State where the hypothesis
+$\operatorname{Re}s>3/2$ is used.
+\end{exercise}
+\begin{exercise}
+Read the import list of lines 18--28 and write, in one sentence, the dependency chain from
+\texttt{RADCOM.main} to \texttt{weakBSD}. Name the line of the file that supplies each
+arrow.
+\end{exercise}
+\begin{exercise}
+Using Table~\ref{tab:ch13-size}, compute the ratio of the closure size to the solution
+module in lines and in code lines. Compute the same two ratios for all six challenges.
+\end{exercise}
+\begin{exercise}
+Using the scope list of Chapter 3, say what would have to be added to the closure to cover
+the symmetric powers of the Riemann hypothesis paper \src{8}.
+\end{exercise}

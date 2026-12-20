@@ -1,0 +1,206 @@
+% =====================================================================
+%  Front matter: half-title, title, copyright, dedication, epigraph,
+%  contents, lists, preface, how to use this book.
+% =====================================================================
+
+% ---- half-title ------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{2.6in}
+\begin{center}
+{\displayfont\fontsize{20}{24}\selectfont\color{ink}\bookTitle}\\[10pt]
+{\color{oxblood}\rule{0.28\textwidth}{0.5pt}}
+\end{center}
+\clearpage
+
+% ---- title page ------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{0.85in}
+\begin{center}
+{\scfont\addfontfeature{LetterSpace=12}\fontsize{8.6}{10.4}\selectfont\color{oxblood}TICO INTERNET LLC}\par\vspace{6pt}
+{\color{hair}\rule{0.58\textwidth}{0.4pt}}\par\vspace{26pt}
+{\displayfont\fontsize{31}{37}\selectfont\color{ink}\bookTitle}\par\vspace{16pt}
+{\itshape\fontsize{12.6}{17.4}\selectfont\color{slate}\bookSubtitle}\par\vspace{22pt}
+{\color{oxblood}\rule{0.36\textwidth}{0.6pt}}\par\vspace{18pt}
+{\scfont\addfontfeature{LetterSpace=6}\fontsize{12.2}{15}\selectfont\color{ink}\bookAuthor}\par
+\vfill
+{\itshape\fontsize{9.6}{12.6}\selectfont\color{inkdim}
+On the Birch and Swinnerton-Dyer conjecture over the rational numbers:\par
+the inequality in each direction, the formal statement, the replay of the check,\par
+and the coefficient that is still open.}\par\vspace{22pt}
+{\scfont\fontsize{9.4}{11.4}\selectfont\color{ink}\bookImprint}\par\vspace{2pt}
+{\footnotesize\color{inkdim}\bookEdition}\par
+\vspace*{0.4in}
+\end{center}
+\clearpage
+
+% ---- copyright page --------------------------------------------------
+\thispagestyle{empty}
+\vspace*{0.3in}
+{\small
+\noindent\textit{\bookTitle}\\
+\textit{\bookSubtitle}\\[12pt]
+\noindent\copyright\ \bookCopyright\ \bookAuthor. All rights reserved.\\[8pt]
+\noindent Published by \bookImprint. \bookEdition.\\[8pt]
+\noindent Licensed under the \bookLicense. You may obtain a copy of the licence at\\
+\noindent\url{https://www.apache.org/licenses/LICENSE-2.0}.\\[8pt]
+\noindent DOI: \href{https://doi.org/\bookDOI}{\texttt{\bookDOI}}\\[8pt]
+\noindent The source code, the Lean files quoted in this book and the numerical tables are
+kept with the book at\\
+\noindent\texttt{\bookRepository}.\\[12pt]
+\noindent\textbf{Subject headings.} Mathematics; number theory; elliptic curves; L-functions;
+arithmetic geometry; formalisation; Lean 4.\\[12pt]
+\noindent\textbf{What this book is.} An exposition and audit of the Birch and Swinnerton-Dyer
+rank equality for elliptic curves over the rational numbers as released on 19 December 2026,
+of the Lean 4 formalisation that accompanies it, and of the leading coefficient that the
+release leaves open. It is not the manuscript it describes, and it does not replace a referee
+report.\\[8pt]
+\noindent\textbf{What this book is not.} It is not a proof of the refined conjecture. It does not
+claim that the Clay Mathematics Institute has accepted the result, and it does not
+independently replay the Lean proof in a kernel: the replay it reports is Sutherland's \src{11}.\\[12pt]
+\noindent\textbf{Facts current as of} \bookFactsDate.\\[12pt]
+\noindent\textbf{Typesetting.} Text in Alegreya, labels in Alegreya Small Caps, display in
+Alegreya Medium, code in DejaVu Sans Mono, mathematics in XITS Math. The typefaces are used
+under the SIL Open Font License 1.1.\\[12pt]
+\noindent\textbf{ISBN:} not assigned to this edition.\\[10pt]
+\noindent\textbf{Disclaimer.} The author has taken care in the preparation of this book, but
+makes no warranty of accuracy or completeness; the primary artifacts of \src{1}, \src{5} and
+\src{11} govern.
+}
+\clearpage
+
+% ---- dedication ------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{2.9in}
+\begin{center}
+{\itshape\fontsize{12.4}{17}\selectfont\color{slate}For the readers who will referee it.}
+\end{center}
+\vfill
+\thispagestyle{empty}
+\clearpage
+
+% ---- epigraph --------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{2.1in}
+\begin{center}
+\begin{minipage}{0.82\textwidth}
+{\itshape\fontsize{12.4}{17.4}\selectfont\color{ink}
+We prove the two inequalities independently.\par\vspace{10pt}
+We do not determine $c_{r_{\mathrm{alg}}}$ in general.\par}
+\vspace{14pt}
+{\color{oxblood}\rule{0.24\textwidth}{0.5pt}}\par\vspace{8pt}
+{\small\color{slate}The manuscript of 19 December 2026 \src{5}}
+\end{minipage}
+\end{center}
+\clearpage
+
+% ---- contents --------------------------------------------------------
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+% ---- preface ---------------------------------------------------------
+\chapter*{Preface}
+\phantomsection
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{}
+
+On the evening of 19 December 2026, OpenAI added to the public repository \texttt{openai/math}
+four manuscripts on the Birch and Swinnerton-Dyer conjecture, and with them a Lean 4
+development that formalises six statements from the family \src{1}\src{3}\src{5}. The first
+of the four is a manuscript of 896 pages whose first theorem is the rank equality: for every
+elliptic curve $E$ over the rational numbers, the rank of the group $E(\mathbb Q)$ equals the
+order of vanishing of the completed analytic function of $E$ at $s=1$ \src{5}. The second
+theorem of the release is a different matter. The refined Birch and Swinnerton-Dyer formula
+predicts the leading coefficient $c_{r}$, the first non-zero Taylor coefficient of the
+analytic function at the centre, as a product of a real period, a regulator, the order of the
+Tate--Shafarevich group, the Tamagawa numbers and the rational torsion. That formula is not
+proved in general, and the release says so in its own words: \emph{We do not determine
+$c_{r_{\mathrm{alg}}}$ in general} \src{5}, \emph{leaves the leading coefficient
+undetermined in general} \src{10}.
+
+This book is written about both facts and against the temptation to merge them. It states the
+rank equality in the notation of the manuscript, proves the two inequalities by the route the
+manuscript takes, computes the invariants of the refined formula for nine elliptic curves with
+the code that is printed in the book, reads the Lean statement and its solution line by line,
+reports the independent replay of the proof terms by Andrew Sutherland (48 of 48 checks, six
+challenges, eight checks each) \src{11}, and ends on the open coefficient. The register is that
+of a referee's report written for a reader who knows the definitions. Where the record is
+uncertain, the book says so; the list of corrections and open points that sits behind the text
+is not hidden.
+
+A second reason for the book is that the release is a new species of mathematical document, and
+the habits for reading it are not yet settled. Its repository describes its contents as
+\emph{raw research data, rather than polished academic papers} and warns that some
+unformalised results \emph{could have issues} \src{1}. The repository has acted on that warning
+once: on 7 October 2026 it withdrew three manuscripts after a sign error in a
+stabilisation-trace cancellation argument and revised fourteen others \src{2}. Its catalogue
+says of the Birch and Swinnerton-Dyer family that it \emph{resolves the Birch and
+Swinnerton-Dyer conjecture in its Millennium Prize formulation} \src{18}, while the history
+note, the paper and its README all leave the leading coefficient open \src{2}\src{5}\src{10}.
+The release is therefore neither to be dismissed nor to be taken at the pitch of its catalogue.
+It has to be read: a dated file, a pinned commit, a named check, a stated remainder.
+
+The independent check is the part of the record that carries the most weight, and it has to be
+described with the same care. Sutherland's page asserts that all 48 checks passed and records
+the machine, the kernels and the negative controls \src{11}. It checks proof terms against
+statements; it does not referee 896 pages of prose; and the identity of the statement with the
+conjecture that the Clay Institute poses is an argument about text, which Sutherland makes and
+the kernel cannot make for him \src{11}\src{19}. Those distinctions decide the verdict, and
+Part~IV sets them out.
+
+The book is not the justificatory machinery of a claim. It is an account of a claim: what was
+proved, how, by whom in the record, where a machine has checked it, and what remains. The
+verdict of the last chapter is short. The rank equality for every elliptic curve over
+$\mathbb Q$ is proved in the manuscript and formally checked in Lean 4; the leading
+coefficient is open in general; the prize conditions are unmet; and the next theorem worth
+attempting is the coefficient.
+
+\vspace{10pt}
+\begin{flushright}
+{\scfont\fontsize{9.6}{11.6}\selectfont\color{slate}\bookAuthor\\ \bookImprint\\ 20 December 2026}
+\end{flushright}
+
+% ---- how to use this book ---------------------------------------------
+\chapter*{How to use this book}
+\phantomsection
+\addcontentsline{toc}{chapter}{How to use this book}
+\markboth{How to use this book}{}
+
+The book has five parts. \textbf{Part I} states the conjecture and gives the record of the
+release, including the sentences that disagree with one another. \textbf{Part II} builds the
+mathematics: elliptic curves and their $L$-functions, the analytic rank as the limit of a
+weighted count of points over finite fields, heights and the regulator, the quotient that
+recovers the Tate--Shafarevich group, and the three companion papers of the family.
+\textbf{Part III} proves the two inequalities, from rational points to the vanishing of the
+Taylor coefficients and back, and assembles the equality with its corollaries. \textbf{Part IV}
+is the Lean proof: the comparator statement, the solution module, and the 48 checks.
+\textbf{Part V} is the verdict: the leading coefficient, the prize rules, the reception, and
+a closing paragraph.
+
+Every mathematical development in the book has code attached to it. The code lives in the
+directory \texttt{code/} of the repository named on the copyright page, is written in the
+standard library of Python and runs without a network; each module has a \texttt{selftest}
+that asserts the identities on which the text relies. The numerical tables of Chapters 4--7
+and 15 are produced by that code, not copied from a database. Where the text prints a number,
+the number is in the file \texttt{data/} and the listing shows the computation. The Lean
+listings are exact slices of the files fetched at the commit pinned in the ledger behind the
+book; they carry a path and a line range in their bar, and the three script letters and one
+operator that the code face lacks are typeset from a second face rather than altered in the
+quoted source.
+
+Exercises close each chapter, four to six of them, and their solutions are collected at the
+back, part by part, so that the reader can check a detail without turning forward. The index
+holds the terms and the symbols; the notes at the back give the sources by number, from 1 to
+35, and the ledger behind them is the record of where each fact comes from. Chapter references
+are printed as 5 or 12; theorem references as Theorem 5.1 or Theorem 11.1 when they are the
+book's own, and as the paper's Theorem 1.1 when they are the release's.
+
+Facts are current as of 20 December 2026. That date appears on the copyright page because the
+subject is moving: a later commit, a referee report, a published version or a statement from
+the Clay Mathematics Institute would change what the book is able to say, and Chapter 17 lists
+the events that would do so. Until then, the verdict stands as written.
+
+\clearpage

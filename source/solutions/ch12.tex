@@ -1,0 +1,86 @@
+% Solutions for chapter 12.
+\chapter*{Chapter 12}
+\begin{solution}
+For a Weierstrass curve $E$ over a number field and a function $L : \mathbb{C} \to \mathbb{C}$,
+the predicate \texttt{HasMeromorphicContinuation} $E$ $L$ says two things: $L$ is meromorphic
+at every point of $\mathbb{C}$, and for every complex number $s$ with
+$\operatorname{Re} s > 3/2$ one has $L(s) = E.\mathrm{LSeries}(s)$. The second condition fixes
+$L$ on the half-plane where the Euler product converges absolutely; the first says that $L$
+extends to a function of the whole plane whose only singularities are poles. The predicate
+does not assert that $L$ is holomorphic at $1$, nor that it satisfies a functional equation.
+
+The predicate \texttt{WeakBSD} $E$ adds the quantifier: there exists a function
+$L : \mathbb{C} \to \mathbb{C}$ which is meromorphic on $\mathbb{C}$ and agrees with the
+$L$-series on the half-plane, and whose order of vanishing at $s=1$ equals
+$\dim_{\mathbb{Q}}(E(\mathbb{Q}) \otimes_{\mathbb{Z}} \mathbb{Q})$. In ordinary terms, it is
+the equality $\operatorname{ord}_{s=1} L(E,s) = \operatorname{rank} E(\mathbb{Q})$, with the
+meromorphic continuation written as part of the statement.
+\end{solution}
+\begin{solution}
+Write the Taylor expansion of $L$ at $1$ as
+$L(s) = \sum_{j \ge 0} a_j (s-1)^j$, with $a_j = L^{(j)}(1)/j!$. By hypothesis $L$ is
+holomorphic in a neighbourhood of $1$, so all $a_j$ are defined. If $L$ vanishes identically
+on a neighbourhood of $1$, its order is the top value, which is not a natural number; so
+assume that some $a_r$ is non-zero and let $r$ be the least index with $a_r \ne 0$. Then
+\[
+  \frac{L(s)}{(s-1)^r} = a_r + a_{r+1}(s-1) + \cdots
+\]
+is holomorphic in a neighbourhood of $1$ and takes the non-zero value $a_r$ at $1$, while
+$L(s)/(s-1)^k$ has a pole at $1$ for $k > r$. Hence $\operatorname{meromorphicOrderAt} L 1 =
+r$, and $L(s) = c(s-1)^r + O((s-1)^{r+1})$ with $c = a_r \ne 0$.
+
+Conversely, suppose $\operatorname{meromorphicOrderAt} L 1 = r$ for a non-negative integer
+$r$. By the definition of the order, $L$ is holomorphic at $1$, so it has a Taylor expansion
+$\sum_{j \ge 0} a_j (s-1)^j$; the order is the least $j$ with $a_j \ne 0$, and this least index
+is $r$. Thus $a_r \ne 0$ and the same expansion holds with $c = a_r$.
+\end{solution}
+\begin{solution}
+By the Mordell--Weil theorem (Chapter~1), $E(\mathbb{Q}) \cong \mathbb{Z}^{d} \oplus
+E(\mathbb{Q})_{\mathrm{tors}}$ with $d = \operatorname{rank} E(\mathbb{Q})$ and
+$E(\mathbb{Q})_{\mathrm{tors}}$ finite. Tensoring with $\mathbb{Q}$ over $\mathbb{Z}$ kills
+the torsion: if $P$ has order $m$, then $m(P \otimes 1) = (mP) \otimes 1 = 0$, and since
+$m$ is invertible in $\mathbb{Q}$ this forces $P \otimes 1 = 0$. Hence
+\[
+  E(\mathbb{Q}) \otimes_{\mathbb{Z}} \mathbb{Q}
+  \cong \mathbb{Q}^{d},
+  \qquad
+  \operatorname{Module.finrank} \mathbb{Z} E.\mathrm{Point} = d.
+\]
+
+For 11a1 the table of Chapter~7 gives rank $0$ and torsion order $5$; the reduction bound of
+Chapter~7 gives counts $5$, $10$, $10$ at the primes $5$, $7$, $13$, whose gcd is $5$, and the
+bounded search finds a subgroup of order $5$, so $E(\mathbb{Q})_{\mathrm{tors}}$ has order $5$.
+Thus $E(\mathbb{Q}) \cong \mathbb{Z}/5\mathbb{Z}$, whose tensor product with $\mathbb{Q}$ is
+$0$, and the finrank is $0$. For 37a1 the table gives rank $1$ and torsion order $1$ (the bound
+is already $1$), so $E(\mathbb{Q}) \cong \mathbb{Z}$ and the finrank is $1$.
+\end{solution}
+\begin{solution}
+The comparator's guarantee for a theorem listed in \texttt{theorem\_names} is threefold
+\src{35}: the solution theorem proves the same statement as the challenge theorem, its proof
+uses no axioms outside \texttt{permitted\_axioms}, and it is accepted by the Lean kernel. The
+statement-equality part is independent of the axiom list: a solution could prove the correct
+statement by invoking an unpermitted axiom, and the comparison of the two statements would
+still succeed. What fails is the second guarantee; the comparator rejects the proof because
+its proof term depends on an axiom that is not in the permitted list. The list
+$\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ plays the role of a
+trusted mathematical base; allowing arbitrary axioms would make the check vacuous.
+
+A proof containing \texttt{sorry} is the same phenomenon in its most visible form: the term
+compiles, so the kernel accepts it, and the statement is unchanged, but it depends on
+\texttt{sorryAx}, which is not permitted. The negative tests reported in \src{11} cover
+exactly these cases: a changed statement, an unpermitted axiom and a \texttt{sorry} are all
+rejected.
+\end{solution}
+\begin{solution}
+The field is \texttt{theorem\_names}. In \texttt{BSD.json} it has the single entry
+\texttt{WeierstrassCurve.Affine.Rat.weakBSD}, the fully qualified name of the theorem at
+line 56 of \texttt{BSD.lean}. The comparator looks for the theorem of that name in both the
+challenge module and the solution module; if the theorem were renamed \texttt{weakBSD'} in
+both, neither module would contain a theorem named \texttt{WeierstrassCurve.Affine.Rat.weakBSD},
+and the check would fail before comparing statements or axioms.
+
+The fields \texttt{challenge\_module} and \texttt{solution\_module} name the files and would be
+unchanged by a rename of the theorem, and \texttt{definition\_names} is empty here. To certify
+the renamed theorem the configuration would have to record
+\texttt{WeierstrassCurve.Affine.Rat.weakBSD'} in \texttt{theorem\_names}.
+\end{solution}

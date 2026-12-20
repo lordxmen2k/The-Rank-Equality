@@ -1,0 +1,39 @@
+\begin{listingpanel}{code/lfunction.py  /  lines 175--209}
+\begin{Verbatim}[numbers=left, firstnumber=175, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+class LSeries:
+    """The numerically evaluated L-function of E/Q.
+
+    E, N, eps   the curve, its conductor, and the global root number eps = +-1
+    a           Dirichlet coefficients a_1..a_nmax (index 0 unused)
+    tail        the truncation bound: the first omitted term's magnitude
+    """
+
+    def __init__(self, E, N, eps, nmax=None, ap_bad=None):
+        self.E = E
+        self.N = N
+        self.eps = eps
+        self.sq = sqrt(N)
+        if nmax is None:
+            nmax = int(7.5 * self.sq) + 30
+        self.a = dirichlet_coefficients(E, N, nmax, ap_bad or {})
+        self.nmax = nmax
+        c = 2 * pi * nmax / self.sq
+        self.tail = exp(-c) * (1 + c) * max(1.0, max(abs(v) for v in self.a)) * sqrt(nmax) * 1e-2
+
+    def Lambda(self, s):
+        s = complex(s)
+        total = 0j
+        for n in range(1, self.nmax + 1):
+            an = self.a[n]
+            if an == 0:
+                continue
+            c = 2 * pi * n / self.sq
+            total += an * (c ** (-s) * upper_gamma(s, c)
+                           + self.eps * c ** (s - 2) * upper_gamma(2 - s, c))
+        return total
+
+    def L(self, s):
+        s = complex(s)
+        return self.Lambda(s) / ((self.sq / (2 * pi)) ** s * cgamma(s))
+\end{Verbatim}
+\end{listingpanel}

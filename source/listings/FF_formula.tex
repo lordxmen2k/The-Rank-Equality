@@ -1,0 +1,15 @@
+\begin{listingpanel}{lean/ComparatorChallenges/FunctionFieldBSD.lean  /  lines 707--717}
+\begin{Verbatim}[numbers=left, firstnumber=707, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+/-- Kernel of global to local. -/
+abbrev Sha (R : Restrictions A) : AddSubgroup (H R.globalA.sheaf 1) :=
+  ⨅ v, (R.restriction v).ker
+
+/-- The predicted leading coefficient. -/
+def formula (R : Restrictions A) (D : AV B.K) (reg : ℝ)
+    (M : Neron A) (V : VolumeData M) : ℝ :=
+  (((Nat.card (Sha A R) : ℝ) * reg) /
+    ((Nat.card A.tor : ℝ) * (Nat.card D.tor : ℝ))) *
+    (B.q : ℝ) ^ V.χ *
+    ∏ᶠ v : B.Place, (M.c v : ℝ)
+\end{Verbatim}
+\end{listingpanel}

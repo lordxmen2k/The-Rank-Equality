@@ -1,0 +1,35 @@
+\begin{listingpanel}{code/weierstrass.py  /  lines 140--170}
+\begin{Verbatim}[numbers=left, firstnumber=140, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+    def height_sequence(self, P, steps=6):
+        """A_k = 4^{-k} h_x([2^k]P) for k = 0..steps."""
+        out = []
+        Q = P
+        for k in range(steps + 1):
+            out.append(self.hx(Q) / (4 ** k))
+            if k < steps:
+                Q = self.add(Q, Q)
+        return out
+
+    def canonical_height(self, P, steps=9):
+        """H(P) = lim 4^{-n} h_x([2^n]P) with a conservative error bound.
+
+        The iterates satisfy A_{n+1} - A_n = 4^{-(n+1)} e(2^n P) with e bounded,
+        so the tail is at most (4/3) |A_n - A_{n-1}|; we return that bound.
+        Exact rational doubling is used, so the cost grows like 4^n: steps = 9
+        is cheap for a point of small height and is the default (at that depth the
+        observed error is below 1e-8 for the points of the tables).
+        """
+        if P is None:
+            return 0.0, 0.0
+        A = self.height_sequence(P, steps)
+        H = A[-1]
+        err = (4.0 / 3.0) * abs(A[-1] - A[-2]) + 4.0 ** (-steps) * 1e-9
+        return H, err
+
+    def pairing(self, P, Q, steps=9):
+        HP, e1 = self.canonical_height(P, steps)
+        HQ, e2 = self.canonical_height(Q, steps)
+        HPQ, e3 = self.canonical_height(self.add(P, Q), steps)
+        return (HPQ - HP - HQ) / 2.0, (e1 + e2 + e3) / 2.0
+\end{Verbatim}
+\end{listingpanel}

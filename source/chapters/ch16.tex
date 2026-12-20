@@ -1,0 +1,269 @@
+\chapter{The prize, the rules, and the reception}
+\label{ch:16}
+\chapterlead{This chapter sets the release of 19 December 2026 beside the rules of the Clay
+Mathematics Institute and the public record of 20 December 2026. It states the three
+conditions of the prize, the status shown on the Institute's page, and what the rules do and
+do not say about a machine-checked proof. It then collects six claims in circulation with the
+primary record bearing on each, sets out the context of 2026, and lists what would change the
+assessment. The chapter reaches no verdict on eligibility; it records what the conditions
+require and which of them the record shows unmet.}
+
+\section{The three conditions and the qualifying outlet}
+The rules of the Clay Mathematics Institute for the Millennium Prize Problems, as revised on
+26 September 2018, attach three conditions to the award for a problem on the list
+\src{13}.\idx{Millennium Prize} The first is publication in a Qualifying
+Outlet\idx{qualifying outlet}; the second is a wait of two years; the third is general
+acceptance in the mathematics community\idx{general acceptance} \src{13}. The same page adds
+three procedural statements: there are no direct submissions to the Institute; the Institute
+does not certify any outlet as qualifying; and the Institute retains sole discretion in
+applying the rules \src{13}. There is therefore no application to make. A result enters the
+process only through publication, and it is the Institute that decides whether the other
+conditions are met.
+
+The definition of a Qualifying Outlet is given at section 6(e) of the Institute's Millennium
+Prize Description and Rules \src{14}; this edition records the location and does not quote the
+definition's wording further. The same document states the standard by which a solution is
+judged: it must have \emph{satisfactorily answered the questions raised by the Problem's
+official description} \src{14}. The same document also describes a relaxed procedure
+\src{14}; the three conditions on the short page remain as stated.
+
+The object to which the conditions would apply is a proof of the conjecture, not a repository
+commit, but on 20 December 2026 the commit is what exists, and its shape is part of the record.
+The release's own statement of what its Lean development covers is the scope section of
+\texttt{lean/docs/386.md}; the section is reproduced below, and its five paragraphs are the
+most compact description of the formalised claim in the release.
+
+\listing{L_scope}
+
+The listing states, in its first paragraph, that for every elliptic curve $E$ over
+$\mathbb Q$ the rank of $E(\mathbb Q)$ equals the order of vanishing of $L(E,s)$ at $s=1$. Its
+second paragraph adds the finiteness of the Tate--Shafarevich group of every abelian variety
+over a number field and, for each prime $p$, that the $p$-primary Selmer corank equals the
+Mordell--Weil rank. The third paragraph places the elliptic Riemann hypothesis inside the
+rank argument for $E$ over $\mathbb Q$ and records that the extension to higher symmetric
+powers of the companion paper is outside the formalisation. The fourth states the full Birch
+and Swinnerton-Dyer formula over global function fields, including finiteness of the
+Tate--Shafarevich group in characteristic $p$. The fifth confines the formalised Tate
+conjecture for divisors to smooth projective schemes of dimension at most two over a finite
+field, with both $\mathbb Q_\ell$ and $\mathbb Z_\ell$ coefficients, and excludes the fourth
+paper's arbitrary-dimensional extension \src{4}. The scope is explicitly narrower than the
+four manuscripts, and the document says so itself.
+
+\section{The status page on 20 December}
+On 20 December 2026 the Institute's page for the Birch and Swinnerton-Dyer Conjecture gave the
+status of the problem as \emph{Unsolved} and attributed the official description to Andrew
+Wiles \src{12}. The page was read on that date; it contains no mention of the preprint of
+19 December, of the Lean development, or of the replay page \src{12}.\idx{preprint} A reader
+who consulted only this page would learn the standing of the problem and nothing of the
+release. The word \emph{Unsolved} is the Institute's published status for the problem, not a
+referee's report on a manuscript and not a ruling on a submission \src{12}\src{13}.
+
+The official description named on the page is Wiles's text \src{19}. It states the conjecture
+as an expansion of $L(C,s)$ in powers of $s-1$ whose exponent is the rank of $C(\mathbb Q)$
+and whose leading coefficient is non-zero \src{19}. Remark~1 of the same description gives the
+refined formula for that leading coefficient $c^{*}$, in terms of $|\Sha|$, the regulator,
+$w_\infty$, the local factors at the primes dividing $2\Delta$ and the torsion subgroup
+\src{19}; the description also records an omission of Euler factors at primes dividing
+$2\Delta$ \src{19}. Remark~3 records the equivalence, over function fields, between the
+conjecture and finiteness of the Tate--Shafarevich group \src{19}; the function-field
+statement in the scope listing is of the full kind that the remark addresses \src{4}. These
+distinctions matter in Section~4, where a catalogue sentence and the paper's own sentence are
+read against the description.
+
+\section{What the rules make of a machine-checked proof}
+Read literally, the three conditions are silent about the form of a proof. They do not require
+a proof to be informal, they do not exclude one that has been checked by a machine, and they do
+not name a language, a kernel or a standard of formalisation \src{13}. What they make explicit
+is the venue and the wait: publication in a Qualifying Outlet, two years, and general acceptance
+in the mathematics community \src{13}. A machine-checked proof is therefore neither required
+nor forbidden by the text of the conditions; the text does not address it.
+
+Two consequences follow. The first is negative. A Lean development is not a Qualifying Outlet,
+and an exported proof term is not a publication. The independent replay recorded by Sutherland
+reports 48 of 48 checks passed for six challenges, with only the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} \src{11}; whatever else that record
+establishes, it does not meet the first condition, and it is not a referee's report on the
+896-page manuscript \src{11}\src{5}. The second is that the rules make no positive provision
+for a machine-checked proof either: nothing in them says that a kernel check is equivalent to
+publication, to the wait, or to acceptance. On the record, the three conditions remain three
+separate requirements, and a check of proof terms satisfies none of them by itself.
+
+The Verge's report of 20 December 2026 at 11:59 UTC quotes Martin Bridson describing the rules
+as \emph{drawn up in a pre-AI era} and addressing the eligibility of AI-assisted work
+\src{27}. This edition has the report's summary, not a ruling from the Institute; it records
+that the question was raised and does not decide it. The same report describes the announcement
+as relatively muted, unaccompanied by a press release or a detailed write-up \src{27}.
+
+Taking the three conditions in turn, and asking what is missing on 20 December 2026: for the
+first, what is missing is a publication in a Qualifying Outlet as defined at section 6(e) of
+\src{14}; no journal publication of the result is recorded as of December 2026 \src{25}. For
+the second, what is missing is the two-year period, which cannot begin before there is a
+publication in such an outlet and a date from which to count. For the third, what is missing is
+the judgement of the community, which a preprint posted on 19 December and a check completed by
+06:30 on 20 December do not by themselves supply \src{5}\src{11}. The Institute's page still
+reports the problem as \emph{Unsolved} \src{12}.
+
+\begin{findingbox}[Where the prize stands]
+As of 20 December 2026 the Institute's page gives the problem as \emph{Unsolved} \src{12}, and
+none of the three conditions of the rules is met: no publication in a Qualifying Outlet is
+recorded \src{25}, the two-year wait has not begun, and general acceptance over time has not
+been established. The Lean replay of 48 of 48 checks is an independent mechanical verification
+of six exported statements \src{11}; it is not one of the three conditions and does not satisfy
+the rules by itself.
+\end{findingbox}
+
+\section{The reception and its contradictions}
+The public record of 20 December 2026 contains several claims that cannot all be true at once.
+Most of them become consistent when each is attached to its hour and to the file it describes;
+the contradictions are largely an artefact of the aggregation horizon\idx{aggregation horizon},
+the set of records available at the moment a report is assembled.
+Table~\ref{tab:ch16-reception} collects six claims, the primary record bearing on each and a
+reading.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Six claims in circulation on 20 December 2026, the primary record bearing on each,
+and a reading. Times are UTC.}
+\label{tab:ch16-reception}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{0.22\textwidth}P{0.39\textwidth}P{0.33\textwidth}@{}}
+\toprule
+Claim in circulation & Primary record & Reading \\
+\midrule
+\emph{All 40 checks passed} & Page updated 13:19: six challenges, 48 checks; the sixth, an extracted elliptic Riemann hypothesis, last check at 06:30 \src{11} & A correct earlier snapshot for the five challenges of the release; superseded \src{26}\src{11} \\
+\emph{Not yet independently verified} & The Verge 11:59 \src{27}; TechPulse that morning \src{28}; verdicts 04:00--06:30 and page 13:19 \src{11} & Stale as to the Lean check; still true of peer review of the paper \\
+\emph{Clay has accepted} & No such statement; DataCamp notes the Institute has accepted none \src{33}; page still \emph{Unsolved} \src{12} & Unsupported by any record \\
+\emph{Resolves the BSD conjecture in its Millennium Prize formulation} \src{18} & Leading coefficient \emph{undetermined in general} \src{5}\src{2}\src{10}; Wiles's Remark 1 gives a formula for $c^{*}$ \src{19} & True of the official description; open as to the refined formula \\
+\emph{896 pages} & Merged PDF, 896 pp. \src{5}; commit 82134501 at 00:31:14: 893 pp. under another title and author \src{15} & The count changed with the release; both are dated states \\
+\emph{Three Millennium problems solved by AI since September} \src{6} & None in a peer-reviewed journal, December 2026 \src{25}; Navier--Stokes acknowledgement of 10 September \src{30} & Claims and acknowledgements are not prizes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first row concerns a count. The page as updated at 13:19 UTC reports 48 checks for six
+challenges, with eight checks each, and records the last verdict, for the extracted elliptic
+Riemann hypothesis, at 06:30 UTC \src{11}. The number 40 matches the five comparator challenges
+of the release at eight checks each \src{4}\src{11}; the sixth challenge accounts for the
+difference, so the earlier number was a correct snapshot for the five challenges and was
+superseded rather than wrong \src{26}\src{11}. The second row concerns independence. The Verge
+report at 11:59 UTC and the TechPulse report earlier that morning say that the result was not
+yet independently verified \src{27}\src{28}. By those hours the last verdict, at 06:30 UTC, had
+already been recorded, although the page carrying the verdicts is timestamped 13:19 UTC
+\src{11}; the claim was stale as to the Lean check, and it remained true as to peer review of
+the paper, for which the record shows no referee's report \src{11}\src{5}.
+
+The third and sixth rows concern the prize rather than the mathematics. No statement of the
+Institute accepting the proof is recorded; the page still says \emph{Unsolved} on 20 December
+\src{12}, and an explainer of the same day notes that the Institute has accepted none of the
+claims \src{33}. The Scientific American report's sentence about three Millennium problems
+solved since September \src{6} is a statement about claims, not about awards: as of December
+2026 none of the three has appeared in a peer-reviewed journal \src{25}, and the Institute's
+update of 4 December records the earlier Navier--Stokes acknowledgement of 10 September
+\src{30}. A claim of a solution and an acknowledgement are not prizes \src{13}.
+
+The fourth row is the substantive disagreement. The contents file says that the family
+\emph{resolves the Birch and Swinnerton-Dyer conjecture in its Millennium Prize formulation}
+\src{18}. The paper says \emph{We do not determine $c_{r_{\mathrm{alg}}}$ in general} \src{5};
+the history note says the leading coefficient is left undetermined in general \src{2}; the
+preprint README says the release \emph{leaves the leading coefficient undetermined in general}
+\src{10}. Both statements can be accurate if they speak of different things. The official
+description of the problem, as given by Wiles, asks for the order of vanishing and a non-zero
+leading coefficient; the refined formula for that coefficient is Remark~1 \src{19}. The
+paper's theorem is the rank equality, and its own remark leaves the leading coefficient
+undetermined in general \src{5}. The Scientific American report makes the same
+distinction in a sentence: the work does not fully prove the formula but resolves the Clay
+problem as written \src{6}.
+
+The fifth row is a change of file between two commits. The merged PDF has 896 pages \src{5},
+the count carried by TechPulse \src{28}; the earlier commit \texttt{82134501}, stamped 00:31:14
+UTC on 20 December, holds an 893-page manuscript under the title \emph{The rank conjecture of
+Birch and Swinnerton-Dyer for elliptic curves over Q} and attributed to Dan Roberts \src{15}.
+The merge commit is stamped 01:19:36 UTC \src{16}; the page count changed by three pages
+between the two commits. Neither number contradicts the other when the commit is named.
+
+Most of these contradictions are not disagreements about the mathematics. They are
+disagreements between records made at different hours, or between a summary sentence and the
+text it summarises. The third column of the table is a reading of the primary record; the
+reception colour of the day is not evidence and is treated separately below.
+
+\section{The context of 2026}
+The release was read in a year in which claims of machine-assisted mathematics had become
+frequent. The Institute's update of 4 December 2026 records a Navier--Stokes acknowledgement
+of 10 September 2026 and a statement of 4 December on Alp\"oge's proof of the Riemann
+hypothesis \src{30}. The record of Alp\"oge's proof gives the announcement of 20 November 2026,
+a Lean verification on 21 November 2026, the scale of the formalisation and the absence of a
+journal publication \src{31}. The repository's history note records an extended Riemann
+hypothesis entry on 12 December 2026 \src{2}. On 17 December 2026 Science named \emph{Math's
+metamorphosis} its Breakthrough of the Year \src{32}. These items form the background against
+which the Birch and Swinnerton-Dyer release was read; none of them bears on the rank equality
+or on the prize conditions.
+
+Online attention on 19 and 20 December is part of the record but not part of the evidence. The
+paper on alphaXiv is listed at version 2 with \emph{Submitted 19 Dec 2026}, about 401,000 views
+and number~1 on Trending \src{17}. A Hacker News thread of the evening of 20 December stood at
+340 points at about 17:00 UTC, and its subject was the sociology of machine mathematics
+\src{29}. The Verge describes the announcement as relatively muted, without a press release or
+detailed write-up \src{27}; the compilation by Post-Cutoff of the X posts of Dan Roberts, Sam
+Altman and Noam Brown, with a comment of Scott Aaronson, is a second-hand record and is
+labelled as such \src{26}. These items give the temperature of the day. They do not bear on
+whether the rank equality is proved, whether the leading coefficient is known, or whether the
+rules are satisfied; for those questions the record is the papers, the kernel replay, the
+status page and the rules \src{5}\src{11}\src{12}\src{13}.
+
+\section{What would change the assessment}
+The assessment of this chapter rests on records of 20 December 2026. Four developments would
+change it, and they address different questions.
+
+First, a publication in a Qualifying Outlet would meet the first condition \src{13}; at present
+no journal publication of the result is recorded \src{25}. Second, two years would have to pass
+from that publication before the second condition is met \src{13}; the wait is not a formality
+that can be anticipated. Third, the mathematics community would have to arrive at general
+acceptance \src{13}; that is a change in the judgement of readers over time, not an event that a
+repository commit can bring about. The Institute's page is where a change of status would be
+recorded; on 20 December it still said \emph{Unsolved} \src{12}.
+
+Fourth, and separately from the prize, a proof of the leading coefficient $c_r$ for every
+elliptic curve over $\mathbb Q$ would change what can be said about the refined conjecture. The
+paper of 19 December leaves $c_{r_{\mathrm{alg}}}$ undetermined in general
+\src{5}\src{10}\src{2}. The paper of 7 October 2026 gives the full leading-term formula for every
+$E/\mathbb Q$ whose full $q$-power Selmer group has corank zero or one at some prime $q$
+\src{20}; the release's own statement that it leaves the leading coefficient undetermined in
+general shows that this limited theorem is not extended to every curve \src{5}\src{20}. A proof of $c_r$ in general, or a formalisation of the refined statement together with
+a proof of it, would close the gap that Chapters~3 and 15 keep open.
+
+A referee's report on the 896 pages of prose would change the scholarly assessment of the
+manuscript, although it is not one of the three prize conditions and the kernel replay does not
+provide it \src{11}. The conditions of the prize remain those of \src{13}: publication in a
+Qualifying Outlet, two years, general acceptance.
+
+\begin{caveatbox}[What a prize is not]
+The rules govern the award of a prize; they do not establish the truth of a theorem. A kernel
+check of exported proof terms and a status word on the Institute's page answer different
+questions: the first concerns whether six formal statements have proof terms in Lean with
+permitted axioms \src{11}, the second records the Institute's standing description of the
+problem \src{12}. Neither decides whether the refined formula for the leading coefficient
+holds, and neither is a condition of the prize \src{13}\src{5}.
+\end{caveatbox}
+
+\section{Exercises}
+\begin{exercise}
+List the three conditions of the Millennium Prize rules \src{13}, and say which of them the
+release of 19 December 2026 does not meet on 20 December 2026.
+\end{exercise}
+\begin{exercise}
+Explain why the two-year wait is measured from publication in a Qualifying Outlet, and not
+from the date of a preprint or a repository commit.
+\end{exercise}
+\begin{exercise}
+From Table~\ref{tab:ch16-reception}, separate the claims that were true at some moment from
+the claims that were never supported by a primary record. Give the record for each.
+\end{exercise}
+\begin{exercise}
+Explain why the sentence of \texttt{CONTENTS.md} \src{18} and the sentence of the paper
+\src{5} can both be accurate.
+\end{exercise}
+\begin{exercise}
+Say what the Institute's silence about formal proof implies for a machine-checked proof, and
+what it does not imply.
+\end{exercise}

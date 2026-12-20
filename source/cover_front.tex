@@ -1,0 +1,74 @@
+% =====================================================================
+%  Front cover of The Rank Equality.  A separate document: compile it after
+%  the plates exist (build/make_covers.sh), two passes for remember picture.
+%  Art: ../art/plate_front.png, paper-cut layers, no lettering.  The type is
+%  set here in the fonts of the book; the scrim is drawn here, not baked.
+% =====================================================================
+\documentclass[10pt]{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\input{identity.tex}
+
+\definecolor{coverpaper}{HTML}{F3ECDA}
+\definecolor{coverwarm}{HTML}{E8D6BE}
+\definecolor{coverox}{HTML}{9A4A4E}
+\definecolor{coverdeep}{HTML}{6E1F26}
+
+\setmainfont{Alegreya}[Path=../fonts/, Extension=.otf,
+  UprightFont=Alegreya-Regular, ItalicFont=Alegreya-Italic,
+  BoldFont=Alegreya-Bold, Ligatures=TeX]
+\newfontfamily\coverdisplay{Alegreya Medium}[Path=../fonts/, Extension=.otf,
+  UprightFont=Alegreya-Medium, ItalicFont=Alegreya-MediumItalic, Ligatures=TeX]
+\newfontfamily\coversc{Alegreya SC}[Path=../fonts/, Extension=.otf,
+  UprightFont=AlegreyaSC-Regular, BoldFont=AlegreyaSC-Bold, Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Path=../fonts/, Extension=.ttf,
+  UprightFont=DejaVuSansMono, Scale=0.92, Ligatures=TeXOff]
+
+\AddToShipoutPictureBG*{\AtPageLowerLeft{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{../art/plate_front.png}}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay]
+  % ---- scrim: gentle darkening in the title field and the credit foot ----
+  \foreach \i in {0,...,14}{%
+    \fill[black,opacity=0.05]
+      ($(current page.north west)+(0,-\i*0.15in)$) rectangle
+      ($(current page.north east)+(0,-\i*0.15in-0.15in)$);}
+  \foreach \i in {0,...,10}{%
+    \fill[black,opacity=0.055]
+      ($(current page.south west)+(0,\i*0.18in)$) rectangle
+      ($(current page.south east)+(0,\i*0.18in+0.18in)$);}
+
+  % ---- title field ----
+  \node[anchor=north, text=coverox] at ($(current page.north west)+(3in,-0.40in)$)
+    {\coversc\fontsize{8.4}{10}\selectfont\addfontfeatures{LetterSpace=18}TICO INTERNET LLC};
+  \node[anchor=north, text=coverpaper] at ($(current page.north west)+(3in,-0.66in)$)
+    {\coverdisplay\fontsize{39}{44}\selectfont \bookTitle};
+  \draw[coverox, line width=0.9pt]
+    ($(current page.north west)+(2.25in,-1.42in)$) -- ($(current page.north west)+(3.75in,-1.42in)$);
+  \node[anchor=north, text=coverwarm, align=center, text width=4.55in]
+    at ($(current page.north west)+(3in,-1.50in)$)
+    {\coversc\fontsize{10.8}{14.2}\selectfont\addfontfeatures{LetterSpace=3}
+     The Birch and Swinnerton-Dyer Conjecture,\\ the Lean Proof, and the Leading Coefficient Left Open};
+
+  % ---- credit foot ----
+  \node[anchor=north, text=coverpaper] at ($(current page.south west)+(3in,1.62in)$)
+    {\coversc\fontsize{14}{17}\selectfont\addfontfeatures{LetterSpace=4}\bookAuthor};
+  \node[anchor=north, text=coverwarm] at ($(current page.south west)+(3in,1.28in)$)
+    {\fontsize{9.6}{12}\selectfont\itshape rank, L-function, and the coefficient at the centre};
+  \draw[coverox, line width=0.5pt]
+    ($(current page.south west)+(2.45in,1.08in)$) -- ($(current page.south west)+(3.55in,1.08in)$);
+  \node[anchor=north, text=coverwarm] at ($(current page.south west)+(3in,1.00in)$)
+    {\ttfamily\fontsize{7.8}{9.4}\selectfont \bookDOI};
+  \node[anchor=north, text=coverwarm] at ($(current page.south west)+(3in,0.74in)$)
+    {\coversc\fontsize{8.2}{10}\selectfont \bookEdition};
+\end{tikzpicture}
+\end{document}

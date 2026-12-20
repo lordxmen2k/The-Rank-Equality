@@ -1,0 +1,28 @@
+\begin{listingpanel}{code/flags.py  /  lines 120--143}
+\begin{Verbatim}[numbers=left, firstnumber=120, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+def joint_law(F, G):
+    """Mass of every pair of scores (Definition 2.1), exactly."""
+    masses = {}
+    for i in range(len(F.levels) - 1):
+        A, A1 = F.levels[i][1], F.levels[i + 1][1]
+        u = F.levels[i + 1][0]
+        for j in range(len(G.levels) - 1):
+            B, B1 = G.levels[j][1], G.levels[j + 1][1]
+            v = G.levels[j + 1][0]
+            m = (dim_intersection(A, B) - dim_intersection(A1, B)
+                 - dim_intersection(A, B1) + dim_intersection(A1, B1))
+            masses[(u, v)] = Fraction(m, rank(F.levels[0][1]))
+    return masses
+
+
+def check_law(masses):
+    """Every mass non-negative and the total mass one; returns the total."""
+    for key, m in masses.items():
+        if m < 0:
+            raise AssertionError("negative mass at %r" % (key,))
+    total = sum(masses.values())
+    if total != 1:
+        raise AssertionError("masses sum to %r, not 1" % (total,))
+    return total
+\end{Verbatim}
+\end{listingpanel}

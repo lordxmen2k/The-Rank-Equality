@@ -1,0 +1,15 @@
+\begin{listingpanel}{code/flags.py  /  lines 182--192}
+\begin{Verbatim}[numbers=left, firstnumber=182, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+def gram(vectors, pairing):
+    """The Gram matrix G_ij = B(v_i, v_j) of a list of vectors."""
+    return [[pairing(u, v) for v in vectors] for u in vectors]
+
+
+def independent(vectors, pairing):
+    """A nonsingular Gram determinant certifies independence."""
+    if not vectors:
+        return False
+    return det(gram(vectors, pairing)) != 0
+
+\end{Verbatim}
+\end{listingpanel}

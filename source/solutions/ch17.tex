@@ -1,0 +1,53 @@
+% Solutions for chapter 17.
+\chapter*{Chapter 17}
+\begin{solution}
+A referee would ask, first, whether the proofs of Theorems~1.2 and 1.3 establish the two
+inequalities for every elliptic curve over $\mathbb Q$ without a gap in the reductions
+\src{5}. Second, whether each companion result is used within the scope in which it was
+proved---for example, the elliptic Riemann hypothesis inside the rank argument, or the
+finiteness of $\Sha$ for abelian varieties over number fields \src{5}\src{7}\src{8}. Third,
+whether the argument covertly assumes a finiteness, a nonvanishing or a local statement that
+the proof does not establish, and whether the prose and its references support the
+constructions. Other first questions are possible; these three concern the theorem, its
+imports and its gaps.
+\end{solution}
+\begin{solution}
+The kernel assertion says that six exported proof terms type-check against six declared
+statement types, with the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound} \src{11}. It is a relation between a term and a type. The second assertion
+says that the statement type expresses the conjecture of Wiles's official description
+\src{19}. That is a comparison of two texts, \texttt{WeakBSD} and the description, and a
+judgement that the formal statement captures the intended problem; it is made by Sutherland
+on his page and is not a kernel theorem \src{11}. The 48 checks support the first assertion.
+The second requires the statement-fidelity argument and remains a reading of documents.
+\end{solution}
+\begin{solution}
+At 00:31:14 UTC the commit \texttt{82134501} holds an 893-page PDF under the title
+\emph{The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over Q}, attributed
+to Dan Roberts \src{15}. At 01:19:36 UTC the main branch is at the merge commit
+\texttt{25d68c07}, whose state contains the 896-page manuscript \emph{On the Birch and
+Swinnerton-Dyer Conjecture for elliptic curves over $\mathbb Q$} together with the companion
+papers and the Lean development \src{16}\src{5}\src{4}. The interval is 48 minutes and 22
+seconds, from 00:31:14 to 01:19:36. This book pins the later state,
+\texttt{25d68c071b4859f800ddbe07a3d51f37830104d2} \src{16}.
+\end{solution}
+\begin{solution}
+The three conditions of \src{13} are a Qualifying Outlet, the elapse of two years and general
+acceptance. If the release were accepted by a Qualifying Outlet tomorrow, the Qualifying
+Outlet condition would be met first. The two-year condition is then met by the passage of time
+and cannot be met earlier than two years after publication. General acceptance, which
+presupposes the publication and the interval, would be met last; the Institute also reserves
+the sole discretion to judge it \src{13}.
+\end{solution}
+\begin{solution}
+One sentence that could have been written before 19 December 2026 is: \emph{The leading
+coefficient is the first non-zero Taylor coefficient $c_r$ of $L(E,s)$ at $s=1$, whose value
+refined Birch and Swinnerton-Dyer predicts; an equality of ranks would fix its index but does
+not determine it.} What changed is that the conditional clause about the equality of ranks
+became a theorem on 19 December \src{5}, while the coefficient remains undetermined in general
+\src{5}. The paper of 7 October 2026 already proved the value whenever the full $q$-power
+Selmer group has corank $0$ or $1$ at some prime \src{20}; that was true before 19 December
+and is not what changed. A post-release entry can therefore state the rank equality as
+settled and the coefficient as open, with the low-corank theorem as the nearest partial
+result.
+\end{solution}

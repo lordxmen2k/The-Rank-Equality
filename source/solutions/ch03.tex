@@ -1,0 +1,72 @@
+% Solutions for chapter 3.
+\chapter*{Chapter 3}
+\begin{solution}
+Since $L(E,s)$ is holomorphic at $1$ it has a Taylor expansion
+$L(E,s) = \sum_{j \ge 0} c_j (s-1)^j$ there. The Euler product converges absolutely for
+$\operatorname{Re} s > 3/2$, and each factor
+$(1 - a_p p^{-s} + p^{1-2s})^{-1}$ tends to $1$ as $s \to +\infty$; the product therefore
+tends to $1$, so $L$ is not identically zero. Hence the set $\{j : c_j \ne 0\}$ is
+non-empty and $r_{\mathrm{an}} = \min\{j : c_j \ne 0\}$ is a finite integer with
+$c_{r_{\mathrm{an}}} \ne 0$. If $r_{\mathrm{alg}} = r_{\mathrm{an}}$, put $r = r_{\mathrm{alg}}$;
+then $c_j = 0$ for $j < r$ and $c_r \ne 0$, so
+$L(E,s) = c_r (s-1)^r + \sum_{j > r} c_j (s-1)^j$, which is the statement of \src{19}
+with $c = c_r$ and "higher order terms" read as terms of order at least $r+1$. The clause
+$c \ne 0$ is thus automatic, not an extra hypothesis.
+\end{solution}
+\begin{solution}
+As a real Lie group $E(\mathbb R)$ is a compact group of dimension one, so it is either a
+circle or the union of two circles. If $E(\mathbb R)$ is connected there is one component
+and the integral of $\lvert\omega\rvert$ over $E(\mathbb R)$ is the integral over the
+identity component, so $w_\infty = 1$. If $E(\mathbb R)$ has two components the component
+group is $E(\mathbb R)/E(\mathbb R)^0 \cong \mathbb Z/2$, and the integral over
+$E(\mathbb R)$ is twice the integral over the connected component, so $w_\infty = 2$. For
+the curve 11a1 one has $\Delta = -11^5 < 0$, so $E(\mathbb R)$ has one component and
+$w_\infty = 1$; for the curve 37a1 one has $\Delta = 37 > 0$, so $E(\mathbb R)$ has two
+components and $w_\infty = 2$.
+\end{solution}
+\begin{solution}
+Wiles's Remark~3 asserts that there is an analogous conjecture for elliptic curves over
+function fields; that the $L$-series has a zero of order at least $r$ by a theorem of
+Artin and Tate; that the conjecture itself is unproved; and that in the function field
+case the conjecture is known to be equivalent to the finiteness of the Tate--Shafarevich
+group. The equivalence means that, over a function field, finiteness of the group implies
+the conjecture and the conjecture implies finiteness. The release supplies one side in the
+following form: the Tate paper proves that $\Sha(A/K)$ is finite for every abelian variety
+$A$ over a global function field $K$ \src{9}, which by the direction recorded in the remark
+would already give the conjecture. The release also proves the conjecture itself, rank
+equality and leading coefficient together \src{9}, and the formalisation carries
+finiteness, rank equality and leading coefficient as one comparator statement \src{4}. By
+the equivalence, either assertion would suffice for the other; the paper establishes both.
+The remark's statement that the conjecture "remains unproved" records the situation when
+the description was written and is not a barrier of principle \src{19}.
+\end{solution}
+\begin{solution}
+The catalogue sentence reads that family 386 "resolves the Birch and Swinnerton-Dyer
+conjecture in its Millennium Prize formulation" \src{18}; the paper says "We do not
+determine $c_{r_{\mathrm{alg}}}$ in general" \src{5}; and the README says that the result
+"leaves the leading coefficient undetermined in general" \src{10}. The catalogue sentence
+addresses the first layer, the equality of ranks, in the sense of the official
+description: the Taylor expansion with $c \ne 0$ and $r = \operatorname{rank} C(\mathbb Q)$
+is exactly what Theorem~1.1 asserts, so in that sense the sentence is true. The sentences
+of the paper and of the README address the second layer, the refined value of the leading
+coefficient, and they say that this layer is not settled. All three are consistent with
+the rank-equality challenge, which asserts only the meromorphic continuation and the
+equality of the order at $1$ with the rank \src{4}\src{21}. The catalogue sentence is
+consistent with the challenge statement just as much as the other two; it becomes
+inconsistent with the paper only if it is read as a claim about the refined formula.
+\end{solution}
+\begin{solution}
+The object $\operatorname{Sym}^{m}E$ replaces the curve $E$ by its $m$-th symmetric power,
+and $L(E,s)$ by the $L$-function of that object; the assertion made is about the zeros of
+the completed $L$-function of $\operatorname{Sym}^{m}E$ rather than of the completed
+$L$-function of $E$. For $E$ the assertion is that every zero has real part $1$; for
+$\operatorname{Sym}^{m}E$ with $m \ge 1$ every zero has real part $(m+1)/2$ \src{8}, so the
+critical line moves to the right as $m$ grows and the case $m=1$ is the case of $E$
+itself. The case $m=1$ is used in the rank argument of \src{5}: the scope document places
+the elliptic Riemann hypothesis inside the proof and says that Lean proves it as part of
+that argument \src{4}, and Chapter~11 identifies the analytic estimates on the zeros of
+$L(E,s)$ through which the import passes. The cases $m \ge 2$ would be needed only by an
+argument that had to control the zeros of the higher symmetric power $L$-functions; the
+scope document states that their extension is not part of the formalisation \src{4}, and
+the rank equality as stated in \src{5} does not mention them.
+\end{solution}

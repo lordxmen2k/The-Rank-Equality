@@ -1,0 +1,97 @@
+% Solutions for chapter 7.
+\chapter*{Chapter 7}
+\begin{solution}
+For $a = (0, -1, 1, -10, -20)$ the invariants of Chapter 1 give $b_2 = -4$, $b_4 = -20$,
+$b_6 = -79$ and $b_8 = -21$, whence $c_4 = b_2^2 - 24b_4 = 16 + 480 = 496$ and
+$c_6 = -b_2^3 + 36b_2b_4 - 216b_6 = 64 + 2880 + 17064 = 20008$; the discriminant is
+$\Delta = -161051 = -11^5$, so the only bad prime is $11$. (a) Since $11 \cdot 1818 = 19998$,
+one has $20008 \equiv 10 \pmod{11}$, so $-c_6 = -20008 \equiv 1 \pmod{11}$, which is a
+square. By the criterion implemented on line 71 (split exactly when $-c_6$ is a square) the
+reduction at $11$ is split multiplicative.
+(b) With $v_{11}(\Delta) = 5$ the split case of \eqref{eq:ch07-cp} gives $c_{11} = 5$, and
+\eqref{eq:ch07-root} gives $w_{11} = -1$; then $\epsilon = -\prod_{p\mid N} w_p = -(-1) = +1$. (c) The 11a1 row of
+Table~\ref{tab:ch07-main} records $\prod c_p = 5$ and $\epsilon = +1$, in agreement. The
+column $\prod c_p$ already forces
+split here: with $v_{11}(\Delta) = 5$ odd, a nonsplit reduction would give $c_{11} = 1$,
+not $5$. The column $\epsilon$ records the same splitting, since $\epsilon = -w_{11}$ and
+$w_{11} = -1$ for a split prime.
+\end{solution}
+\begin{solution}
+Since $L(E,s)$ is holomorphic near $s = 1$ (Chapter 1), Cauchy's integral formula for the
+$k$-th derivative at $s = 1$ gives
+$c_k = L^{(k)}(E,1)/k! = (2\pi i)^{-1}\oint_{|s-1|=\rho} L(E,s)(s-1)^{-k-1}\,ds$ for every
+$k \ge 0$ and every $\rho > 0$ with the disc inside the domain of holomorphy; with
+$s = 1 + w$ this is the integral in \eqref{eq:ch07-cauchy}. For $r_{\mathrm{an}} = 0$ one has $c_0 \ne 0$ and
+$c_0 = L(E,1)$, since $c_0 = L(E,1)$ is the constant term of the Taylor expansion; this is
+the value $0.25384186$ printed for 11a1, for which
+$c_0 = \Omega \cdot 5/25 = 1.26920930 \cdot 5 / 25$.
+For the discrete sum, expand $L(E,1 + w) = \sum_{n \ge 0} c_n w^n$ and substitute
+$w = \rho\zeta^j$:
+$(1/m)\sum_j L(E,1+\rho\zeta^j)\zeta^{-jk}/\rho^k
+= \sum_n c_n \rho^{n-k} (1/m)\sum_j \zeta^{j(n-k)}$.
+The inner average equals $1$ when $n \equiv k \pmod{m}$ and $0$ otherwise, because the sum
+of $m$ consecutive powers of $\zeta$ is $0$ unless the exponent is a multiple of $m$. Hence
+the discrete sum equals $\sum_{\ell \ge 0} c_{k+\ell m}\rho^{\ell m}$, whose first
+correction to $c_k$ is $c_{k+m}\rho^m$. With $m = 32$ and $\rho = 0.25$ this is
+$c_{k+32}2^{-64}$, which is far below the eight decimals of the table; and since the
+indices needed are $k \le 6$, the first omitted coefficient is $c_{32}$ or higher, so the
+lower coefficients cannot be contaminated by one another. Any $m > k_{\max} + 1$ would
+do; the value $m = 32$ makes the aliasing term $2^{-64}$ negligible, and the radius
+$\rho = 0.25$ keeps the circle at distance $3/4$ from $s = 0$.
+\end{solution}
+\begin{solution}
+If \eqref{eq:ch07-refined} held exactly, then for every $E$ the quotient
+$Q(E) = c_r |E(\mathbb{Q})_{\mathrm{tors}}|^2/(\Omega \operatorname{Reg} \prod_p c_p)$
+would equal $|\Sha(E)|$. The Tate--Shafarevich group is a torsion abelian group whose
+elements are locally trivial classes; the companion manuscript \src{7} reports it to be
+finite for every abelian variety over a number field, so its order is a positive integer.
+Hence $Q(E)$ would be a positive integer for every curve.
+The printed value $0.99999$ for 53a1 differs from $1$ by $10^{-5}$, which is far larger
+than the eight-decimal rounding of the printed factors; it is therefore the numerical error
+of the computation (the Taylor coefficient, the period and the regulator are all evaluated
+to finite accuracy) and not a statement that $|\Sha(E)|$ is non-integral --- no finite group
+has order $1 - 10^{-5}$. The value $1$ is consistent with the identity and with
+$|\Sha(E)| = 1$; the $10^{-5}$ discrepancy shows only that the quotient is determined to
+five decimal places. Agreement to five decimals is not a proof: the identity was not used
+to obtain the quotient beyond the definition of $Q(E)$ itself, but the four invariants are
+themselves computed numerically, so a value within error of $1$ cannot exclude a different
+value of $|\Sha(E)|$ of the same size; and even an exact $Q(E) = 1$ rests on the exactness
+of the numerical evaluations, which is not established. A proof would need exact
+arithmetic or a theorem, and the refined formula is open in general \src{5}.
+\end{solution}
+\begin{solution}
+For $a = (0, -2, 1, -9, -6)$ one computes $b_2 = -8$, $b_4 = -18$, $b_6 = -23$,
+$b_8 = -35$, then $c_4 = 64 + 432 = 496 = 16 \cdot 31$, $c_6 = 512 + 5184 + 4968 = 10664$
+and $\Delta = 2240 + 46656 - 14283 - 29808 = 4805 = 5 \cdot 31^2$. Thus
+$v_{31}(c_4) = 1 > 0$: the reduction at $31$ is additive (the multiplicative case requires
+$v_{31}(c_4) = 0$), so the routine \texttt{local\_data} refuses $E$ at the test on line 69
+of the listing and raises \texttt{SemistableError} with the message
+\emph{additive reduction at 31}.
+For $E' : y^2 + xy = x^3 + x^2 - x$ one has $a = (1, 1, 0, -1, 0)$, so $b_2 = 5$, $b_4 = -2$,
+$b_6 = 0$, $b_8 = -1$, $c_4 = 25 + 48 = 73$, $c_6 = -125 - 360 = -485$ and
+$\Delta = 25 + 64 = 89$. The bad prime $89$ is at least $5$, $v_{89}(\Delta) = 1 < 12$ and
+$v_{89}(c_4) = 0$, so the curve is accepted. Moreover $-c_6 = 485 \equiv 40 \pmod{89}$ and
+$29^2 = 841 = 9 \cdot 89 + 40 \equiv 40$, so $-c_6$ is a square modulo $89$: the reduction is
+split multiplicative, hence $c_{89} = v_{89}(\Delta) = 1$, $a_{89} = +1$, $w_{89} = -1$ and
+$\epsilon = +1$.
+For $E'' : y^2 + y = x^3 - 7$ one has $a = (0, 0, 1, 0, -7)$, so $b_2 = 0$, $b_4 = 0$,
+$b_6 = 1 - 28 = -27$, $b_8 = 0$, $c_4 = 0$, $c_6 = 5832$ and
+$\Delta = -27 \cdot 729 = -19683 = -3^9$. The only bad prime is $3$, which is below $5$; the
+routine refuses the curve at the test on line 62 with the message
+\emph{a bad prime below 5: the table is semistable with p >= 5}. Note that the model is
+minimal --- $v_3(\Delta) = 9 < 12$ --- so the refusal is caused by the prime, not by a
+non-minimal equation.
+\end{solution}
+\begin{solution}
+The numerator is $0.25384186 \times 25 = 6.3460465$. The denominator is
+$1.26920930 \times 1.00000000 \times 5 = 6.3460465$. The quotient is therefore $1$ at the
+eight decimals printed and $1.00000$ to five decimal places, in agreement with the last
+column of the 11a1 row.
+Only the regulator equals $1$, and for a structural reason: the rank is $0$, so the basis
+of $E(\mathbb{Q})$ modulo torsion is empty and the regulator is the empty determinant. The
+other factors are not $1$: the torsion order is $5$, so $|E(\mathbb{Q})_{\mathrm{tors}}|^2
+= 25$, and the product of the Tamagawa numbers is $5$, because the only bad prime is $11$
+with $c_{11} = 5$. With $\operatorname{Reg} = 1$ the identity in this row reads
+$c_0 = \Omega \cdot 5 / 25 = \Omega/5$, that is $L(1) = \Omega/5$, which is the assertion
+of the selftest of \texttt{code/bsd.py}.
+\end{solution}

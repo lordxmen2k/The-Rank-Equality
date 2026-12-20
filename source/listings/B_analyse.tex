@@ -1,0 +1,29 @@
+\begin{listingpanel}{code/bsd.py  /  lines 199--223}
+\begin{Verbatim}[numbers=left, firstnumber=199, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+def analyse(label, coeffs, steps=9, kmax=6):
+    E = Curve(*coeffs)
+    loc = local_data(E)
+    N, eps = loc["N"], loc["eps"]
+    ap_bad = {p: d["a_p"] for p, d in loc["bad"].items()}
+    ls = LSeries(E, N, eps, ap_bad=ap_bad)
+    r_an, cs = ls.analytic_rank(kmax)
+    lead = cs[r_an].real
+    basis, reg, reg_err = rank_and_regulator(E, target=r_an, steps=steps)
+    tors, tors_ok, tors_detail = torsion_info(E)
+    omega = real_period(E)
+    prod_c = 1
+    for p, d in loc["bad"].items():
+        prod_c *= d["c_p"]
+    r_alg = len(basis)
+    sha = lead * tors * tors / (omega * reg * prod_c)
+    sha_rounded = round(sha.real, 3) if abs(sha.imag) < 1e-9 else None
+    return {
+        "label": label, "curve": E, "N": N, "eps": eps, "bad": loc["bad"],
+        "r_an": r_an, "r_alg": r_alg, "lead": lead, "omega": omega,
+        "reg": reg, "reg_err": reg_err, "tors": tors, "tors_ok": tors_ok,
+        "prod_c": prod_c, "sha": sha.real, "sha_3": sha_rounded,
+        "basis": basis, "tail": ls.tail,
+    }
+
+\end{Verbatim}
+\end{listingpanel}

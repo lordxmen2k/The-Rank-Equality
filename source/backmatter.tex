@@ -1,0 +1,208 @@
+% =====================================================================
+%  Back matter: what is next, glossary, notes and references, further
+%  reading, index, acknowledgments, about the author, colophon.
+% =====================================================================
+
+% ---- what is next -----------------------------------------------------
+\chapter*{What is next}
+\phantomsection
+\addcontentsline{toc}{chapter}{What is next}
+\markboth{What is next}{}
+
+Four questions are left open by the release of 19 December 2026, and they are not of equal
+size. The first is the leading coefficient. The rank equality fixes the order of vanishing of
+the analytic function at the centre; the refined formula fixes the first non-zero Taylor
+coefficient as a product of a period, a regulator, the order of the Tate--Shafarevich group,
+the Tamagawa numbers and the torsion. The manuscript proves the equality and leaves the
+coefficient open in general \src{5}; the paper of 7 October 2026 proves the coefficient for
+every elliptic curve over $\mathbb Q$ whose full $q$-power Selmer group has corank zero or one
+at some prime $q$ \src{20}. What is missing is the general case, and with it the general
+finiteness of the Tate--Shafarevich group over $\mathbb Q$.
+
+The second is the arithmetic of the symmetric powers. The companion paper on the Riemann
+hypothesis states that for every $m \ge 1$ all zeros of the completed analytic function of
+$\operatorname{Sym}^m E$ have real part $(m+1)/2$ \src{8}; the Lean development covers
+$E$ itself and not the symmetric powers \src{4}\src{11}. The third is the Tate conjecture for
+divisors. The paper proves it over finitely generated fields of positive characteristic
+\src{9}; the formalisation covers smooth projective schemes of dimension at most two over
+finite fields, with rational and integral coefficients \src{4}.
+
+The fourth question is not mathematical. The prize rules require publication in a qualifying
+outlet, two years of waiting and general acceptance in the mathematical community \src{13}.
+At the facts date of this book none of the three conditions is met for the Birch and
+Swinnerton-Dyer release, and the eligibility of machine-assisted work is itself under
+discussion \src{27}. A later edition would have to record a referee report, a journal
+publication, a statement from the Clay Mathematics Institute, or a new commit that corrects
+something. Until one of those appears, this book's verdict stands.
+
+% ---- glossary ---------------------------------------------------------
+\chapter*{Glossary of symbols and terms}
+\phantomsection
+\addcontentsline{toc}{chapter}{Glossary of symbols and terms}
+\markboth{Glossary}{}
+
+{\small
+\renewcommand{\arraystretch}{1.18}
+\begin{center}
+\begin{tabular}{P{0.25\textwidth}P{0.66\textwidth}}
+\toprule
+\textbf{Symbol or term} & \textbf{Meaning in this book} \\
+\midrule
+$E$ & an elliptic curve $y^2 + a_1xy + a_3y = x^3 + a_2x^2 + a_4x + a_6$ over $\mathbb Q$ \\
+$\Delta$, $j$ & discriminant and $j$-invariant of a Weierstrass model \\
+$N$ & conductor of $E$ (for the semistable models of Chapter 7, the product of the bad primes) \\
+$a_p$, $A(p^j)$ & $a_p = p+1-\#E(\mathbb F_p)$ at a good prime; $A(p^j) = p^j + 1 - \#E(\mathbb F_{p^j})$ \\
+$L(E,s)$, $\Lambda(E,s)$ & the analytic function and its completion $(\sqrt{N}/2\pi)^s\Gamma(s)L(E,s)$ \\
+$\epsilon$ & the sign in $\Lambda(E,s) = \epsilon\Lambda(E,2-s)$ \\
+$c_j$ & Taylor coefficient of $L(E,s)$ at $s=1$: $L(E,s) = \sum_{j\ge 0} c_j(s-1)^j$ \\
+$r_{\mathrm{alg}}$, $r_{\mathrm{an}}$ & rank of $E(\mathbb Q)$; order of vanishing of $L(E,s)$ at $s=1$ \\
+$T_L$ & the weighted prime sum of Chapter 5, converging to $r_{\mathrm{an}}$ \\
+$h_x$, $H$, $B$ & naive height of $x$; canonical height $H(P)=\lim 4^{-n}h_x([2^n]P)$; pairing $B$ \\
+$\operatorname{Reg}$ & regulator: determinant of the pairing matrix of a basis of $E(\mathbb Q)$ modulo torsion \\
+$\Omega$ & real period, integral of $|dx/(2y+a_1x+a_3)|$ over the real component(s) \\
+$c_p$, $w_p$ & Tamagawa number and local root number at a bad prime $p$ \\
+$\Sha$ & Tate--Shafarevich group of $E$ over $\mathbb Q$ \\
+$s_\ell$ & $\mathbb Z_\ell$-corank of the full $\ell^\infty$-Selmer group \\
+$\operatorname{ord}_{s=1}$, \texttt{meromorphic\-OrderAt} & order of vanishing at $1$ \\
+\midrule
+\texttt{WeakBSD} & Lean definition in the challenge file: existence of a meromorphic continuation with order at $1$ equal to the rank \\
+\texttt{HasMeromorphic\-Continuation} & Lean definition: $L$ meromorphic and $L(s) = E.\mathrm{LSeries}\,s$ for $\operatorname{Re}s > 3/2$ \\
+\texttt{sorry} & the placeholder a challenge file carries where its theorem is to be proved \\
+comparator & the tool that compares an exported proof term with a challenge statement \\
+\bottomrule
+\end{tabular}
+\end{center}
+}
+
+% ---- notes and references ---------------------------------------------
+\chapter*{Notes and references}
+\phantomsection
+\addcontentsline{toc}{chapter}{Notes and references}
+\markboth{Notes and references}{}
+
+The numbers below are the numbers the text prints beside a citation. Each entry is a row of
+the source ledger of this edition; the ledger records what each source supports and the
+checksums of the artifacts fetched at the pinned commit
+\texttt{\seqsplit{25d68c071b4859f800ddbe07a3d51f37830104d2}}.
+
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.6em,itemsep=3pt,topsep=4pt]
+\item \hypertarget{src1}{}openai/math, README.md, commit \texttt{\seqsplit{25d68c071b4859f800ddbe07a3d51f37830104d2}}, \url{https://github.com/openai/math}. Catalogue framing, the production note and the absence of a reasoning trace for family 386.
+\item \hypertarget{src2}{}openai/math, history.md, commit \texttt{\seqsplit{25d68c071b4859f800ddbe07a3d51f37830104d2}}. The withdrawals of 7 October 2026 and the fourteen revisions; the leading coefficient left undetermined.
+\item \hypertarget{src3}{}openai/math, pull request \#10, \emph{Add December 19 mathematics manuscripts and Lean formalizations}. The changed-file counts, the catalogue counts before and after, and the author's review note.
+\item \hypertarget{src4}{}openai/math, lean/docs/386.md, scope of the Lean formalization, commit \texttt{\seqsplit{25d68c071b4859f800ddbe07a3d51f37830104d2}}.
+\item \hypertarget{src5}{}OpenAI, \emph{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\mathbb Q$}, preprint of 19 December 2026, 896 pages, openai/math. Theorems 1.1--1.3, the remark on $c_{r_{\mathrm{alg}}}$, and Part I (chapters 2--7) and Part II (chapters 8--16).
+\item \hypertarget{src6}{}Joseph Howlett, \emph{OpenAI solves million-dollar math problem, the Birch and Swinnerton-Dyer conjecture}, Scientific American, 20 December 2026.
+\item \hypertarget{src7}{}OpenAI, \emph{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}, preprint of 19 December 2026, 606 pages, openai/math.
+\item \hypertarget{src8}{}OpenAI, \emph{The Riemann hypothesis for elliptic curves over $\mathbb Q$ and their symmetric powers}, preprint of 19 December 2026, 988 pages, openai/math.
+\item \hypertarget{src9}{}OpenAI, \emph{The Tate conjecture for divisors in positive characteristic}, preprint of 19 December 2026, 79 pages, openai/math.
+\item \hypertarget{src10}{}openai/math, preprint README for the Birch and Swinnerton-Dyer paper, commit \texttt{\seqsplit{25d68c071b4859f800ddbe07a3d51f37830104d2}}.
+\item \hypertarget{src11}{}Andrew Sutherland, \emph{Lean exports of OpenAI's proofs of weak BSD and related results}, \url{https://math.mit.edu/~drew/openai-bsd/}, page updated 20 December 2026, 13:19 UTC.
+\item \hypertarget{src12}{}Clay Mathematics Institute, \emph{Birch and Swinnerton-Dyer Conjecture}, problem page, accessed 20 December 2026.
+\item \hypertarget{src13}{}Clay Mathematics Institute, \emph{Rules for the Millennium Prize Problems}, revised 26 September 2018.
+\item \hypertarget{src14}{}Clay Mathematics Institute, \emph{Millennium Prize Description and Rules} (PDF).
+\item \hypertarget{src15}{}openai/math, commit \texttt{\seqsplit{82134501e62799757b9ca899d24403885c3dd1bf}}, 20 December 2026, 00:31:14 UTC.
+\item \hypertarget{src16}{}openai/math, repository metadata; main branch at commit \texttt{\seqsplit{25d68c071b4859f800ddbe07a3d51f37830104d2}}, 20 December 2026, 01:19:36 UTC.
+\item \hypertarget{src17}{}alphaXiv, \emph{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\mathbb Q$}, version 2, accessed 20 December 2026.
+\item \hypertarget{src18}{}openai/math, CONTENTS.md, commit \texttt{\seqsplit{25d68c071b4859f800ddbe07a3d51f37830104d2}}.
+\item \hypertarget{src19}{}Andrew Wiles, \emph{The Birch and Swinnerton-Dyer Conjecture}, official problem description, Clay Mathematics Institute.
+\item \hypertarget{src20}{}OpenAI, \emph{Exact Birch--Swinnerton-Dyer Formula from Low Selmer Corank}, preprint of 7 October 2026, 94 pages, openai/math.
+\item \hypertarget{src21}{}openai/math, lean/ComparatorChallenges/BSD.lean, commit \texttt{\seqsplit{25d68c071b4859f800ddbe07a3d51f37830104d2}}.
+\item \hypertarget{src22}{}openai/math, lean/OAI/NumberTheory/BSD/WeakBSD.lean, commit \texttt{\seqsplit{25d68c071b4859f800ddbe07a3d51f37830104d2}}.
+\item \hypertarget{src23}{}openai/math, lean/ComparatorChallenges/BSD.json, commit \texttt{\seqsplit{25d68c071b4859f800ddbe07a3d51f37830104d2}}.
+\item \hypertarget{src24}{}openai/math, lean/ComparatorChallenges/README.md, commit \texttt{\seqsplit{25d68c071b4859f800ddbe07a3d51f37830104d2}}.
+\item \hypertarget{src25}{}Wikipedia, \emph{List of mathematical discoveries made with artificial intelligence}, accessed 20 December 2026.
+\item \hypertarget{src26}{}Post-Cutoff, \emph{OpenAI's BSD rank conjecture proof}, 20 December 2026.
+\item \hypertarget{src27}{}Robert Hart, \emph{OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics}, The Verge, 20 December 2026, 11:59 UTC.
+\item \hypertarget{src28}{}TechPulse Wire, \emph{OpenAI's 896-page BSD proof: why the \$1M prize isn't won yet}, 20 December 2026.
+\item \hypertarget{src29}{}Hacker News, item 50972208, 20 December 2026.
+\item \hypertarget{src30}{}Clay Mathematics Institute, \emph{Millennium Prize Problems update}, 4 December 2026.
+\item \hypertarget{src31}{}Wikipedia, \emph{Alp\"oge's proof of the Riemann hypothesis}, accessed 20 December 2026.
+\item \hypertarget{src32}{}\emph{Math's metamorphosis: The AI revolution in math}, Science, Breakthrough of the Year, 17 December 2026.
+\item \hypertarget{src33}{}Josef Waples, \emph{Birch and Swinnerton-Dyer Conjecture: OpenAI's AI Proof Claim Explained}, DataCamp, 20 December 2026.
+\item \hypertarget{src34}{}The Formal Conjectures Authors, FormalConjectures/Millennium/BSD.lean and FormalConjectures/Wikipedia/HasseWeil.lean, commit \texttt{6d4b1f31}.
+\item \hypertarget{src35}{}leanprover/comparator, \url{https://github.com/leanprover/comparator}.
+\end{enumerate}
+}
+
+% ---- further reading --------------------------------------------------
+\chapter*{Further reading}
+\phantomsection
+\addcontentsline{toc}{chapter}{Further reading}
+\markboth{Further reading}{}
+
+Three primary texts should be read beside this book: the manuscript \src{5}, its companion
+\src{8} for the elliptic Riemann hypothesis, and Sutherland's page \src{11} for the check.
+Wiles's official description \src{19} is the shortest statement of the conjecture and of the
+refined formula, and the rules of the Clay Mathematics Institute \src{13} settle the question
+of the prize without ambiguity.
+
+The manuscript cites the classical literature in its own numbering. The results a reader will
+meet in Chapter 15 are these, with the manuscript's reference numbers in brackets where this
+edition could quote them: the original conjectural paper of Birch and Swinnerton-Dyer [4]; the
+complex-multiplication case of Coates and Wiles [10]; the formula of Gross and Zagier [21] and
+the Euler system of Kolyvagin [27]; the Euler system of Kato [26] and the theorems of Skinner
+[48] and of Zhang [60]; the majority-by-height theorem of Bhargava, Skinner and Zhang [2]; the
+parity theorem of Dokchitser and Dokchitser [12]; the asymptotic of Goldfeld [20], the
+partial-product results of Sheth [43] and the normalised limit of Bober [61]; the foundations
+of Silverman [46]; and the synthetic intersection theory of the family's own earlier
+preprint [36], which Chapter 5 cites in the form the manuscript uses. This edition has not
+independently verified identifiers for those classical items and does not print DOIs for them;
+they are named as the manuscript names them.
+
+% ---- index ------------------------------------------------------------
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Index}
+\markboth{Index}{}
+\printindex
+\clearpage
+
+% ---- acknowledgments --------------------------------------------------
+\chapter*{Acknowledgments}
+\phantomsection
+\addcontentsline{toc}{chapter}{Acknowledgments}
+\markboth{Acknowledgments}{}
+
+The edition owes its primary record to the repository \texttt{openai/math} and to the
+anonymous author of its manuscripts; to Andrew Sutherland, whose page \src{11} is the
+independent check the book reports; to the Clay Mathematics Institute for the problem
+description and the rules; and to the reporters and commentators whose accounts, with their
+errors, are part of the record of 20 December 2026. The ledger of this edition is the work of
+the author.
+
+% ---- about the author -------------------------------------------------
+\chapter*{About the author}
+\phantomsection
+\addcontentsline{toc}{chapter}{About the author}
+\markboth{About the author}{}
+
+Gerald Enrique Nelson Mc Kenzie writes on number theory, formalisation and the audit of
+machine-produced mathematics, and edits the Tico Internet LLC editions. This title is the
+first in the series to treat a result that arrived with its own machine check, and the book is
+written so that the check can be read as part of the mathematics rather than as an
+appendix to it.
+
+% ---- colophon ---------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{0.5in}
+\begin{center}
+{\scfont\addfontfeature{LetterSpace=12}\fontsize{8.6}{10.4}\selectfont\color{oxblood}COLOPHON}\par\vspace{8pt}
+{\color{oxblood}\rule{0.24\textwidth}{0.5pt}}\par\vspace{16pt}
+{\small
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+Author & \bookAuthor \\
+Publisher & \bookImprint \\
+Edition & \bookEdition \\
+DOI & \href{https://doi.org/\bookDOI}{\texttt{\bookDOI}} \\
+Licence & \bookLicense \\
+Source code & \texttt{\bookRepository} \\
+Subject headings & Mathematics; number theory; formalisation \\
+Errata & kept with the source code of the edition \\
+Extent & \bookPages\ numbered pages; \bookWords\ words
+\end{tabular}}
+\end{center}
+\vfill
+\begin{center}
+{\itshape\small\color{slate}Signed for \bookImprint\ on \bookFactsDate.}
+\end{center}

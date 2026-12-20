@@ -1,0 +1,18 @@
+\begin{listingpanel}{lean/ComparatorChallenges/ShaFiniteness.lean  /  lines 62--75}
+\begin{Verbatim}[numbers=left, firstnumber=62, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+/-- The subgroup of the first continuous Galois cohomology group consisting of classes
+whose restrictions vanish at every infinite and finite place. -/
+noncomputable def tateShafarevich [NumberField K] :
+    AddSubgroup <| continuousCohomology 1 W.galoisRepresentation :=
+  ContinuousCohomology.tateShafarevich
+      (fun v : InfinitePlace K ↦ v.Completion) W.galoisRepresentation 1 ⊓
+    ContinuousCohomology.tateShafarevich
+      (fun v : HeightOneSpectrum <| 𝓞 K ↦ v.adicCompletion K) W.galoisRepresentation 1
+
+namespace Rat
+
+/-- The Tate–Shafarevich group of an elliptic curve over ℚ is finite. -/
+theorem finite_tateShafarevich (E : Affine ℚ) [E.IsElliptic] : Finite E.tateShafarevich := by
+  sorry
+\end{Verbatim}
+\end{listingpanel}

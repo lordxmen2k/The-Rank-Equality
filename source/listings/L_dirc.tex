@@ -1,0 +1,46 @@
+\begin{listingpanel}{code/lfunction.py  /  lines 132--173}
+\begin{Verbatim}[numbers=left, firstnumber=132, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+def dirichlet_coefficients(E, N, nmax, ap_bad):
+    """a_1..a_nmax from the local factors, by multiplicativity.
+
+    E        a Curve
+    N        the conductor
+    ap_bad   dict p -> a_p at the primes p | N (from the reduction type)
+    """
+    a = [0] * (nmax + 1)
+    a[1] = 1
+    spf = list(range(nmax + 1))
+    for i in range(2, nmax + 1):
+        if spf[i] == i:
+            for m in range(i * i, nmax + 1, i):
+                if spf[m] == m:
+                    spf[m] = i
+    prime_power = {}
+    for n in range(2, nmax + 1):
+        p = spf[n]
+        m = n
+        e = 0
+        while m % p == 0:
+            m //= p
+            e += 1
+        if p not in prime_power:
+            # a_p for the good primes, from the point count
+            ap = ap_bad[p] if p in ap_bad else p + 1 - E.count_points_mod(p)
+            prime_power[p] = [1, ap]
+            # a_{p^k} = a_p a_{p^{k-1}} - p a_{p^{k-2}} (good) or a_p^k (bad)
+            k = 2
+            while p ** k <= nmax:
+                if p in ap_bad:
+                    prime_power[p].append(ap ** k)
+                else:
+                    prev = prime_power[p]
+                    prime_power[p].append(ap * prev[k - 1] - p * prev[k - 2])
+                k += 1
+        a[n] = a[m] * prime_power[p][e]
+    return a
+
+
+# --------------------------------------------------------------------------
+# the L-series
+\end{Verbatim}
+\end{listingpanel}

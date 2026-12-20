@@ -1,0 +1,128 @@
+\chapter{Forty-eight checks: what a kernel establishes and what it does not}
+\label{ch:14}
+\chapterlead{This chapter reports the independent replay of the six comparator challenges recorded by Andrew Sutherland on a page last updated on 20 December 2026 at 13:19 UTC. It describes the eight checks per challenge, the build details, the negative controls and the six verdict times. It then separates what the kernel establishes---that the exported proof terms have the stated types with three permitted axioms---from what it does not: no prose is refereed, the symmetric powers and the Tate conjecture beyond dimension two are outside the formalisation, and the identification of the statement with the intended conjecture is an argument about texts, not a kernel theorem.}
+
+\section{The page}
+
+The record is a page of Andrew Sutherland at MIT headed \emph{Lean exports of OpenAI's proofs of weak BSD and related results}, with the date 20 December 2026 and a last update at 13:19 UTC \src{11}. The page reports an independent replay of six comparator challenges. Five are the comparator challenges of the release, which occupy five files \src{4}; the sixth, not among them, Sutherland records as extracted from the rank argument, for the elliptic Riemann hypothesis, whose theorem is \texttt{OAI.NumberTheory.EllipticRank.arithmetic} \src{11}. Chapter 8 noted that the elliptic Riemann hypothesis is proved inside the rank argument rather than as a separate theorem \src{4}; the extracted challenge isolates that step.
+
+Each challenge is credited with eight checks, and the page reports that all 48 passed \src{11}. The total is six challenges times eight procedures, not a count of theorems. The page is a third-party record of a replay on 20 December 2026, not a referee's report and not part of the release \src{11}.
+
+The first of the six is \texttt{ShaFiniteness}, finiteness of the Tate--Shafarevich group\idx{Tate--Shafarevich group} of an elliptic curve over $\mathbb Q$, the case over $\mathbb Q$ of the companion paper's theorem for abelian varieties over number fields \src{7}. The challenge file defines the subgroup for a number field and then, in the namespace for curves over $\mathbb Q$, states the theorem with a \texttt{sorry}. The listing gives lines 62--75 of \texttt{lean/ComparatorChallenges/}\allowbreak\texttt{ShaFiniteness.lean}.
+
+\listing{ShaFin_thm}
+
+The definition at lines 64--69 is the subgroup of classes in the first continuous Galois cohomology group whose restrictions vanish at every infinite and every finite place, expressed as the intersection of two kernels. The theorem \texttt{finite\_tateShafarevich} at line 74 states that the subgroup \texttt{E.tateShafarevich} is finite for an elliptic curve over $\mathbb Q$, and line 75 is the \texttt{sorry}. A \texttt{sorry} in a challenge is a marked hole, not an assertion; the replay asks whether a solution export closes it without depending on a \texttt{sorry} of its own \src{11}. The other five challenges are named in Table~\ref{tab:ch14-verdict} \src{4}; Chapter 12 reads the rank statement and Chapter 13 its solution module.
+
+\section{The eight checks}
+
+The protocol has eight stages for each challenge \src{11}. The first is the export of the challenge statement; the second the comparator check at Lean v4.36.0; the third and fourth the \texttt{--compare} checks of con-leche and con-ron at Lean v4.37.0-rc2; the fifth to eighth four further kernels---Lean paranoid, nanoda, con-leche and con-ron---each rechecking every declaration of the solution export. The comparator\idx{comparator} compares an exported proof term with the statement it should inhabit \src{24}. The eight are runs of mechanical verification, not eight mathematical opinions.
+
+Each challenge was checked on a fresh AWS instance and built against Mathlib from source with the network cut \src{11}. The solution exports were made separately on build machines and treated as untrusted, because the kernel rechecks every declaration \src{11}. A fresh instance limits contamination; the cut network fixes the dependencies; an untrusted export\idx{proof export} means that nothing from a build machine is accepted on its own authority.
+
+Build and checking versions must be kept apart. The solution modules were built against Lean v4.34.1 and Mathlib v4.34.1 \src{11}; the comparator check runs at Lean v4.36.0 and the two \texttt{--compare} checks at Lean v4.37.0-rc2. The build version belongs to the module exported, the checking version to the kernel that replayed it; quoting one alone blurs what was produced with what was checked.
+
+A proof kernel\idx{proof kernel} checks a proof term against its declared type and records the axioms on which the term depends. The replay reports the permitted set \eqref{eq:ch14-axioms} and rejects any term that leaves it \src{11}. The eight checks therefore establish a relation between exported declarations and their types; none inspects the prose of the paper.
+
+\section{Build details that bear on trust}
+
+Two build details are recorded for the light they throw on what was checked \src{11}. The repository's \texttt{lakefile.lean} was not used, because it runs code when configured: a configuration file that executes code would run untrusted code before the build. The challenge was instead built against Mathlib from source with the network cut. Nine modules under \texttt{OAI.NumberTheory.BSD.RADCOM.Chase} were compiled to native code on the build machine \src{11}; native compilation is a property of the build, not of the kernel's verdict, and the page does not offer it as evidence. The pull request that added the development changed 23,659 files, with 23,600 new Lean sources among the 23,624 new files \src{3}; the figure measures the artifact, not its correctness.
+
+\section{Negative controls}
+
+A harness that only reports success would be uninformative; a pass is evidence only if failure is possible. The page records four controls \src{11}: a correct toy solution passes; a changed statement, an unpermitted axiom and a \texttt{sorry} are rejected. The toy solution shows that a valid proof term is accepted. The three rejections test the three ways an export might fail to prove the stated theorem: changing the statement changes the type, an unpermitted axiom adds a dependence outside the set, and a \texttt{sorry} leaves a hole closed by an axiom. Each is a \idx{negative control}, and together they show that the harness distinguishes the cases it should \src{11}.
+
+The permitted axiom set\idx{axiom} is that of the comparator configuration \src{11}:
+\begin{equation}\label{eq:ch14-axioms}
+  \{\mathtt{propext},\ \mathtt{Classical.choice},\ \mathtt{Quot.sound}\}.
+\end{equation}
+A proof term whose axioms lie in \eqref{eq:ch14-axioms} is accepted on that count; one depending on any other axiom is rejected. The three are propositional extensionality, choice and quotient soundness; order and multiplicity play no role, and what matters is that the closure of the proof term contains no element outside the set. Since \texttt{sorry} introduces an axiom outside the set, the control for a \texttt{sorry} and the control for an unpermitted axiom test the same boundary.
+
+\section{The verdict table}
+
+Table~\ref{tab:ch14-verdict} collects the six challenges, the file or module stating each, the number of checks and the verdict time; all times are UTC on 20 December 2026 \src{11}. Each challenge has eight checks and the total is 48 \src{11}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The six challenges replayed on 20 December 2026: the challenge, the file or module that states it, the number of checks and the verdict time in UTC.}
+\label{tab:ch14-verdict}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{0.28\textwidth}P{0.40\textwidth}rr@{}}
+\toprule
+Challenge & File & Checks & Verdict (UTC) \\
+\midrule
+ShaFiniteness & \texttt{ShaFiniteness.lean} & 8 & 04:00 \\
+TateDivisorsSurface & \texttt{TateDivisorsSurface.lean} & 8 & 04:08 \\
+ShaAV & \texttt{ShaAV.lean} & 8 & 04:21 \\
+BSD & \texttt{BSD.lean} & 8 & 04:24 \\
+FunctionFieldBSD & \texttt{FunctionFieldBSD.lean} & 8 & 04:57 \\
+EllipticRH (extracted) & \texttt{OAI.NumberTheory.}\allowbreak\texttt{EllipticRank.}\allowbreak\texttt{arithmetic} & 8 & 06:30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rows are chronological. The first verdict is at 04:00 and the last at 06:30, an interval of two hours and thirty minutes; the largest gap is the ninety-three minutes between \texttt{FunctionFieldBSD} and the extracted challenge. The page gives the verdict times and the fresh instance per challenge \src{11}.
+
+Scientific American reports that the check finished \emph{close to 1 AM Eastern time on Sunday} \src{6}. Eastern Standard Time is UTC$-$5, so 06:30 UTC is 01:30 Eastern on Sunday 20 December and 04:00 UTC is 23:00 Eastern on Saturday 19 December; the approximate hour is consistent with the last timestamp of Table~\ref{tab:ch14-verdict} \src{6}\src{11}. This checks the consistency of two records, not the completeness of either.
+
+\begin{findingbox}[What 48 checks establish]
+The exported proof terms for the six challenges of the replay type-check against their stated types in the kernels used, and the axioms on which they depend lie in the set \eqref{eq:ch14-axioms} \src{11}. The challenges cover the rank equality for every elliptic curve over $\mathbb Q$, finiteness of $\Sha$ for elliptic curves over $\mathbb Q$ and for abelian varieties over number fields, the full formula over global function fields, the Tate conjecture for divisors in dimension at most two with rational and integral coefficients, and the elliptic Riemann hypothesis extracted from the rank argument \src{4}\src{11}. The negative controls show that the harness rejects a changed statement, an unpermitted axiom and a \texttt{sorry} \src{11}.
+\end{findingbox}
+
+\section{The statement-fidelity argument}
+
+A kernel checks a proof term against a type. It does not read Wiles's official problem description and cannot decide whether the type is the conjecture that description states. The page treats that question separately, as a comparison of texts \src{11}; the argument has four premises.
+
+The first premise concerns the challenge type. The statement \texttt{WeakBSD} for a curve $E$ over $\mathbb Q$ asserts that there exists a meromorphic function $L$ on $\mathbb C$ which agrees with the $L$-series of $E$ on the half-plane $\operatorname{Re}s > 3/2$ and whose order at $1$ equals $\dim_{\mathbb Q}\bigl(E(\mathbb Q)\otimes\mathbb Q\bigr)$ \src{21}. It asks for meromorphic continuation and order at $1$ equal to the rank. Wiles's description asks for a Taylor expansion $L(E,s)=c(s-1)^r+\text{higher order terms}$ with $c\ne 0$ and $r=\operatorname{rank}E(\mathbb Q)$ \src{19}. The two agree on the order and the rank; the challenge omits the functional equation and its sign, and it omits the refined formula for $c$ in Remark~1 of \src{19}.
+
+The second premise concerns the source text. The challenge file \texttt{BSD.lean} is a copy of the Formal Conjectures file \texttt{Millennium/BSD.lean} at commit \texttt{6d4b1f31}, carrying the Formal Conjectures header and the note \emph{This file was modified} \src{21}\src{34}. According to Sutherland's page, the modification is that the file was stripped to import only Mathlib \src{11}. The definitions \texttt{HasMeromorphicContinuation} and \texttt{WeakBSD} are those of the Formal Conjectures source\idx{Formal Conjectures}.
+
+The third premise concerns the comparison itself. Sutherland compares the challenge with the Formal Conjectures source and with Wiles's text and records that comparison on the page \src{11}. The comparison is a reading of two texts; its evidence is the wording of the definitions, the provenance of the file and the agreement of the mathematical content.
+
+The fourth premise concerns the reach of the kernel. A proof term of the challenge type shows that the type is inhabited in Lean's logic with the axioms \eqref{eq:ch14-axioms}; it says nothing about the relation between that type and an English sentence. If the Formal Conjectures statement is a faithful formalisation of Wiles's description, and the challenge is that statement with only its imports modified, then the challenge is the intended statement. Both conditional premises are judgements about texts, not theorems of Lean.
+
+The conclusion is that the fidelity of the challenge to the conjecture is supported by an argument and is not certified by the kernel. The argument is stronger than a bare assertion of intent, because each step is public and can be examined. It is weaker than a kernel theorem, because no formal system is compelled to use the words of a problem description in the sense a committee intended. The limitation applies to the rank equality; the refined formula for the leading coefficient is not stated in the challenge \src{5}\src{19}.
+
+\section{The three limits}
+
+The 48 checks do not establish everything the release contains; three limits bound the verdict.
+
+First, no prose is refereed. The rank equality is argued in an 896-page manuscript \src{5}, with companion papers of 606, 988 and 79 pages \src{7}\src{8}\src{9}. A kernel replays proof terms; it does not check narrative, references or explanations. The page is not a referee's report and does not replace one \src{11}; the prose remains a manuscript claim until an expert reads it.
+
+Second, the formalisation stops short of the papers in two places. The scope document says that the symmetric powers are not formalised; only the statement for $E$ over $\mathbb Q$ is, inside the rank argument \src{4}\src{8}. The Tate conjecture for divisors is formalised only in dimension at most two, over a finite field, with rational and integral coefficients; arbitrary dimension over finitely generated fields is outside \src{4}\src{9}. The release's six comparator statements occupy five files, the Tate file stating two \src{4}; the replay's sixth challenge is the extracted elliptic Riemann hypothesis \src{11}. Two of the four papers assert more than the checks cover.
+
+Third, the identity of the statement with the intended conjecture is an argument. As Section~6 sets out, the comparison between \texttt{WeakBSD}, the Formal Conjectures source and Wiles's description is a comparison of texts; no kernel can certify that it formalised the words a committee intended. The limitation is sharpened because the challenge statements do not assert the refined formula for the leading coefficient, where the papers say the conjecture is left open \src{4}\src{5}.
+
+\begin{caveatbox}[What they do not]
+The checks establish that the exported proof terms type-check against the challenge statements of the replay with the axioms \eqref{eq:ch14-axioms} \src{11}. They do not referee the 896 pages of prose \src{5}; they do not cover the symmetric powers or the Tate conjecture beyond dimension two \src{4}; and they do not decide that the challenge statements are the intended conjecture, which is an argument about texts \src{11}\src{19}\src{34}. The leading coefficient over $\mathbb Q$ is not among the statements replayed \src{5}.
+\end{caveatbox}
+
+\section{What would change the verdict}
+
+Three developments would change the assessment, and they address different limits.
+
+A formalisation of the coefficient would extend the checked claim from the order of vanishing to the leading Taylor coefficient. If the refined formula of Wiles's Remark~1 were stated in Lean and replayed under the same protocol, the formalisation would cover the quantity the paper leaves open \src{19}\src{5}. That would close a gap kept in view by Chapters 3 and 15, but it would not itself remove any of the three limits of Section~7: prose unrefereed, wider companion theorems outside, and fidelity still an argument.
+
+A referee's report on the prose would address the first limit. Mathematicians who had read the 896 pages would assess the argument and the use of the companions. The report would not check proof terms, and the kernel replay does not perform the referee's task; the two examinations are complementary.
+
+An independent construction of the statement from the conjecture's definition would address the third limit. If the challenge were built from Wiles's definition in an independent development rather than copied from Formal Conjectures with imports stripped, the fidelity argument would rest on a construction rather than a textual comparison \src{19}\src{34}\src{11}.
+
+None is a substitute for another. The count of 48 of 48 says that the exported proof terms type-check with the permitted axioms; the remaining questions belong to the referee, the formaliser and the committee that applies the prize rules.
+
+\section{Exercises}
+\begin{exercise}
+Explain what a \texttt{sorry} is in a Lean file and why the harness rejecting a solution that contains one matters for the interpretation of the 48 checks.
+\end{exercise}
+\begin{exercise}
+Why must a proof kernel recheck every declaration of an exported solution rather than trust the build log? Relate your answer to the treatment of \texttt{lakefile.lean} and of the native-compiled Chase modules.
+\end{exercise}
+\begin{exercise}
+From the verdict times in Table~\ref{tab:ch14-verdict}, compute the interval between the first and the last verdict, and the five intervals between consecutive rows. Which gap is the largest, and how many checks were completed in the whole period?
+\end{exercise}
+\begin{exercise}
+Give two reasons why a committee might not treat a kernel check of this kind as peer review, even when every check passes.
+\end{exercise}
+\begin{exercise}
+Section~7 lists three limits of the replay. State which of them, if any, would be removed if the refined formula for the leading coefficient were formalised, and which would remain; explain your answer in three or four sentences.
+\end{exercise}

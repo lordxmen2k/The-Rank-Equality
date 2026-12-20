@@ -1,0 +1,361 @@
+\chapter{The comparator challenge: the statement in Lean 4}
+\label{ch:12}
+\chapterlead{This chapter reads the first of the six comparator challenge files of the release
+of 19 December 2026 as it stands at the pinned commit. It explains what the comparator method
+checks and what it does not, unfolds the two definitions of BSD.lean and the theorem
+weakBSD into ordinary mathematical language, and records the provenance of the file in
+the Formal Conjectures project. The chapter ends with the six comparator statements of the
+release, tabulated against the line anchors printed in the scope document and against the lines
+found in the files. The reader should be able to read a challenge file without Lean's elaborator
+and to say exactly which proposition a solution module must prove.}
+
+\section{What the comparator method checks}
+
+Part~IV of this book describes the Lean~4 formalisation that accompanies the release of
+19 December 2026. The formal development presents six challenge files in five modules; each
+challenge file states a theorem and closes its proof with \texttt{sorry}, and each challenge has
+a solution module that states the same theorem with a proof attached \src{4}. The comparison
+between the statement in the challenge and the statement proved in the solution is made by the
+\texttt{comparator} tool of the Lean project \src{35}. The tool is given a JSON configuration
+naming a challenge module, a solution module, a list of theorem names and a list of permitted
+axioms; it reports whether each named theorem in the solution proves the same statement as the
+corresponding challenge theorem and whether its proof term uses no axioms outside the permitted
+list \src{35}. The recipe in the challenge directory fixes the invocation: install
+\texttt{comparator}, \texttt{landrun} and \texttt{lean4export} on the path, run
+\texttt{lake update} and \texttt{lake exe cache get}, and invoke
+\texttt{lake env comparator} on the configuration file \src{24}.
+
+The comparator\idx{comparator} is a check of statement equality\idx{statement equality} and of
+the axiom set, not a proof of the proposition. It does not decide whether the statement is
+true, nor whether the statement is the one a mathematician would have written; it decides that
+the exported proof term has exactly the challenge's statement and that its dependencies lie in
+the permitted axiom list. The kernel checks on the exported terms, and the independent replay of
+the six challenges with its negative controls, are reported in Chapter~14. Here the comparator
+is used for the two questions that concern this chapter: what is the statement, and what does
+the configuration permit?
+
+The file examined in this chapter is \texttt{lean/ComparatorChallenges/BSD.lean} \src{21}. Its
+two definitions are the ones that the comparator must match when it compares the statement of
+\texttt{weakBSD}, and the listing below reproduces lines 24--47 of the file.
+
+\listing{BSD_defs}
+
+The listing is a verbatim slice of the file; the namespaces, the variable declarations, the
+docstrings and the two definitions are all part of it.
+
+\section{HasMeromorphicContinuation}
+
+The first definition is at line 31 of
+\texttt{lean/ComparatorChallenges/BSD.lean}. It is a predicate on a Weierstrass curve $E$ over
+a number field $K$ and a function $L : \mathbb{C} \to \mathbb{C}$. Its body, on line 32, is the
+conjunction
+\[
+  \texttt{Meromorphic L} \;\wedge\; \forall s : \mathbb{C},\ 3/2 < s.\mathrm{re} \to L\,s = E.\mathrm{LSeries}\,s .
+\]
+In ordinary language: $L$ is meromorphic on the whole complex plane and agrees with the
+$L$-series of $E$ on the half-plane $\operatorname{Re} s > 3/2$.
+
+The two conjuncts have different roles. \emph{Meromorphic} here is a property of a function of
+the entire complex plane: $L$ is locally a quotient of analytic functions at every point, so it
+has isolated poles and no branch points or essential singularities. The second conjunct fixes
+which meromorphic function is meant: on the half-plane of absolute convergence, where the Euler
+product of Chapter~1 converges absolutely by Hasse's bound, the function must equal the
+$L$-series \texttt{E.LSeries} that Mathlib provides. The number $3/2$ is the abscissa of
+absolute convergence, not a rounded value of $1$.
+
+Three features of the definition are worth separating. First, it asserts the existence of a
+meromorphic function of the whole plane and gives no formula for it. Second, it asks only for
+agreement on a non-empty open set; since two meromorphic functions that agree on a non-empty open
+set agree wherever both are defined, the continuation $L$ is unique when it exists. Third, the
+definition requires neither holomorphy at any point nor a functional equation nor a completion
+factor; meromorphy is the weakest notion of continuation\idx{meromorphic continuation} for which
+an order at $s=1$ can be discussed. Nothing in the definition names the conductor, the sign or
+the completed function; the continuation is treated as a function $L : \mathbb{C} \to
+\mathbb{C}$ on its own.
+
+\section{WeakBSD}
+
+The second definition is stated at line 46 of the same file; its body, on line 47, is
+\[
+\begin{aligned}
+  \exists L : \mathbb{C} \to \mathbb{C},\quad
+  &\texttt{HasMeromorphicContinuation E L} \\
+  &\wedge\; \texttt{meromorphicOrderAt L 1} \\
+  &\phantom{\wedge\;} = \texttt{Module.finrank} \mathbb{Z} \texttt{E.Point}.
+\end{aligned}
+\]
+It is placed in the namespace \texttt{WeierstrassCurve.Affine.NumberField}, so
+\texttt{WeakBSD E} is a proposition about an affine Weierstrass curve $E$ over a number field.
+The two symbols on the right of the conjunction carry the content.
+
+\emph{The order.} \texttt{meromorphicOrderAt L 1} is the order of vanishing of the meromorphic
+function $L$ at the point $s=1$. For a meromorphic function that does not vanish identically
+near $1$ the value is an integer: it equals the multiplicity of the zero where $L$ has a
+zero; it is minus the pole order where $L$ has a pole; and it is $0$ where $L$ is holomorphic
+and non-zero. A function that vanishes on a neighbourhood
+of $1$ is assigned a top value. The right-hand side of the Lean equality is a natural number,
+so the equality admits only a finite non-negative order. Where $L$ is holomorphic at $1$, this
+integer is precisely the order $\operatorname{ord}_{s=1} L$ of Chapter~1.
+
+\emph{The rank.} \texttt{E.Point} is the type of rational points of the affine model $E$; in
+the namespace of number fields it is the group $E(K)$ of $K$-rational points. Every abelian
+group is a module over $\mathbb{Z}$, and \texttt{Module.finrank} $\mathbb{Z}$ \texttt{E.Point}
+is the rank of that module, the number of independent generators of its free part, equivalently
+$\dim_{\mathbb{Q}}\bigl(E(K) \otimes_{\mathbb{Z}} \mathbb{Q}\bigr)$. For an elliptic curve over
+$\mathbb{Q}$ the Mordell--Weil theorem (Chapter~1) gives $E(\mathbb{Q}) \cong \mathbb{Z}^{r}
+\oplus E(\mathbb{Q})_{\mathrm{tors}}$ with $r = \operatorname{rank} E(\mathbb{Q})$, and the
+torsion summand contributes $0$ to the tensor product, so the finrank is the
+Mordell--Weil rank\idx{Mordell--Weil rank} $r_{\mathrm{alg}}$. Over a general number field the
+same reading holds with $E(K)$ in place of $E(\mathbb{Q})$.
+
+Neither term is a stand-in for the analytic rank beyond this definition. The analytic rank
+$r_{\mathrm{an}} = \operatorname{ord}_{s=1} L(E,s)$ of Chapter~1 presupposes that $L(E,s)$ has
+already been continued to a neighbourhood of $1$. The challenge avoids that presupposition by
+packaging the continuation as an explicit existential and by applying a general order function
+to a general meromorphic function. The order function is defined for every meromorphic function
+at every point, and the module rank for every module; the equality between them is a statement
+about two independently defined integers, not a definition of either. Over a general number
+field $K$ the definition makes sense as written, while the theorem \texttt{weakBSD} of the
+challenge is stated over $\mathbb{Q}$.
+
+\section{The header and provenance}
+
+Lines 1--17 of \texttt{BSD.lean} are a comment block. It carries the notice
+\emph{Copyright 2026 The Formal Conjectures Authors.}, the Apache License, Version 2.0, and, at
+line 16, the sentence \emph{This file was modified.} Line 18 opens the Lean module, line 20 is
+\texttt{public import Mathlib}, and line 22 makes the section public. The only import is Mathlib:
+the challenge file does not import the solution module or any other module of the development,
+so its statement can be read on its own.
+
+According to \src{11}, the file was stripped to import only Mathlib. The sentence at line 16
+records that the file differs from its upstream source but does not say how; the description
+\emph{stripped to import only Mathlib} is reported from \src{11}. The upstream text is the Formal
+Conjectures file \texttt{FormalConjectures/Millennium/BSD.lean}, cited by \src{34} at commit
+\texttt{6d4b1f31}, whose latest change is dated 15 December 2026 on Sutherland's page
+\src{11}. This edition has not compared the two files line by line and records the description
+as reported rather than as a result of its own diff. The continuation predicate is placed in
+the namespace \texttt{HasseWeil}, which names the second Formal Conjectures file recorded in
+\src{34}; the weak statement is placed in the namespaces
+\texttt{WeierstrassCurve.Affine.NumberField} and \texttt{WeierstrassCurve.Affine.Rat}.
+
+The namespaces are not decoration. The exported names are
+\[
+\begin{aligned}
+  &\texttt{HasseWeil.HasMeromorphicContinuation},\\
+  &\texttt{WeierstrassCurve.Affine.NumberField.WeakBSD},\\
+  &\texttt{WeierstrassCurve.Affine.Rat.weakBSD}.
+\end{aligned}
+\]
+The third is the name that appears in the configuration file, and the first two are the
+declarations that occur in the theorem's statement. According to \src{35}, the comparator verifies that all declarations used in the
+statements of the challenge theorems are the same in the challenge and solution environments;
+the solution module therefore has to restate these definitions under the same names and with the
+same bodies, as the solution of Chapter~13 does.
+
+
+\section{The challenge in words}
+
+For an elliptic curve $E$ over $\mathbb{Q}$ the challenge asserts the following: there is a
+meromorphic function $L$ on $\mathbb{C}$, agreeing with $L(E,s)$ where
+$\operatorname{Re} s > 3/2$, whose order of vanishing at $s=1$ equals the rank of
+$E(\mathbb{Q})$. Written in the notation of this book, the content is
+\begin{equation}\label{eq:ch12-order}
+  \operatorname{ord}_{s=1} L(E,s)
+  = \dim_{\mathbb{Q}}\bigl(E(\mathbb{Q}) \otimes_{\mathbb{Z}} \mathbb{Q}\bigr).
+\end{equation}
+This is the rank equality of Chapter~1, with the meromorphic continuation built into the
+statement rather than imported from modularity. The word \emph{weak} in the name of the
+definition and in the file name distinguishes the order equality from the refined formula for the
+leading coefficient.
+
+The completed function of Chapter~1 satisfies
+\begin{equation}\label{eq:ch12-functional}
+  \Lambda(E,s) = w_E\, \Lambda(E,2-s),
+  \qquad
+  \Lambda(E,s) = \Bigl(\frac{\sqrt{N}}{2\pi}\Bigr)^{s} \Gamma(s) L(E,s),
+\end{equation}
+where $N$ is the conductor and $w_E \in \{1,-1\}$ is the sign. Equation
+\eqref{eq:ch12-functional} is the symmetry of the completed functional equation that the
+challenge statement is designed to stand for. The Lean predicate does not mention $\Lambda$ or
+$w_E$: it asks for the order at the centre, which is the part of the analytic picture that the
+conjecture supplies. As the manuscript reports \src{5}, the completion factor and the finitely
+many Euler factors it omits are holomorphic and non-zero at $1$, so the completed function and
+$L(E,s)$ have the same order of vanishing there; and modularity supplies the continuation and
+the symmetry \eqref{eq:ch12-functional}. What the challenge adds to those analytic facts is the
+assertion that the common order equals the algebraic rank.
+
+The official description of the problem due to Wiles \src{19} states the conjecture as a Taylor
+expansion: there is a non-negative integer $r = \operatorname{rank} E(\mathbb{Q})$ and a real
+number $c \ne 0$ with
+\[
+  L(E,s) = c\,(s-1)^r + \text{higher order terms}.
+\]
+The challenge of \texttt{BSD.lean} states the order only. Once $L$ is known to be holomorphic at
+$1$, the two formulations are equivalent: if $L$ is holomorphic at $1$ and
+\texttt{meromorphicOrderAt} $L$ $1 = r$, then $L(s) = c\,(s-1)^r + O((s-1)^{r+1})$ with
+$c \ne 0$, and conversely this expansion gives order exactly $r$. Thus meromorphy at $1$
+together with the order equality is equivalent to the vanishing part of the statement of
+\src{19} once holomorphy at $1$ is known; Chapter~3 discusses this comparison in the
+conventions of the two papers.
+
+\begin{findingbox}[What the challenge states]
+For an elliptic curve $E$ over $\mathbb{Q}$, \texttt{WeakBSD} $E$ asserts that there exists a
+function $L : \mathbb{C} \to \mathbb{C}$ which is meromorphic on $\mathbb{C}$, agrees with
+\texttt{E.LSeries} on the half-plane $\operatorname{Re} s > 3/2$, and satisfies
+\texttt{meromorphicOrderAt} $L$ $1$ $=$ \texttt{Module.finrank} $\mathbb{Z}$ \texttt{E.Point}.
+In ordinary terms: $L(E,s)$ continues meromorphically to the whole plane, and its order of
+vanishing at $s=1$ equals the Mordell--Weil rank of $E(\mathbb{Q})$.
+\end{findingbox}
+
+\begin{caveatbox}[What the challenge does not state]
+The statement contains no leading coefficient and no non-vanishing constant $c$; no period,
+regulator, Tamagawa number or Tate--Shafarevich group; no finiteness of $\Sha$; no functional
+equation and no holomorphy of $L$ beyond meromorphy; and nothing about symmetric powers or the
+Tate conjecture in dimension greater than two. It asks only for the order, not for the
+coefficient. In this it is the rank equality of Theorem~1.1 of \src{5}, and not the refined
+formula for the leading coefficient, which the release leaves open in general \src{5}.
+\end{caveatbox}
+
+
+\section{The configuration file}
+
+The file \texttt{lean/ComparatorChallenges/BSD.json} \src{23} has eight lines, reproduced below.
+
+\listing{BSD_json}
+
+The fields have the following meanings in the terms of \src{35}. The
+\texttt{challenge\_module} is \texttt{ComparatorChallenges.BSD}, the module of the file
+\texttt{BSD.lean}; it is the trusted statement, and its transitive imports are assumed to be
+controlled. The \texttt{solution\_module} is \texttt{OAI.NumberTheory.BSD.WeakBSD}, the
+108-line module of \src{22} described in Chapter~13. The field \texttt{theorem\_names} has the
+single entry \texttt{WeierstrassCurve.Affine.Rat.weakBSD}, which is the fully qualified name of
+the theorem at line 56 of \texttt{BSD.lean}; both modules must contain a theorem of that name.
+The field \texttt{definition\_names} is empty: this challenge has no definition hole, because
+both definitions are given in full in the challenge and the only hole is the proof of the
+theorem.
+
+The field \texttt{permitted\_axioms}\idx{permitted axioms} is the list
+\[
+  \{ \texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound} \}.
+\]
+These are the axioms of propositional extensionality, of choice, and of quotient soundness; they
+are the axioms on which Mathlib's results ordinarily depend, and \src{11} records the same three
+for all six challenges. The list matters because a proof term can be accepted by the kernel while
+depending on an axiom outside the list: a proof closed by \texttt{sorry}, for example, compiles
+and depends on \texttt{sorryAx}. The field \texttt{enable\_nanoda} is set to \texttt{false}. The
+tool can pass the exported proof to an additional external kernel \src{35}; nanoda is one such
+kernel, and \texttt{enable\_nanoda} is the backwards-compatible switch that requests it. Its
+value here records that no additional external kernel is requested for this challenge in this
+configuration; the checks reported separately in Chapter~14 are a different record.
+
+\section{The path to a solution module}
+
+The theorem in the challenge is stated at lines 55--57 of \texttt{BSD.lean}: the docstring is
+at line 55, the theorem \texttt{weakBSD : NumberField.WeakBSD E} at line 56, and the single word
+\texttt{sorry} at line 57. A \texttt{sorry} is a placeholder that the kernel accepts only with
+the axiom \texttt{sorryAx}, which is not among the three permitted axioms. The challenge file is
+therefore a statement to be discharged, not a proof.
+
+The solution named in the configuration is the separate module
+\texttt{OAI.NumberTheory.BSD.WeakBSD} \src{22}. According to \src{11}, the challenge is kept as
+released and the answer is supplied in a distinct module; the challenge file is not edited. The
+solution module imports Mathlib and four modules of the development, restates
+\texttt{HasMeromorphicContinuation} and \texttt{WeakBSD} under the same names and with the same
+bodies in its own file (lines 64--87 of that module), and proves \texttt{weakBSD} at line 96 by
+a call into the main theorem of the development. Chapter~13 describes that module and the
+closure it requires. The comparison is thus between a trusted statement and a separately
+supplied proof term: the solution cannot change the proposition it proves by editing the
+challenge. Sutherland's page \src{11} reports that the check harness rejects a changed
+statement, a proof using an unpermitted axiom, and a proof containing \texttt{sorry}; those are
+the three ways a module could appear to pass without proving the stated theorem.
+
+\section{The six comparator statements}
+
+The scope document of the formalisation \src{4} lists six comparator links in five files. The
+table below reproduces the six results, the files in \texttt{lean/ComparatorChallenges}, the line
+anchors printed in the scope document, and the range from the theorem line to the line of the
+closing \texttt{sorry} in the files at the pinned commit. The line numbers were checked against
+the files for this edition.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{The six comparator statements. The anchor column reproduces the line reference printed
+in the scope document; the final column gives the range from the theorem line to the line of
+its closing \texttt{sorry}. File names are in
+\texttt{lean/ComparatorChallenges} with the extension omitted.}
+\label{tab:ch12-six}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{0.29\textwidth}P{0.27\textwidth}P{0.14\textwidth}P{0.14\textwidth}@{}}
+\toprule
+Result & File & Anchor in 386.md & Lines in the file \\
+\midrule
+BSD rank conjecture & \texttt{BSD} & L53--L56 & 56--57 \\
+\addlinespace[2pt]
+Finiteness of $\Sha$ for $E/\mathbb{Q}$ & \texttt{ShaFiniteness} & L74 & 74--75 \\
+\addlinespace[2pt]
+Finiteness of $\Sha$ for abelian varieties & \texttt{ShaAV} & L126--L127 & 126--128 \\
+\addlinespace[2pt]
+Full BSD over global function fields & \texttt{FunctionFieldBSD} & L721--L748 & 721--749 \\
+\addlinespace[2pt]
+Tate conjecture, rational coefficients & \texttt{TateDivisorsSurface} & L327--L334 & 327--335 \\
+\addlinespace[2pt]
+Tate conjecture, integral coefficients & \texttt{TateDivisorsSurface} & L339--L346 & 339--347 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three remarks on the table. First, each of the six challenge theorems has its proof body on the
+line after its statement and that body is \texttt{sorry}; none of the six is proved in the
+challenge file. Second, the anchor for the BSD statement prints L53--L56. The variable
+declaration is on line 53, the docstring on line 55, the theorem on line 56, and the body
+extends to the \texttt{sorry} on line 57. The other five anchors begin at the theorem line and
+stop at the closing \texttt{:= by}, with the \texttt{sorry} on the following line; the BSD
+anchor is the only one that begins before the theorem line, and like the others it omits the
+\texttt{sorry} line. This is a slip of the documentation's line reference and not of the
+statement: following the anchor to line 56 gives the theorem, and line 57 gives its
+\texttt{sorry}. Third, the two Tate statements share the file \texttt{TateDivisorsSurface}, so
+five files carry six challenges; the scope document \src{4} records that the Tate conjecture is
+formalised only in dimension at most two, with both rational and integral coefficients, and
+that the symmetric powers of \src{8} are not part of the formalisation.
+
+\section{Exercises}
+
+\begin{exercise}
+Write out in ordinary mathematical language, without Lean syntax, what
+\texttt{HasMeromorphicContinuation} $E$ $L$ and \texttt{WeakBSD} $E$ assert for an elliptic
+curve $E$ over $\mathbb{Q}$. In your account distinguish the half-plane
+$\operatorname{Re} s > 3/2$, the meaning of \emph{meromorphic}, and the two sides of the order
+equality.
+\end{exercise}
+
+\begin{exercise}
+Let $L$ be meromorphic at $1$ and holomorphic in a neighbourhood of $1$. Show that
+\texttt{meromorphicOrderAt} $L$ $1$ is the least $r \ge 0$ with $L^{(r)}(1) \ne 0$, and that
+$L(s) = c(s-1)^r + O((s-1)^{r+1})$ with $c \ne 0$ for that $r$. Conversely, show that if
+\texttt{meromorphicOrderAt} $L$ $1 = r$ for a non-negative integer $r$, then $L$ is holomorphic
+at $1$ and the expansion holds.
+\end{exercise}
+
+\begin{exercise}
+Using the torsion bound of Chapter~7 and the decomposition
+$E(\mathbb{Q}) \cong \mathbb{Z}^{r} \oplus E(\mathbb{Q})_{\mathrm{tors}}$, compute
+\texttt{Module.finrank} $\mathbb{Z}$ \texttt{E.Point} for the curves 11a1 and 37a1. The table
+of Chapter~7 gives rank $0$ and torsion order $5$ for 11a1, and rank $1$ and torsion order $1$
+for 37a1. Explain why the torsion subgroup contributes nothing to the tensor product with
+$\mathbb{Q}$.
+\end{exercise}
+
+\begin{exercise}
+Explain why the permitted axiom list matters to the statement-equality check. Suppose a
+solution module proves the named theorem with the correct statement but uses an axiom outside
+the list $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$. Which of the
+guarantees reported in \src{35} fails, and would the statement still be equal? What changes if
+the proof still contains \texttt{sorry}?
+\end{exercise}
+
+\begin{exercise}
+Read \texttt{BSD.json} and say which field would catch a changed theorem name. Suppose the
+theorem were renamed \texttt{weakBSD'} in both the challenge and the solution; which field of
+the configuration would have to change, and what would happen if it did not?
+\end{exercise}

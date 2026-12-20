@@ -1,0 +1,44 @@
+% Solutions for chapter 1.
+\chapter*{Chapter 1}
+\begin{solution}
+Here $a_1=a_2=a_6=0$, $a_3=1$ and $a_4=-1$. Hence
+$b_2=a_1^2+4a_2=0$, $b_4=2a_4+a_1a_3=-2$, $b_6=a_3^2+4a_6=1$ and
+$b_8=a_1^2a_6+4a_2a_6-a_1a_3a_4+a_2a_3^2-a_4^2=-a_4^2=-1$. Then
+$c_4=b_2^2-24b_4=48$, $c_6=-b_2^3+36b_2b_4-216b_6=-216$, and
+$\Delta=-b_2^2b_8-8b_4^3-27b_6^2+9b_2b_4b_6=-8(-8)-27=37$.
+\end{solution}
+\begin{solution}
+For $a=(0,-1,1,-10,-20)$: $b_2=a_1^2+4a_2=-4$, $b_4=2a_4+a_1a_3=-20$,
+$b_6=a_3^2+4a_6=1-80=-79$,
+$b_8=a_1^2a_6+4a_2a_6-a_1a_3a_4+a_2a_3^2-a_4^2=0+4(-1)(-20)-0+(-1)(1)-100=-21$.
+Then $c_4=b_2^2-24b_4=16+480=496$,
+$c_6=-b_2^3+36b_2b_4-216b_6=64+2880+17064=20008$, and
+$\Delta=-b_2^2b_8-8b_4^3-27b_6^2+9b_2b_4b_6=336+64000-168507-56880=-161051=-11^5$.
+The only prime of bad reduction is 11.
+\end{solution}
+\begin{solution}
+Let $m=\operatorname{ord}_{s=1}\Lambda(E,s)$, so that
+$\Lambda(E,s)=\alpha(s-1)^m+O((s-1)^{m+1})$ with $\alpha\ne 0$. Then
+$\Lambda(E,2-s)=\alpha(1-s)^m+O((1-s)^{m+1})=\alpha(-1)^m(s-1)^m+O((s-1)^{m+1})$, and
+comparing the coefficients of $(s-1)^m$ in \eqref{eq:epsilon} gives
+$1=\epsilon(-1)^m$. With $\epsilon=-1$ the order $m$ is odd, in particular $c_0=0$. The
+completion factor in \eqref{eq:completed} is holomorphic and non-zero at $s=1$, so $m$ is
+also the order of $L(E,s)$ at the centre. The row of Table~\ref{tab:ch01-intro} for 37a1
+gives $c_1=0.30599977\ne 0$ and therefore $r_{\mathrm{an}}=1$.
+\end{solution}
+\begin{solution}
+The local factor at $p$ is $(1-a_pp^{-s}+p^{1-2s})^{-1}
+=1+a_pp^{-s}+(a_p^2-p)p^{-2s}+\cdots$, so $a_{p^2}=a_p^2-p$. For $p=2$ and $a_2=-2$ one
+gets $a_4=4-2=2$, the value asserted by the selftest of \texttt{code/lfunction.py}.
+\end{solution}
+\begin{solution}
+$c_0|\mathrm{tors}|^2/(\Omega\operatorname{Reg}\prod c_p) =
+0.25384186\times 25/(1.26920930\times 1\times 5) = 6.3460465/6.3460465 = 1.0000000$,
+which agrees with 1.00000 to five decimal places.
+\end{solution}
+\begin{solution}
+The rank equality fixes the exponent $r$ in \eqref{eq:wiles}; the refined formula fixes the
+coefficient $c$. Two functions with the same order of vanishing at $1$ can differ by any
+non-zero factor, so an equality of orders says nothing about the value of the first non-zero
+Taylor coefficient.
+\end{solution}

@@ -1,0 +1,340 @@
+\chapter{The equality assembled, and its corollaries}
+\label{ch:11}
+\chapterlead{This chapter assembles the rank equality from the two inequalities proved in
+Chapters~9 and~10, and records what each half imports from outside the manuscript. It states
+Corollary~16.1 of \src{5}, which turns the equality into an unconditional asymptotic for a
+weighted sum over prime powers, and Corollary~16.3, which passes the equality to the sign
+components of a Galois twist. A table collects the dependencies of the five statements on
+the four manuscripts of the release, and the chapter closes by reading the selftest of the
+code against the two curves 11a1 and 37a1.}
+
+\section{Theorem 1.1 from Theorems 1.2 and 1.3}
+\idx{rank equality}%
+Theorem~1.1 of \src{5} states that the algebraic and the analytic ranks agree. Write $r_{\mathrm{alg}} = \operatorname{rank} E(\mathbb Q)$ and
+$r_{\mathrm{an}} = \operatorname{ord}_{s=1} L(E,s)$; the theorem reads
+$r_{\mathrm{alg}} = r_{\mathrm{an}}$ for every $E/\mathbb Q$. The manuscript proves the two
+inequalities independently \src{5}. Theorem~1.2, whose proof was followed in Chapter~9,
+states that if $E(\mathbb Q)$ contains $m$ points independent modulo torsion, then $c_j = 0$
+for $0 \le j < m$. Taking $m = r_{\mathrm{alg}}$ gives
+\begin{equation}\label{eq:ch11-first}
+  r_{\mathrm{alg}} \le r_{\mathrm{an}}.
+\end{equation}
+Theorem~1.3, whose proof was followed in Chapter~10, states that if $c_j = 0$ for
+$0 \le j < m$, then $E(\mathbb Q)$ contains $m$ points independent modulo torsion. Taking
+$m = r_{\mathrm{an}}$ gives
+\begin{equation}\label{eq:ch11-second}
+  r_{\mathrm{an}} \le r_{\mathrm{alg}}.
+\end{equation}
+The two inequalities give the equality:
+\begin{equation}\label{eq:ch11-equality}
+  r_{\mathrm{alg}} \le r_{\mathrm{an}} \le r_{\mathrm{alg}},
+  \qquad\text{hence}\qquad r_{\mathrm{alg}} = r_{\mathrm{an}}.
+\end{equation}
+
+This is Theorem~1.1. The proof of Theorem~1.1 in \src{5} is the two theorems together and
+not a third argument: the paper proves the two inequalities independently, Part~I proving
+Theorem~1.2 and Part~II Theorem~1.3 \src{5}. Neither half passes through the other: Part~I
+starts from independent points and produces vanishing, Part~II starts from vanishing and
+produces points. Finiteness of $\Sha(E/\mathbb Q)$ is used by neither proof \src{5}.
+
+\section{What the proof of Theorem 1.2 imports}
+\idx{elliptic Riemann hypothesis}%
+The inequality \eqref{eq:ch11-first} occupies Part~I of \src{5}, Chapters~2--7 (its chapter
+map is the table of Chapter~9), and has two inputs: analytic information about $L(E,s)$ and
+the two height estimates for spaces of sections.
+
+The analytic input, discussed in Chapter~8, is the elliptic Riemann hypothesis together with
+the explicit formula \idx{explicit formula}. Theorem~1.1 of \src{8} states that every zero
+of the completed function $\Lambda(E,s)$ has real part $1$; since the completion factor is
+holomorphic and non-zero in $0 < \operatorname{Re} s < 2$, the zeros of $L(E,s)$ in the
+critical strip have real part $1$. Under that theorem the explicit formula gives Corollary~1.4 of \src{8}:
+the weighted count of prime powers is asymptotically $r_{\mathrm{an}}T^2/2$ plus a linear
+term and a bounded remainder. Chapter~5 derived the constant of the linear term from the
+completion and the functional equation. The half-plane $\operatorname{Re} s < 1$ left free
+of zeros is used there to move the contour to $\operatorname{Re} w = -\sigma$, $0 < \sigma
+< 1/2$: only the pole at $w = 0$ remains and the shifted integral is $O(e^{-\sigma T})$. The
+same hypothesis is consumed through the estimates of \src{8} cited in
+Chapter~2 of \src{5}: the clipping bound (Theorem~12.3 of \src{8}), the long-interval
+estimate (Corollary~12.5), and the quadratic form of the scalar measure (Lemma~11.13).
+
+The second input is internal to the paper and is the content of Chapter~9: the spaces of
+sections cut out by vanishing conditions at rational points, the canonical height pairing,
+the common quotients of two evaluations, and the two height estimates. Suppressing the
+errors, the estimates give $2m \le W \le m+Q$ and hence $Q \ge m$; the bound is uniform in
+the placement of the intervals, so it passes to the mean, and the mean of $Q$ is the weighted
+prime sum whose limit is $r_{\mathrm{an}}$ by Corollary~1.4 of \src{8}. Chapter~2 of
+\src{5} states that for this mean calculation it needs only the resulting lower bound and
+the analytic estimates of \src{8} \src{5}. The height estimates themselves are the paper's
+own (Chapter~9).
+
+\section{What the proof of Theorem 1.3 imports}
+The inequality \eqref{eq:ch11-second} occupies Part~II of \src{5}, Chapters~8--15. Its
+geometric input is the intersection theory of Chapter~10. On $C \times C$ for
+$C = E_{\mathbb F_p}$, the diagonal $\Gamma_0$ and the graph $\Gamma_j$ of the $j$-th power
+of Frobenius satisfy $\Gamma_0 \cdot \Gamma_j = \#C(\mathbb F_{p^j})$; the classes
+$\Gamma_0 - H - V$ and $\Gamma_j - p^j H - V$ have intersection $-A(p^j)$; and
+$\tfrac12(a\Gamma_0 + b\Gamma_j)^2 = ab\,\#C(\mathbb F_{p^j})$. The point count is thus
+the mixed coefficient of a quadratic form in two orders of vanishing; varying the orders at
+fixed degree produces the analytic rank.
+
+The one auxiliary object is an auxiliary elliptic curve \idx{auxiliary elliptic curve},
+constructed in Chapter~10 of \src{5}. It is part of the construction, not a hypothesis on
+$E$: the vectors of a basis are represented by marks on it, and degrees of line bundles
+pulled back by sums of marks measure squared lengths. Beyond the paper and the standard
+theory it builds
+— the canonical height, the intersection theory of Chapter~10, the cohomological description
+of twists of Section~16.2 — the direction assumes nothing about $E$: the curve is arbitrary
+over $\mathbb Q$, with no restriction on reduction, torsion, isogenies or complex
+multiplication, and the proof does not use finiteness of $\Sha(E/\mathbb Q)$ \src{5}. From
+\src{8} it takes the quadratic term at finite width (Theorem~1.10 of \src{8}) and the
+restriction structure with its local Frobenius rotation (Theorem~9.1 of \src{8}) \src{5}.
+The Dedekind zeta theorem enters through \src{8} \src{5}. No theorem of \src{9} is
+imported.
+
+\section{Corollary 16.1: the weighted prime count}
+\idx{weighted prime sum}%
+Let $N_E$ be the conductor of $E$ and let $\gamma$ be Euler's constant. At a good prime set
+$A(p^j) = p^j + 1 - \#E(\mathbb F_{p^j})$, and at a bad prime set $A(p^j) = a_p^j$ with
+$a_p \in \{1,-1,0\}$, as in Section~1.1 of \src{5}. Corollary~16.1 of \src{5} reads as
+follows.
+
+\emph{Corollary 16.1 of \src{5}.} For every elliptic curve $E/\mathbb Q$ of conductor $N_E$
+and rank $r_{\mathrm{alg}}$, and every $T > 0$,
+\begin{equation}\label{eq:ch11-cor161}
+  -\sum_{p^j < e^T} A(p^j)\log p\; p^{-j}\,(T - j\log p)
+  = \frac{r_{\mathrm{alg}}}{2}\,T^2
+  + \Bigl(\log\frac{2\pi}{\sqrt{N_E}} + \gamma\Bigr)T + O_E(1),
+\end{equation}
+the sum being over all primes $p$ and all positive integers $j$.
+
+Write $S(T)$ for the left-hand side of \eqref{eq:ch11-cor161} and
+$C := \log(2\pi/\sqrt{N_E}) + \gamma$, so that
+$S(T) = (r_{\mathrm{alg}}/2)T^2 + CT + O_E(1)$. The quadratic term $T^2/2$ is the
+contribution of a simple central zero to the twice-integrated explicit formula, so dividing
+by it turns that term into the order of vanishing:
+\begin{equation}\label{eq:ch11-TL-all}
+\begin{aligned}
+  T_T^{\mathrm{all}}
+  &:= -\frac{2}{T^2}\sum_{p^j < e^T} A(p^j)\log p\; p^{-j}\,(T - j\log p) \\
+  &= \frac{2}{T^2}\,S(T)
+  = r_{\mathrm{an}} + \frac{2C}{T} + O_E(T^{-2}),
+\end{aligned}
+\end{equation}
+where Theorem~1.1 replaces $r_{\mathrm{alg}}$ by $r_{\mathrm{an}}$.
+
+Three features of the normalisation matter for Chapters~5 and~9. The minus sign in front of
+the sum is part of the definition: $A(p) = a_p$ can have either sign, and the sign is chosen
+so that a simple central zero contributes $+T^2/2$. The factor is $2/T^2$, not $1/T^2$; with
+$1/T^2$ the right side of \eqref{eq:ch11-TL-all} would be
+$r_{\mathrm{an}}/2 + C/T + O_E(T^{-2})$. And
+the sum \eqref{eq:ch11-cor161} is over all primes, with $A(p^j) = a_p^j$ at $p \mid N$,
+whereas $T_L$ of Chapters~5 and~9 omits those primes: the contribution of one bad prime to
+$S(T)$ is $-\tau_p T + O_E(1)$, with $\tau_p = \log p/(p-1)$ when $a_p = 1$,
+$-\log p/(p+1)$ when $a_p = -1$, and $0$ when $a_p = 0$. Hence for the sum over good primes
+\begin{equation}\label{eq:ch11-TL-good}
+  T_L = r_{\mathrm{an}}
+  + \frac{2}{L}\Bigl(C + \sum_{p\mid N}\tau_p\Bigr) + O_E(L^{-2}).
+\end{equation}
+For the nine curves of the book the conductor is prime, so there is one term $\tau_N$; the
+paper states only the weaker $T_L = r_{\mathrm{an}} + O_E(L^{-1})$ and notes that the
+omitted primes contribute only $O_E(L^{-1})$ after normalisation \src{5}, and Chapter~5
+computes the coefficient. Neither \eqref{eq:ch11-cor161} nor \eqref{eq:ch11-TL-all}
+assumes the Birch and Swinnerton-Dyer conjecture; the elliptic Riemann hypothesis is
+Theorem~1.1 of \src{8}, so beyond the explicit formula and the standard theory the only
+inputs are that theorem and Theorem~1.1 of \src{5}.
+
+The routine of \texttt{code/lfunction.py} at lines 243--270, the listing of Chapter~5,
+evaluates \eqref{eq:ch11-TL-good}; the table of Chapter~5, computed from
+\texttt{data/table\_tl.tsv}, tests its two-term form at $L = 4,\dots,9$ for the nine
+curves. For 11a1 ($N = 11$, $r_{\mathrm{an}} = 0$) it prints
+$C = 1.216145$ and $T_9 = 0.273981$; for 37a1 ($N = 37$, $r_{\mathrm{an}} = 1$),
+$C = 0.609634$ and $T_9 = 1.091262$; for 389a1 ($N = 389$, $r_{\mathrm{an}} = 2$),
+$C = -0.566697$ and $T_9 = 1.850947$; for 5077a1 ($N = 5077$, $r_{\mathrm{an}} = 3$),
+$C = -1.851145$ and $T_9 = 2.579125$. The column $C$ is the constant of Corollary~16.1, not
+$C + \tau_N$; the values agree with $\log(2\pi/\sqrt{N_E}) + \gamma$, and $C$ is positive
+for 11a1 and 37a1 and negative for 389a1 and 5077a1. The table tests the formula; it does
+not prove it (Chapter~5).
+
+Corollary~16.1 is accompanied in \src{5} by Example~16.2, which computes the term attached
+to the square of a prime: the prime-field counts give $A(p)$, the recurrence gives
+$A(p^2) = A(p)^2 - 2p$, and for $p^2 < e^T$ the term carries $(T - 2\log p)$. Chapter~5
+reports the example's arithmetic and a referee's note that the counts stated belong to the
+square of the parameter of the congruent-number family rather than to the equation as
+printed, the term being correct for the counts stated. It is an illustration, not an
+input.
+
+The values tested in the table and the refined identity of Chapter~7 are produced by
+\texttt{code/bsd.py}; lines 234--248 of that file are the selftest which asserts the values
+used for the two curves 11a1 and 37a1. The listing below is that selftest.
+\listing{B_selftest}
+
+The assertions for 11a1 are: $N = 11$, $\epsilon = 1$, $r_{\mathrm{an}} = r_{\mathrm{alg}} = 0$;
+$\Omega$ agrees with $1.2692093043$ and $c_0 = L(1)$ with $0.2538418609$, both to $10^{-6}$;
+the torsion order and $\prod_p c_p$ are both $5$; and $\Sha$ is within $10^{-3}$ of $1$.
+The comment names the identity $L(1) = \Omega/5$. The assertions for 37a1 are: $N = 37$,
+$\epsilon = -1$, $r_{\mathrm{an}} = r_{\mathrm{alg}} = 1$; $\Omega$ agrees with $5.986917$
+to $10^{-5}$, $\operatorname{Reg}$ with $0.0511114082$ to $10^{-6}$, and $\Sha$ is within
+$10^{-3}$ of $1$, the comment naming $L'(1) = \Omega\,\operatorname{Reg}$ with trivial
+torsion and $\prod_p c_p = 1$. The selftest checks numerical consistency of the refined
+identity on two curves, not the rank equality in general; Exercise~5 asks for a precise
+account.
+
+\begin{findingbox}[What is now unconditional]
+Theorem~1.1 and Corollary~16.1 are unconditional for every elliptic curve over $\mathbb Q$:
+no hypothesis is placed on the curve, and no unproved conjecture is assumed. The elliptic
+Riemann hypothesis that the proof of Theorem~1.2 consumes is itself proved in \src{8}; the
+finiteness of $\Sha$ is not used, and the Tate paper \src{9} is not used. The dependence is
+on the manuscripts of the release and on the standard theory they build, not on the Birch
+and Swinnerton-Dyer conjecture. The status of the manuscripts themselves is a separate
+question, treated in Part~IV.
+\end{findingbox}
+
+\begin{caveatbox}[What Corollary 16.1 does not say]
+Corollary~16.1 gives the order of vanishing of $L(E,s)$ at $s = 1$ as the leading coefficient
+of a prime-power sum, together with the first two terms and a bounded remainder. It does not
+give the constant in the $O_E(1)$ term, and it does not give the leading coefficient
+$c_r = L^{(r)}(E,1)/r!$ of the refined formula, which is the subject of Chapter~15.
+\end{caveatbox}
+
+\section{Corollary 16.3: twists and sign components}
+\idx{sign component}%
+Let $K/\mathbb Q$ be a finite Galois extension with group $G = \operatorname{Gal}(K/\mathbb Q)$,
+and let $\chi : G \to \{1,-1\}$ be a character. Let $E^\chi/\mathbb Q$ be the twist of $E$ by
+$\chi$ acting through the automorphisms $1$ and $[-1]$ of $E$, so that $E^1 = E$, and for a
+$G$-module $V$ over a field of characteristic zero write
+$V^\chi = \{x \in V : gx = \chi(g)x\ \text{for all } g \in G\}$. The printed statement of
+Corollary~16.3 of \src{5} is
+\begin{equation}\label{eq:ch11-twist}
+  \dim_{\mathbb Q}\bigl(E(K)\otimes_{\mathbb Z}\mathbb Q\bigr)^{\chi}
+  = \operatorname{ord}_{s=1} L(E^{\chi}, s).
+\end{equation}
+The corollary is stated for the sign characters $\chi : G \to \{1,-1\}$; \src{5} does not
+assert \eqref{eq:ch11-twist} for characters of order greater than two. If $K/\mathbb Q$ is
+multiquadratic, all characters of $G$ are sign characters, and the corollary adds
+\begin{equation}\label{eq:ch11-multi}
+  \operatorname{rank} E(K) = \operatorname{ord}_{s=1} L(E/K, s).
+\end{equation}
+\idx{quadratic twist}%
+
+The proof of \eqref{eq:ch11-twist} is Theorem~1.1 applied to the twist, not a new analytic
+argument. An isomorphism $E_K^\chi \to E_K$ defining the twist identifies $E^\chi(\mathbb Q)$
+with the common kernel on $E(K)$ of the maps $g - \chi(g)$ \src{5}; tensoring with
+$\mathbb Q$ preserves the kernel, so the left-hand side is the rank of $E^\chi(\mathbb Q)$,
+and Theorem~1.1 applied to $E^\chi$ gives
+$\operatorname{rank} E^\chi(\mathbb Q) = \operatorname{ord}_{s=1} L(E^\chi, s)$.
+
+The multiquadratic statement requires the decomposition into sign components on both sides.
+The elements of $G$ act by commuting involutions, so simultaneous diagonalisation decomposes
+$E(K) \otimes \mathbb Q$ into its $\chi$-spaces, and on the analytic side the corresponding
+factorisation is
+\begin{equation}\label{eq:ch11-factor}
+  L(E/K, s) = \prod_{\chi} L(E^\chi, s),
+\end{equation}
+the product running over the characters of $G$. The proof in \src{5} obtains
+\eqref{eq:ch11-factor} by restricting the first étale cohomology of $E$ to $K$ and inducing
+back, which tensors it with the regular representation; the regular representation splits
+into its characters, and since $[-1]$ acts on first cohomology by $-1$, each summand is the
+first cohomology of the corresponding twist. The Euler factors at ramified primes are
+checked locally: at a prime $p$ the induced space splits into summands indexed by the places
+$v \mid p$, and geometric Frobenius permutes the copies cyclically, so block elimination
+identifies the determinant of $1 - T Frob_p$ with that of $1 - T^{f_v} Frob_v$ on one
+copy. The characters of the elementary
+abelian group are the sign components, and the factorisation is proved character by
+character. Taking orders at $s = 1$ and summing the dimensions gives
+\eqref{eq:ch11-multi}.
+
+Two remarks on scope. For a general Galois $K/\mathbb Q$ with characters of order greater
+than two, \eqref{eq:ch11-twist} gives the dimension of each sign component, but
+\eqref{eq:ch11-factor} over all characters is not proved in \src{5} and the sign components
+do not exhaust $E(K) \otimes \mathbb Q$; hence \eqref{eq:ch11-multi} is restricted to the
+multiquadratic case. And $E^\chi$ is an elliptic curve over $\mathbb Q$ for a sign
+character, so Theorem~1.1 applies directly \src{5}.
+
+\section{The other applications, and the dependencies}
+Chapter~16 of \src{5} collects the applications. Beyond Corollaries~16.1 and~16.3,
+Corollary~16.5 computes Selmer coranks: in the setting of Corollary~16.3,
+$\dim_{\mathbb Q_\ell} V_\ell(\operatorname{Sel}_{\ell^\infty}(E/K))^\chi =
+\operatorname{ord}_{s=1} L(E^\chi,s)$ for every prime $\ell$, and for $K = \mathbb Q$ or
+$K$ multiquadratic the $\mathbb Z_\ell$-corank of the Selmer group equals the rank and the
+order of vanishing \src{5}. This is the one place in Chapter~16 where finiteness of $\Sha$
+enters, the proof using Theorem~1.1 of \src{5} and Corollary~1.8 of \src{7} \src{5}.
+Corollary~16.7 gives Tunnell's criterion\idx{Tunnell's criterion} for congruent numbers, its
+two directions supplied by Theorems~1.2 and~1.3 \src{5}. Corollary~16.9 states that the
+rank, the rational torsion and a basis of the free quotient are computed by a terminating
+algorithm: a non-zero derivative of order $j$ bounds the analytic rank above by $j$,
+independent points bound the algebraic rank below, and Theorem~1.1 makes the bounds meet
+\src{5}.
+
+The table below records the dependencies of the five statements: whether the statement
+depends on \src{5} itself, and whether its proof uses \src{7}, \src{8} or \src{9}. Where
+only the shared machinery of \src{7} is used — the restriction families and the packing
+lemmas that \src{7} supplies to both proofs — the cell says so, the finiteness theorem
+itself being unused in Theorems~1.2 and~1.3 \src{5}. The Tate paper \src{9} is in the
+references of \src{5} but is never invoked.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Dependencies of the five statements on the papers [5], [7], [8] and [9].
+\emph{Yes} records that the theorem named is invoked; \emph{machinery} records that only the
+restriction families and packing lemmas of [7] are used and not its finiteness theorem. The
+theorem numbers refer to [5] and [8].}
+\label{tab:ch11-dependency}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{0.21\textwidth}P{0.18\textwidth}P{0.20\textwidth}P{0.19\textwidth}P{0.11\textwidth}@{}}
+\toprule
+Statement & depends on [5] & uses [7] & uses [8] & uses [9] \\
+\midrule
+Theorem~1.1 & yes: Thms.~1.2, 1.3 & no (machinery via 1.2) & yes: via 1.2 & no \\
+Theorem~1.2 & yes: Part~I & no (machinery only) & yes: Cor.~1.4, Thm.~12.3 & no \\
+Theorem~1.3 & yes: Part~II & no (machinery only) & yes: Thms.~1.10, 9.1 & no \\
+Cor.~16.1 & yes: from Thm.~1.1 & no & yes: Cor.~1.4 & no \\
+Cor.~16.3 & yes: Thm.~1.1 for $E^\chi$ & no & yes, through Thm.~1.1 & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With the caution that a companion may be used through a lemma rather than a theorem, the
+architecture is as follows. The rank equality depends on \src{5} alone for its logical form.
+The Riemann hypothesis paper \src{8} is a working input to both halves: Theorem~1.2 consumes
+Corollary~1.4 and its estimates, Theorem~1.3 the quadratic term of Theorem~1.10 and the
+restriction structure of Theorem~9.1. The finiteness paper \src{7} supplies shared
+machinery, and its headline theorem enters only in Corollary~16.5. Corollary~16.1 consumes
+Corollary~1.4 of \src{8} directly; Corollary~16.3 inherits the dependence of Theorem~1.1 on
+\src{8}. The Tate paper \src{9} is used by none of the five. The conjecture itself, in the
+form compared in Chapters~1 and~3, is Wiles's description \src{19}.
+
+\section{Exercises}
+\begin{exercise}
+Let $S(T)$ be the unweighted sum of \eqref{eq:ch11-cor161}, that is, the left-hand side
+before the normalising factor $2/T^2$ is applied. Starting from its quadratic asymptotic,
+derive $T_T^{\mathrm{all}} = r_{\mathrm{an}} + O_E(T^{-1})$ as $T \to \infty$. Show also
+that the sum over good primes differs from $T_T^{\mathrm{all}}$ by $O_E(T^{-1})$, so that
+$T_L \to r_{\mathrm{an}}$ as well, and say where Theorem~1.1 is used.
+\end{exercise}
+\begin{exercise}
+In \eqref{eq:ch11-cor161} the linear term of the unweighted sum carries the constant
+$C = \log(2\pi/\sqrt{N_E}) + \gamma$. Show that multiplying $S(T)$ by $2/T^2$ turns that
+linear term into $2C/T$, and that the $O_E(1)$ remainder becomes $O_E(T^{-2})$. Say what the
+corollary therefore determines and what it leaves undetermined, and account for the two
+pieces of $C$.
+\end{exercise}
+\begin{exercise}
+Let $K/\mathbb Q$ be quadratic with non-trivial automorphism $\sigma$ and non-trivial sign
+character $\chi$, and let $d$ be the fundamental discriminant of $K$. Show that $E^\chi$ is
+the quadratic twist of $E$ by $d$; that $(E(K) \otimes \mathbb Q)^\chi$ is identified with
+$E^\chi(\mathbb Q) \otimes \mathbb Q$; and deduce \eqref{eq:ch11-twist} for $\chi$ from
+Theorem~1.1 applied to $E^\chi$, quoting the relevant section of \src{5}.
+\end{exercise}
+\begin{exercise}
+The functional equation $\Lambda(E,s) = \epsilon\Lambda(E,2-s)$ forces
+$\epsilon = (-1)^{r_{\mathrm{an}}}$. Explain in one paragraph why the parity of
+$r_{\mathrm{alg}}$ fixes the sign $\epsilon$, and what fixes the sign of the quadratic term
+in the asymptotic of the unweighted sum. State explicitly which of the two signs the parity
+determines, and how the parity enters the derivation of $C$.
+\end{exercise}
+\begin{exercise}
+Read the selftest at lines 234--248 of \texttt{code/bsd.py}. State exactly which quantities
+are asserted for 11a1 and which for 37a1, with what tolerances, and which two identities the
+comments name. Say what the selftest does not establish.
+\end{exercise}

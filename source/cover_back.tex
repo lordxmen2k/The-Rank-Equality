@@ -1,0 +1,79 @@
+% =====================================================================
+%  Back cover of The Rank Equality.  A separate document; see cover_front.tex.
+%  Art: ../art/plate_back.png, a different picture of the same subject
+%  (contour bands, one more window toward the top, an empty oval).
+% =====================================================================
+\documentclass[10pt]{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{XITSMath-Regular.otf}[Path=../fonts/]
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\input{identity.tex}
+
+\definecolor{coverpaper}{HTML}{F3ECDA}
+\definecolor{coverwarm}{HTML}{E8D6BE}
+\definecolor{coverox}{HTML}{9A4A4E}
+\definecolor{coverdeep}{HTML}{6E1F26}
+
+\setmainfont{Alegreya}[Path=../fonts/, Extension=.otf,
+  UprightFont=Alegreya-Regular, ItalicFont=Alegreya-Italic,
+  BoldFont=Alegreya-Bold, Ligatures=TeX]
+\newfontfamily\coverdisplay{Alegreya Medium}[Path=../fonts/, Extension=.otf,
+  UprightFont=Alegreya-Medium, ItalicFont=Alegreya-MediumItalic, Ligatures=TeX]
+\newfontfamily\coversc{Alegreya SC}[Path=../fonts/, Extension=.otf,
+  UprightFont=AlegreyaSC-Regular, BoldFont=AlegreyaSC-Bold, Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Path=../fonts/, Extension=.ttf,
+  UprightFont=DejaVuSansMono, Scale=0.92, Ligatures=TeXOff]
+
+\AddToShipoutPictureBG*{\AtPageLowerLeft{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{../art/plate_back.png}}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay]
+  \foreach \i in {0,...,14}{%
+    \fill[black,opacity=0.05]
+      ($(current page.north west)+(0,-\i*0.15in)$) rectangle
+      ($(current page.north east)+(0,-\i*0.15in-0.15in)$);}
+  \foreach \i in {0,...,11}{%
+    \fill[black,opacity=0.055]
+      ($(current page.south west)+(0,\i*0.16in)$) rectangle
+      ($(current page.south east)+(0,\i*0.16in+0.16in)$);}
+
+  \node[anchor=north, text=coverox] at ($(current page.north west)+(3in,-0.40in)$)
+    {\coversc\fontsize{8.4}{10}\selectfont\addfontfeatures{LetterSpace=18}THE RANK EQUALITY};
+  \draw[coverox, line width=0.7pt]
+    ($(current page.north west)+(2.35in,-0.62in)$) -- ($(current page.north west)+(3.65in,-0.62in)$);
+  \node[anchor=north, text=coverpaper, align=justify, text width=4.5in]
+    at ($(current page.north west)+(3in,-0.78in)$)
+    {\fontsize{10.2}{13.6}\selectfont
+     On 19 December 2026 OpenAI added to its public mathematics repository a
+     896-page manuscript proving that, for every elliptic curve over the
+     rational numbers, the rank of the Mordell--Weil group equals the order of
+     vanishing of the $L$-function at $s=1$. A Lean~4 development formalises
+     the statement; an independent replay checked the exported proof terms
+     forty-eight times over. The refined formula for the leading Taylor
+     coefficient is not proved in general, and the release says so. This book
+     states the conjecture, computes its invariants for nine curves with the
+     code it prints, reads the Lean statement and its solution line by line,
+     and weighs the prize rules against the record.};
+
+  \node[anchor=north, text=coverwarm, align=center, text width=4.5in]
+    at ($(current page.south west)+(3in,1.34in)$)
+    {\fontsize{9.4}{12.4}\selectfont
+     \textbf{The claim.} The rank equality, proved and machine-checked.\\
+     \textbf{The remainder.} The leading coefficient, left open in general.\\
+     \textbf{The record.} Dates, commits, checks and what a kernel does not decide.};
+  \draw[coverox, line width=0.5pt]
+    ($(current page.south west)+(2.2in,0.66in)$) -- ($(current page.south west)+(3.8in,0.66in)$);
+  \node[anchor=north, text=coverwarm] at ($(current page.south west)+(3in,0.58in)$)
+    {\ttfamily\fontsize{7.8}{9.4}\selectfont \bookDOI\quad\textbar\quad \bookRepository};
+\end{tikzpicture}
+\end{document}

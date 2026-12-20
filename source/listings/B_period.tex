@@ -1,0 +1,29 @@
+\begin{listingpanel}{code/bsd.py  /  lines 123--147}
+\begin{Verbatim}[numbers=left, firstnumber=123, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+def real_period(E):
+    """Omega_E = integral over E(R) of |omega|, computed from c4 and c6."""
+    g2 = float(E.c4) / 12.0
+    g3 = float(E.c6) / 216.0
+    # 4X^3 - g2 X - g3 = 0  <=>  X^3 + A X + B with A = -g2/4, B = -g3/4
+    roots = cubic_roots(-g2 / 4, -g3 / 4)
+    e1, e2, e3 = roots
+    a = cmath.sqrt(e1 - e3)
+    b = cmath.sqrt(e1 - e2)
+    for _ in range(80):
+        an = (a + b) / 2
+        prod = cmath.sqrt(a * b)
+        bn = prod if abs(an - prod) <= abs(an + prod) else -prod
+        if abs(an - bn) < 1e-17 * abs(an):
+            a, b = an, bn
+            break
+        a, b = an, bn
+    omega1 = cmath.pi / ((a + b) / 2)
+    if E.disc > 0:
+        return 2 * omega1.real
+    return omega1.real
+
+
+# --------------------------------------------------------------------------
+# torsion and rank from point search
+\end{Verbatim}
+\end{listingpanel}

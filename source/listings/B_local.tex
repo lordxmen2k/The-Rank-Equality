@@ -1,0 +1,37 @@
+\begin{listingpanel}{code/bsd.py  /  lines 53--85}
+\begin{Verbatim}[numbers=left, firstnumber=53, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+def local_data(E):
+    """Conductor, reduction type, c_p, a_p and root number; semistable only."""
+    if any(v.denominator != 1 for v in E.a):
+        raise SemistableError("coefficients are not integers")
+    D = int(E.disc)
+    c4, c6 = int(E.c4), int(E.c6)
+    if D == 0:
+        raise SemistableError("singular curve")
+    bad = [p for p, e in __import__("lfunction").factor(D)]
+    if any(p < 5 for p in bad):
+        raise SemistableError("a bad prime below 5: the table is semistable with p >= 5")
+    if any(_vp(D, p) >= 12 for p in bad):
+        raise SemistableError("the model may not be minimal at a bad prime")
+    data = {}
+    for p in bad:
+        n = _vp(D, p)
+        if _vp(c4, p) > 0:
+            raise SemistableError("additive reduction at %d" % p)
+        split = pow((-c6) % p, (p - 1) // 2, p) == 1
+        cp = n if split else (2 if n % 2 == 0 else 1)
+        data[p] = {"vD": n, "split": split, "c_p": cp, "a_p": 1 if split else -1,
+                   "w": -1 if split else 1}
+    N = 1
+    for p in bad:
+        N *= p
+    eps = -1
+    for p in bad:
+        eps *= data[p]["w"]
+    return {"N": N, "bad": data, "eps": eps}
+
+
+# --------------------------------------------------------------------------
+# real period by the arithmetic-geometric mean
+\end{Verbatim}
+\end{listingpanel}

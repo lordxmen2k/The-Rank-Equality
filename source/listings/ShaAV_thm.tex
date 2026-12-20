@@ -1,0 +1,16 @@
+\begin{listingpanel}{lean/ComparatorChallenges/ShaAV.lean  /  lines 117--128}
+\begin{Verbatim}[numbers=left, firstnumber=117, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+/-- The subgroup of the first continuous Galois cohomology group consisting of classes
+whose restrictions vanish at every infinite and finite place. -/
+def tateShafarevich [NumberField k] :
+    AddSubgroup <| continuousCohomology 1 A.galoisRepresentation :=
+  ContinuousCohomology.tateShafarevich
+      (fun v : InfinitePlace k ↦ v.Completion) A.galoisRepresentation 1 ⊓
+    ContinuousCohomology.tateShafarevich
+      (fun v : HeightOneSpectrum <| 𝓞 k ↦ v.adicCompletion k) A.galoisRepresentation 1
+
+theorem finite_tateShafarevich (k : Type) [Field k] [NumberField k] (A : AbVar k) :
+    Finite A.tateShafarevich := by
+  sorry
+\end{Verbatim}
+\end{listingpanel}

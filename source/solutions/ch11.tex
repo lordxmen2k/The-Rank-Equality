@@ -1,0 +1,147 @@
+% Solutions for chapter 11.
+\chapter*{Chapter 11}
+\begin{solution}
+Write $S(T) = -\sum_{p^j<e^T} A(p^j)\log p\;p^{-j}(T - j\log p)$ for the left-hand side of
+\eqref{eq:ch11-cor161}; by the corollary $S(T) = (r_{\mathrm{alg}}/2)T^2 + CT + O_E(1)$
+with $C = \log(2\pi/\sqrt{N_E}) + \gamma$. Multiplying by $2/T^2$,
+\[
+  T_T^{\mathrm{all}} = \frac{2}{T^2}S(T)
+  = r_{\mathrm{alg}} + \frac{2C}{T} + O_E(T^{-2})
+  = r_{\mathrm{an}} + \frac{2C}{T} + O_E(T^{-2}),
+\]
+where the last equality is Theorem~1.1, that is $r_{\mathrm{alg}} = r_{\mathrm{an}}$; in
+particular $T_T^{\mathrm{all}} = r_{\mathrm{an}} + O_E(T^{-1}) \to r_{\mathrm{an}}$. For the
+good-prime sum, write $S(T) = S_{\mathrm{good}}(T) + S_{\mathrm{bad}}(T)$. At a bad prime
+$a_p \in \{1,-1,0\}$ and $A(p^j) = a_p^j$, so the contribution of that prime to
+$S_{\mathrm{bad}}$ is
+\[
+  -\sum_j a_p^j\log p\;p^{-j}(T - j\log p) = -\tau_p T + O_E(1),
+\]
+because $\sum_{j\ge1} a_p^j p^{-j}$ converges to $1/(p-1)$ for $a_p=1$ and to $-1/(p+1)$
+for $a_p=-1$, while $\sum_{j\ge1} j a_p^j p^{-j}$ converges absolutely. Hence
+$S_{\mathrm{good}}(T) = S(T) + O_E(T) = (r_{\mathrm{alg}}/2)T^2 + CT + O_E(T)$ and
+\[
+  T_L = \frac{2}{T^2}S_{\mathrm{good}}(T)
+  = r_{\mathrm{alg}} + \frac{2C}{T} + O_E(T^{-1})
+  = r_{\mathrm{an}} + O_E(T^{-1}) \longrightarrow r_{\mathrm{an}} .
+\]
+Theorem~1.1 is used to identify the quadratic coefficient $r_{\mathrm{alg}}/2$ of the
+unnormalised sum with $r_{\mathrm{an}}/2$, and hence the limit of $T_T^{\mathrm{all}}$ (and
+of $T_L$) with $r_{\mathrm{an}}$. Without it the corollary would only give the limit
+$r_{\mathrm{alg}}$ and not $r_{\mathrm{an}}$.
+\end{solution}
+\begin{solution}
+From $\eqref{eq:ch11-cor161}$,
+\[
+  \frac{2}{T^2}S(T)
+  = \frac{2}{T^2}\Bigl(\frac{r_{\mathrm{alg}}}{2}T^2 + CT + O_E(1)\Bigr)
+  = r_{\mathrm{alg}} + \frac{2C}{T} + O_E(T^{-2}).
+\]
+The term of degree two produces the constant $r_{\mathrm{alg}} = r_{\mathrm{an}}$; the term
+of degree one produces $2C/T$; the bounded remainder produces $O_E(T^{-2})$. The
+normalisation therefore fixes the order of vanishing and the first correction $2C/T$ of the
+prime-power sum, and it leaves undetermined the constant in the $O_E(1)$ remainder of
+$S(T)$ (equivalently the $O_E(T^{-2})$ term of $T_T^{\mathrm{all}}$) and the Taylor
+coefficients of $L(E,s)$ beyond the order, in particular the leading coefficient
+$c_r = L^{(r)}(E,1)/r!$ of the refined formula. The two pieces of
+$C = \log(2\pi/\sqrt{N_E}) + \gamma$ are the archimedean factors of the completion
+$\Lambda(E,s) = (\sqrt{N}/2\pi)^s\Gamma(s)L(E,s)$. Logarithmic differentiation gives
+\[
+  -\frac{L'}{L}(1+w) = -\frac{\Lambda'}{\Lambda}(1+w)
+  + \log\frac{\sqrt{N}}{2\pi} + \frac{\Gamma'}{\Gamma}(1+w).
+\]
+At $w = 0$ the last two terms contribute $\log(\sqrt{N}/2\pi) = -\log(2\pi/\sqrt{N})$ and
+$\Gamma'/\Gamma(1) = -\gamma$; the constant term of $-\Lambda'/\Lambda(1+w)$ vanishes
+because $\Lambda(1+w)/w^r$ is even (Exercise~4). Hence the constant term $b$ of
+$-L'/L(1+w)$ is $-\log(2\pi/\sqrt{N}) - \gamma$, and the linear coefficient of $S(T)$ is
+$-b = \log(2\pi/\sqrt{N}) + \gamma = C$.
+\end{solution}
+\begin{solution}
+Let $K = \mathbb Q(\sqrt{d})$ with $d$ a fundamental discriminant, so $G = \{1,\sigma\}$ and
+the non-trivial sign character $\chi$ has $\chi(\sigma) = -1$, $\chi(1) = 1$. For
+$E : y^2 = x^3 + Ax + B$ the twist is $E^\chi : y^2 = x^3 + d^2Ax + d^3B$, and the map
+\[
+  \varphi : E^\chi \longrightarrow E, \qquad (x,y) \longmapsto \left(\frac{x}{d},\,
+  \frac{y}{d\sqrt d}\right)
+\]
+is an isomorphism over $K$: indeed
+$(y/(d\sqrt d))^2 = (x^3 + d^2Ax + d^3B)/d^3 = (x/d)^3 + A(x/d) + B$. Moreover
+$\varphi^\sigma = -\varphi$. Hence
+$E^\chi(\mathbb Q) = \{P \in E(K) : \sigma P = -P\}$, which is the common kernel on $E(K)$
+of the maps $g - \chi(g)$: for $g = 1$ the map is zero and for $g = \sigma$ it is
+$\sigma + 1$. Equivalently $(E(K)\otimes_{\mathbb Z}\mathbb Q)^\chi$ is the $\chi$-eigenspace
+of $\sigma$ on $E(K)\otimes\mathbb Q$, and because tensoring with $\mathbb Q$ is exact it
+equals $E^\chi(\mathbb Q)\otimes\mathbb Q$. Therefore
+\[
+  \dim_{\mathbb Q}\bigl(E(K)\otimes_{\mathbb Z}\mathbb Q\bigr)^\chi
+  = \operatorname{rank} E^\chi(\mathbb Q)
+  = \operatorname{ord}_{s=1} L(E^\chi, s),
+\]
+the second equality being Theorem~1.1 of \src{5} applied to the elliptic curve $E^\chi$ over
+$\mathbb Q$. This is the proof given in Section~16.2 of \src{5}, in the slightly more
+general form of a common kernel of the maps $g - \chi(g)$; the twist $E^\chi$ has
+$L(E^\chi,s) = L(E,\chi,s)$, whose Euler factor at a good prime $p$ is
+$(1 - \chi(p)a_p p^{-s} + p^{1-2s})^{-1}$. The same section proves the factorisation
+$L(E/K,s) = L(E,s)L(E^\chi,s)$ for the quadratic extension by restricting the first étale
+cohomology to $K$ and inducing back, which tensors it with the regular representation
+$1 \oplus \chi$.
+\end{solution}
+\begin{solution}
+Let $r = r_{\mathrm{an}}$ and write $\Lambda(E,1+w) = w^r u(w)$ with $u$ holomorphic and
+$u(0) \ne 0$; such a factorisation holds because $\Lambda(E,s)$ is holomorphic at $s = 1$,
+and $r$ is the order of vanishing of $L(E,s)$ there because the completion factor is
+non-zero at $s = 1$. Using the substitution $s = 1 + w$, the functional equation
+$\Lambda(E,s) = \epsilon\Lambda(E,2-s)$ reads
+\[
+  w^r u(w) = \epsilon(-w)^r u(-w) = \epsilon(-1)^r w^r u(-w).
+\]
+Dividing by $w^r$ and letting $w \to 0$ gives $1 = \epsilon(-1)^r u(0)/u(0)$, that is
+$\epsilon(-1)^r = 1$ and $\epsilon = (-1)^r$. Since $r_{\mathrm{an}} = r_{\mathrm{alg}}$ by
+Theorem~1.1, the parity of $r_{\mathrm{alg}}$ fixes the sign $\epsilon$ of the functional
+equation: $\epsilon = 1$ exactly when $r_{\mathrm{alg}}$ is even, and $\epsilon = -1$
+exactly when it is odd. The quadratic term of the unweighted sum
+$S(T) = (r_{\mathrm{alg}}/2)T^2 + CT + O_E(1)$ is $+(r_{\mathrm{alg}}/2)T^2$. Its sign is
+fixed by the definition of $S$ (the minus sign in front of $\sum A(p^j)\log p\,p^{-j}(T-j\log p)$)
+together with $r_{\mathrm{alg}} \ge 0$, not by the parity: for a curve of even rank and for
+a curve of odd rank the leading term is positive. What parity does affect is the constant
+term of the completed logarithmic derivative. Dividing the identity above by $w^r$ gives
+$u(w) = \epsilon(-1)^r u(-w) = u(-w)$, so the function $v(w) := \Lambda(E,1+w)/w^r = u(w)$
+is even and $v'(0) = 0$. Consequently
+$-\Lambda'/\Lambda(1+w) = -r/w - v'(w)/v(w)$ has no constant term, so the two archimedean
+terms of $-L'/L(1+w)$ are the only contributors to its constant term $b$, and the linear
+coefficient of $S(T)$ is $-b = C = \log(2\pi/\sqrt{N_E}) + \gamma$; see the derivation in
+Chapter~5. Without the evenness, $-v'(0)/v(0)$ would be an extra, curve-dependent constant.
+\end{solution}
+\begin{solution}
+The selftest runs \texttt{analyse} on two curves and asserts the following.
+
+For 11a1: $N = 11$, $\epsilon = 1$, $r_{\mathrm{an}} = 0$, $r_{\mathrm{alg}} = 0$; the period
+$\Omega$ satisfies $|\Omega - 1.2692093043| < 10^{-6}$; the leading Taylor coefficient
+satisfies $|c_0 - 0.2538418609| < 10^{-6}$; the torsion order is $5$ with the torsion check
+passing, and $\prod_p c_p = 5$; and $\Sha$, computed as
+$c_0\,|E(\mathbb Q)_{\mathrm{tors}}|^2/(\Omega\operatorname{Reg}\prod_p c_p)$ with
+$\operatorname{Reg} = 1$ for the empty basis, satisfies $|\Sha - 1| < 10^{-3}$. The comment
+in the listing names the identity $L(1) = \Omega/5$, which is this computation with
+$|E(\mathbb Q)_{\mathrm{tors}}| = 5$, $\prod_p c_p = 5$, $\operatorname{Reg} = 1$ and
+$\Sha = 1$.
+
+For 37a1: $N = 37$, $\epsilon = -1$, $r_{\mathrm{an}} = 1$, $r_{\mathrm{alg}} = 1$; the
+period satisfies $|\Omega - 5.986917| < 10^{-5}$; the regulator satisfies
+$|\operatorname{Reg} - 0.0511114082| < 10^{-6}$; and $|\Sha - 1| < 10^{-3}$. The comment
+names the identity $L'(1) = \Omega\operatorname{Reg}$ with trivial torsion and
+$\prod_p c_p = 1$; the torsion and the local factor are recorded in the comment and not
+asserted separately.
+
+What the selftest does not establish is the rank equality or the refined formula as
+theorems. It is a floating-point consistency check on two curves of the nine. The analytic
+rank is read from Taylor coefficients obtained by a Cauchy integral with a numerical zero
+test; the algebraic rank is the number of independent points found by a bounded search
+($|a| \le 400$, $1 \le b \le 20$) which is given $r_{\mathrm{an}}$ as its target and stops
+when that many independent points are found, as Chapter~7 notes. For 37a1 the assertion
+$r_{\mathrm{alg}} = 1$ therefore records that one independent point was found; it is not an
+independent upper bound for the rank. The tolerances ($10^{-3}$ for $\Sha$, $10^{-5}$ and
+$10^{-6}$ for the period, $10^{-6}$ for the regulator and $c_0$) are the ones printed. A
+curious reader should read the assertions as a check that the routines assemble the
+constants of Chapter~7 correctly on two known rows, not as a verification of the rank
+equality or of the refined conjecture.
+\end{solution}

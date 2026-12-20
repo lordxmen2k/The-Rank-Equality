@@ -1,0 +1,244 @@
+\chapter{The verdict}
+\label{ch:17}
+\chapterlead{This chapter gathers the assessment of the preceding parts into one referee's
+paragraph. It separates what is settled---the rank equality in an 896-page manuscript and its
+statement in Lean---from what rests on an unrefereed text, and it states what a proof kernel
+does and does not replace. It then describes the leading coefficient as the next theorem and
+the habits by which a reader keeps a claim within its record. The closing paragraph records
+the position of 20 December 2026.}
+
+\section{What is settled}
+\idx{rank equality}%
+The rank equality for every elliptic curve over $\mathbb Q$ is the statement that
+$r_{\mathrm{alg}} = r_{\mathrm{an}}$, the rank of $E(\mathbb Q)$ equalling the order of
+vanishing of $L(E,s)$ at $s=1$. It is Theorem~1.1 of the manuscript of 19 December 2026
+\src{5}, and that manuscript proves it as two inequalities: Theorem~1.2 gives
+$r_{\mathrm{alg}} \le r_{\mathrm{an}}$ and Theorem~1.3 gives
+$r_{\mathrm{an}} \le r_{\mathrm{alg}}$ \src{5}. Parts~II and~III of this book followed the
+architecture of those two arguments and recorded that they depend on companion results. The
+equality is therefore settled in the paper's own argument; whether that argument satisfies a
+referee is the question of the next section.
+
+A second and independent record concerns the statement in Lean~4\idx{Lean 4}. The challenge
+file \texttt{BSD.lean} states \texttt{WeakBSD}, the equality of the order at $1$ of a
+meromorphic continuation of the $L$-series with $\dim_{\mathbb Q}(E(\mathbb Q)\otimes\mathbb
+Q)$ \src{21}. Five comparator challenges cover six statements of the release \src{4}, and
+Andrew Sutherland's page of 20 December 2026 reports that all 48 checks passed, six
+challenges with eight checks each, with the permitted axioms
+$\{\mathtt{propext},\mathtt{Classical.choice},\mathtt{Quot.sound}\}$ \src{11}. The sixth
+challenge in that replay is the elliptic Riemann hypothesis extracted from the rank argument
+\src{11}. The count of 48 of 48 is a count of mechanical checks of exported proof terms; it is
+not a count of theorems and not a count of referees.
+
+The companion theorems must be separated from this checked core. The manuscript
+\emph{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}
+\src{7}\idx{Tate--Shafarevich group}, of 606 pages, proves finiteness of $\Sha$ for every
+abelian variety over a number field, with elliptic curves over $\mathbb Q$ as a separate
+theorem. The manuscript \emph{The Riemann hypothesis for elliptic curves over $\mathbb Q$ and
+their symmetric powers} \src{8}, of 988 pages, proves that every zero of the completed
+$L$-function of $E/\mathbb Q$ has real part $1$, and that every zero of the completed
+$L$-function of $\operatorname{Sym}^m E$ has real part $(m+1)/2$ for every $m \ge 1$. The
+manuscript \emph{The Tate conjecture for divisors in positive characteristic} \src{9}, of 79
+pages, proves the surjectivity of the divisor cycle map over finitely generated fields of
+characteristic $p$, and states the full Birch and Swinnerton-Dyer formula together with
+finiteness of $\Sha$ for all abelian varieties over global function fields. The scope document
+of the formalisation records that full Birch and Swinnerton-Dyer over global function fields,
+including finiteness in characteristic $p$, is inside the development \src{4}.
+
+The scope of the formalisation is narrower than the four papers. Six comparator statements
+occupy five files \src{4}: the rank equality, finiteness of $\Sha$ for elliptic curves over
+$\mathbb Q$, finiteness for abelian varieties over number fields, the function-field formula,
+and the Tate conjecture for divisors in dimension at most two with rational and integral
+coefficients; the replay adds the extracted elliptic Riemann hypothesis \src{11}. Outside the
+formalisation are the symmetric powers of \src{8}, the Tate conjecture beyond dimension two
+and over arbitrary finitely generated fields \src{4}\src{9}, and the leading coefficient for
+curves over $\mathbb Q$ \src{4}\src{5}. The distinction matters for the verdict: the core is
+covered by proof terms, while two of the four papers assert more than the proof terms state.
+
+\begin{findingbox}[The verdict]
+The rank equality for every elliptic curve over $\mathbb Q$ is proved in an 896-page
+manuscript \src{5} and its Lean~4 statement is checked in six challenges at 48 of 48
+\src{11}. Finiteness of $\Sha$, the elliptic Riemann hypothesis, the Tate conjecture for
+divisors in dimension at most two and full Birch and Swinnerton-Dyer over global function
+fields are proved in the companion manuscripts \src{7}\src{8}\src{9}\src{4}, at the narrower
+scope the formalisation records. The leading coefficient $c_{r_{\mathrm{alg}}}$ is open in
+general \src{5}\src{20}. The conditions of the Millennium Prize rules are unmet on
+20 December 2026 \src{13}.
+\end{findingbox}
+
+\section{What rests on an unchecked manuscript}
+\idx{referee report}%
+The 896 pages of \src{5} had not been refereed on 20 December 2026, and no referee's report on
+them exists \src{11}. The only record of the argument's prose is the PDF of the paper \src{5},
+together with the three companion PDFs of 606, 988 and 79 pages \src{7}\src{8}\src{9}. The
+kernel checks passed six statements and their exported proof terms \src{11}; they did not pass
+the 896 pages, which no kernel reads. The prose includes the definitions, the reductions, the
+citations to the literature and the organisation of the argument around the companion results;
+until mathematicians have read it, those parts are manuscript claims.
+
+The independent replay is a check, not a referee's report, and its author records it as
+such \src{11}. The press report of 20 December describes the paper as \emph{nearly a
+1,000-page document} and quotes the judgement that it \emph{doesn't fully prove that formula.
+But the proof resolves the Clay problem as written} \src{6}. That sentence is the register of
+a report, not of a refereed verdict; it is useful here because it keeps the rank equality and
+the refined formula apart, which the paper itself also does \src{5}\src{6}.
+
+Two features of the record counsel patience rather than dismissal. The repository publishes a
+history of its own corrections: on 7 October 2026 it withdrew three manuscripts after
+\emph{a sign error invalidates a stabilization-trace cancellation argument} and revised
+fourteen others \src{2}. A family that corrects itself in public is not beyond error, and its
+unformalised claims are to be weighed as manuscript claims; the withdrawal is evidence about
+how much weight the repository's own text will bear. Against it stands the fact that the
+six statements of this release have been replayed in independent kernels with the negative
+controls recorded in Chapter~14 \src{11}. The two facts bear on different classes of claim,
+and the verdict keeps them apart.
+
+\section{What the kernel does and does not replace}
+\idx{proof kernel}%
+A proof kernel checks a proof term against its declared type and records the axioms on which
+the term depends \src{11}. The replay of 20 December 2026 therefore establishes a relation
+between six statement types and six exported proof terms, with the axioms listed above and the
+negative controls that reject a changed statement, an unpermitted axiom or a \texttt{sorry}
+\src{11}. The phrase \emph{the kernel checked the theorem} is a convenient abbreviation for
+that relation, and it is misleading if read as a judgement about the prose.
+
+Three things the kernel does not do belong to the verdict. First, it does not referee the
+reduction from the conjecture as stated by the Clay Mathematics Institute to the formal
+statement. Wiles's official description asks for a Taylor expansion
+$L(E,s) = c(s-1)^r + \text{higher order terms}$ with $c \ne 0$ and $r = \operatorname{rank}
+E(\mathbb Q)$ \src{19}; the challenge \texttt{WeakBSD} asks for a meromorphic continuation
+whose order at $1$ equals the rank \src{21}. That the two say the same thing about the order,
+and that the challenge omits the functional equation and the refined coefficient, is an
+argument about texts \src{11}\src{19}. Second, the kernel cannot decide that the statement is
+the intended problem: the comparison of \texttt{WeakBSD} with the Formal Conjectures source
+and with Wiles's description is a reading of documents, made on Sutherland's page and open to
+inspection \src{11}\src{19}\src{34}. Third, the kernel does not referee the 896 pages
+\src{5}, nor apply the prize rules \src{13}. A referee, a formaliser and the committee have
+three different tasks, and the 48 checks belong to the second alone.
+
+The formalisation's own scope document is the right authority on what the proof terms cover
+\src{4}. It places the six statements and disclaims the symmetric powers, the Tate conjecture
+outside dimension at most two, and the leading coefficient. A reader who quotes 48 of 48 as
+the end of the matter is therefore quoting wider than the record: the record says which six
+statements were checked, in which kernels, with which axioms, and with which limits
+\src{11}\src{4}.
+
+\section{The leading coefficient as the next theorem}
+\idx{leading coefficient}%
+The coefficient that the release does not determine is the first non-zero Taylor coefficient
+$c_{r_{\mathrm{alg}}}$ at the centre, which refined Birch and Swinnerton-Dyer predicts to be
+$\Omega\,\operatorname{Reg}\,|\Sha(E)|\prod_p c_p / |E(\mathbb Q)_{\mathrm{tors}}|^2$
+\src{5}\src{19}. The manuscript says of it, in its own words, \emph{We do not determine
+$c_{r_{\mathrm{alg}}}$ in general} \src{5}; the preprint README and the history note say the
+same \src{10}\src{2}. The rank equality fixes the exponent and says nothing about the first
+non-zero coefficient, so the next theorem of this programme is a statement about the
+coefficient.
+
+The nearest result is the paper of 7 October 2026, \emph{Exact Birch--Swinnerton-Dyer
+Formula from Low Selmer Corank}, of 94 pages \src{20}. Its Theorem~1.1 supposes that the full
+$q$-power Selmer group of $E/\mathbb Q$ has corank $s_q(E)$ equal to $0$ or $1$ for some prime
+$q$; under that hypothesis it gives $r(E) = a(E) = s_q(E)$, finiteness of $\Sha(E/\mathbb Q)$,
+and the leading-term formula (1.2) of \src{20}, with no additional hypotheses on reduction,
+torsion, isogenies, complex multiplication or residual representations \src{20}. The tool that
+explains the hypothesis is the Selmer corank formula
+$s_l = r_{\mathrm{alg}} + \operatorname{corank}_{\mathbb Z_l}
+\Sha(E/\mathbb Q)[l^\infty]$, which is displayed in Section~1.2 of \src{5} and used in
+Section~2 of \src{20}. Since the corank of $\Sha[l^\infty]$ is non-negative, the formula gives
+$s_l \ge r_{\mathrm{alg}}$ at every prime $l$; hence a curve of rank at least two has
+$s_q \ge 2$ at every prime $q$ and lies outside Theorem~1.1 of \src{20}.
+
+What the next theorem would need is therefore a way past corank at least two at every prime.
+Finiteness of $\Sha$ for every abelian variety over a number field is supplied by \src{7}, but
+finiteness alone is not the value; the paper of 7 October 2026 opens by observing that the
+order of vanishing and finiteness of $\Sha$ do not determine the leading coefficient
+\src{20}. A uniform argument must identify the quotient
+$c_{r_{\mathrm{alg}}} |E(\mathbb Q)_{\mathrm{tors}}|^2 /
+(\Omega\,\operatorname{Reg}\prod_p c_p)$ with $1$ at every prime without choosing a prime at
+which the Selmer corank is small, or must find another route that covers the curves of rank
+at least two. The low-corank condition is the nearest condition known to suffice, not a
+reduction of the problem to the rank-zero and rank-one cases.
+
+\begin{caveatbox}[The open remainder]
+The leading coefficient $c_{r_{\mathrm{alg}}}$ is undetermined in general \src{5}\src{20}.
+The theorem of 7 October 2026 covers a curve only when its full $q$-power Selmer group has
+corank $0$ or $1$ at some prime $q$ \src{20}; by the Selmer corank formula this excludes every
+curve of rank at least two \src{5}. The Lean development does not state the refined
+formula \src{4}, and the nine-curve quotient of Chapter~15 is a numerical check, not a
+proof. The open remainder is a named problem, not a gap in the checked statements.
+\end{caveatbox}
+
+\section{The habits of reading this kind of artifact}
+\idx{commit}%
+Four habits make a record readable without overreading it, and each has a concrete form in the
+release of 19 December 2026.
+
+The first is the dated file. Two commits are recorded on 20 December 2026: \texttt{82134501},
+stamped 00:31:14 UTC, holds an 893-page manuscript under the title \emph{The rank conjecture
+of Birch and Swinnerton-Dyer for elliptic curves over Q}, attributed to Dan Roberts \src{15};
+the merge commit \texttt{25d68c07}, stamped 01:19:36 UTC, is the main branch from which this
+book's files are taken \src{16}. The paper in that later state is the 896-page \emph{On the
+Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\mathbb Q$} \src{5}. The title,
+the page count and the commit differ between the two files; a claim quoted without its hour
+could belong to either state, and no later commit to the main branch had appeared by the
+evening of 20 December \src{16}.
+
+The second is the pinned commit. Every file of the release used in this book is read at
+\texttt{25d68c071b4859f800ddbe07a3d51f37830104d2} \src{16}, and the primary artifacts carry
+the SHA-256 digests recorded with the source ledger. A path without a commit names a moving
+target; a quotation without a path names nothing at all. Pinning fixes the text, not the truth
+of the text, but it makes disagreement inspectable.
+
+The third is the named check. The independent replay is Sutherland's page of 20 December 2026,
+last updated at 13:19 UTC, reporting 48 of 48 checks \src{11}; it has an author, a date, a
+protocol, a list of kernels and a set of negative controls. An anonymous statement that the
+proof has been \emph{verified} lacks all of these. Naming the check also names its limits:
+six statements, eight checks each, no prose \src{11}. The challenge directory records how a
+reader may repeat the statement check. The listing below gives lines 1--10 of
+\texttt{lean/ComparatorChallenges/}\allowbreak\texttt{README.md}, the whole of the comparator
+recipe \src{24}.
+
+\listing{C_readme}
+
+The fourth is the open remainder. A record that names what it does not prove can be checked
+against its own words. This release names the coefficient: \emph{We do not determine
+$c_{r_{\mathrm{alg}}}$ in general} \src{5}. The naming is not a weakness of the record; it is
+what distinguishes the record from the reception, and it is the reason this book can end by
+saying exactly what is settled and what is not.
+
+\section{The referee's notebook}
+\idx{referee}%
+The notebook is now the referee's. The equality is a theorem of a paper that the community has
+not yet read \src{5}, and the coefficient is an open problem that the paper names \src{5}.
+Between those two sentences lies the whole assessment: a 896-page manuscript whose rank
+equality has been checked at the level of six formal statements \src{11}\src{5}, companion
+manuscripts whose wider theorems have not been formalised \src{4}\src{7}\src{8}\src{9}, a
+prize whose conditions remain unmet \src{13}, and a leading coefficient that the next theorem
+must address \src{20}. The reader who keeps the date, the commit, the check and the remainder
+in view will not need this book to tell them what to think; the record will tell them. Until
+mathematicians have read the pages and the committee has applied the rules, the correct
+referee's verdict on the whole is the one this chapter has tried to state: the rank equality
+is proved in a manuscript, the statement is checked, the coefficient is open, and the notebook
+is now the referee's.
+
+\section{Exercises}
+\begin{exercise}
+State the three questions a referee would ask first of the 896-page manuscript \src{5}.
+\end{exercise}
+\begin{exercise}
+Distinguish the assertion \emph{the kernel checked the theorem} from the assertion
+\emph{the theorem is the conjecture}. Which of the two is supported by the 48 checks, and
+what does the other require \src{11}\src{19}?
+\end{exercise}
+\begin{exercise}
+From the recorded commit times \src{15}\src{16}, reconstruct which file existed at 00:31 UTC
+and which at 01:19 UTC on 20 December 2026. How long is the interval, and which state does
+this book pin?
+\end{exercise}
+\begin{exercise}
+Which condition of the Millennium Prize rules would the release meet first if it were
+accepted for publication tomorrow, and which last \src{13}?
+\end{exercise}
+\begin{exercise}
+Propose one sentence for a glossary entry on \emph{leading coefficient} that would have been
+written before 19 December 2026, and state what the release changes in it \src{5}\src{20}.
+\end{exercise}

@@ -1,0 +1,19 @@
+\begin{listingpanel}{code/bsd.py  /  lines 234--248}
+\begin{Verbatim}[numbers=left, firstnumber=234, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+    if args and args[0] == "selftest":
+        # 11a1: L(1) = Omega/5
+        r = analyse("11a1", (0, -1, 1, -10, -20))
+        assert r["N"] == 11 and r["eps"] == 1 and r["r_an"] == 0 and r["r_alg"] == 0, r["N"]
+        assert abs(r["omega"] - 1.2692093043) < 1e-6, r["omega"]
+        assert abs(r["lead"] - 0.2538418609) < 1e-6, r["lead"]
+        assert r["tors"] == 5 and r["tors_ok"] and r["prod_c"] == 5
+        assert abs(r["sha"] - 1.0) < 1e-3, r["sha"]
+        # 37a1: rank 1, L'(1) = Omega Reg (Sha = 1, c_37 = 1, torsion trivial)
+        r = analyse("37a1", (0, 0, 1, -1, 0))
+        assert r["N"] == 37 and r["eps"] == -1 and r["r_an"] == 1 and r["r_alg"] == 1, r
+        assert abs(r["omega"] - 5.986917) < 1e-5, r["omega"]
+        assert abs(r["reg"] - 0.0511114082) < 1e-6, r["reg"]
+        assert abs(r["sha"] - 1.0) < 1e-3, r["sha"]
+        print("bsd selftest ok: 37a1 Omega=%.9f Reg=%.9f Sha=%.6f" % (r["omega"], r["reg"], r["sha"]))
+\end{Verbatim}
+\end{listingpanel}

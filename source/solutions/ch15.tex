@@ -1,0 +1,83 @@
+% Solutions for chapter 15.
+\chapter*{Chapter 15}
+\begin{solution}
+Passing to the direct limit over $n$ in \eqref{eq:ch15-kummer} gives the short exact sequence
+\[
+  0 \longrightarrow E(\mathbb Q)\otimes\mathbb Q_l/\mathbb Z_l
+  \longrightarrow \operatorname{Sel}_{l^\infty}(E/\mathbb Q)
+  \longrightarrow \Sha(E/\mathbb Q)[l^\infty] \longrightarrow 0.
+\]
+Since $E(\mathbb Q)\cong \mathbb Z^{r_{\mathrm{alg}}}\oplus E(\mathbb Q)_{\mathrm{tors}}$,
+one has $E(\mathbb Q)\otimes\mathbb Q_l/\mathbb Z_l\cong(\mathbb Q_l/\mathbb Z_l)^{r_{\mathrm{alg}}}$.
+Taking Pontryagin duals yields a short exact sequence of finitely generated $\mathbb Z_l$-modules
+whose middle term has $\mathbb Z_l$-rank $s_l$; rank is additive on such sequences, and the
+dual of $(\mathbb Q_l/\mathbb Z_l)^{r_{\mathrm{alg}}}$ is $\mathbb Z_l^{r_{\mathrm{alg}}}$,
+while the dual of $\Sha(E/\mathbb Q)[l^\infty]$ has rank
+$\operatorname{corank}_{\mathbb Z_l}\Sha(E/\mathbb Q)[l^\infty]$. Hence
+\[
+  s_l = r_{\mathrm{alg}} + \operatorname{corank}_{\mathbb Z_l}\Sha(E/\mathbb Q)[l^\infty],
+\]
+which is \eqref{eq:ch15-sl}. The second term is a non-negative integer, so $s_l \ge
+r_{\mathrm{alg}}$.
+\end{solution}
+\begin{solution}
+If $\Sha(E/\mathbb Q)[l^\infty]$ is finite, its Pontryagin dual is a finite torsion
+$\mathbb Z_l$-module and has $\mathbb Z_l$-rank zero. Therefore
+$\operatorname{corank}_{\mathbb Z_l}\Sha(E/\mathbb Q)[l^\infty] = 0$ and \eqref{eq:ch15-sl}
+gives $s_l = r_{\mathrm{alg}}$.
+
+For the converse, suppose $s_l = r_{\mathrm{alg}}$. By \eqref{eq:ch15-sl} the group
+$\Sha(E/\mathbb Q)[l^\infty]$ has corank zero. The $l$-power Selmer group is a cofinitely
+generated $\mathbb Z_l$-module, so its Pontryagin dual is finitely generated over $\mathbb Z_l$;
+the dual of the quotient $\Sha(E/\mathbb Q)[l^\infty]$ is a submodule of that finitely
+generated module and is therefore finitely generated. A finitely generated $\mathbb Z_l$-module
+of rank zero is finite, and hence $\Sha(E/\mathbb Q)[l^\infty]$ is finite. Thus in this setting
+$s_l = r_{\mathrm{alg}}$ is equivalent to the finiteness of $\Sha(E/\mathbb Q)[l^\infty]$;
+an infinitely generated torsion module of corank zero, such as
+$\bigoplus_{m\ge 1}\mathbb Z/l\mathbb Z$, cannot occur as $\Sha(E/\mathbb Q)[l^\infty]$.
+\end{solution}
+\begin{solution}
+With the printed values, the arithmetic product is
+\[
+  4.68764105 \times 0.09298221 \times 1
+  = 0.43586722\ldots,
+\]
+which agrees with the entry $0.43586722$ of Table~\ref{tab:ch15-nine}. Since
+$\lvert\mathrm{tors}\rvert^2 = 1$, the quotient is
+\[
+  \frac{0.43586382 \times 1}{0.43586722}
+  = 0.9999922\ldots,
+\]
+which rounds to $0.99999$ at five decimal places, as printed. The discrepancy of about
+$8\times 10^{-6}$ is the accumulated numerical error of the printed factors, not evidence
+that $\lvert\Sha(E)\rvert$ differs from $1$.
+\end{solution}
+\begin{solution}
+Section~1.2 of \src{5} reports that, in the case of complex multiplication, Coates and Wiles
+related nonvanishing of the $L$-series at the centre to finiteness of the group of rational
+points, and it cites Rubin for finiteness of the Tate--Shafarevich group in that setting.
+Section~1.2 of \src{20} adds that Rubin's main-conjecture theorem for imaginary quadratic
+fields gives leading-term consequences for curves with complex multiplication, and that
+Burungale and Flach prove the full rank-zero formula for their abelian torsion-field class,
+whose rational descent applies to curves with complex multiplication over $\mathbb Q$;
+Section~1.3 of \src{20} then treats the rank-one case in this class by its pair identity
+after the rank-zero formula. The complex-multiplication class therefore had the rank and
+leading-term results before 19 December 2026, by the Iwasawa-theoretic main conjecture for
+imaginary quadratic fields together with the height and descent arguments, while the general
+case did not.
+\end{solution}
+\begin{solution}
+Theorem~1.1 of \src{20} states that if $s_q(E) \in \{0,1\}$ for some prime $q$, where
+$s_q(E) = \operatorname{corank}_{\mathbb Z_q}\operatorname{Sel}_{q^\infty}(E/\mathbb Q)$,
+then $r(E) = a(E) = s_q(E)$, the group $\Sha(E/\mathbb Q)$ is finite, and the leading-term
+formula (1.2) of \src{20}, which is \eqref{eq:ch15-refined}, holds, with no additional
+hypotheses on reduction, rational torsion, isogenies, complex multiplication, or residual
+Galois representations.
+
+By \eqref{eq:ch15-sl}, $s_l\ge r_{\mathrm{alg}}$ for every prime $l$. For the rank-three
+curve 5077a1, whose rank is $3$ in Table~\ref{tab:ch15-nine}, one therefore has $s_l\ge 3$
+at every prime $l$, so $s_q(E)\notin\{0,1\}$ for every prime $q$. The hypothesis fails at
+every prime and Theorem~1.1 gives no information about the leading coefficient of 5077a1.
+The same argument excludes every curve of rank at least $2$, including the rank-two curve
+389a1.
+\end{solution}

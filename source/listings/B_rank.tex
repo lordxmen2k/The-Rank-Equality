@@ -1,0 +1,43 @@
+\begin{listingpanel}{code/bsd.py  /  lines 155--193}
+\begin{Verbatim}[numbers=left, firstnumber=155, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+def rank_and_regulator(E, target=None, steps=9, select_steps=5, a_max=400, b_max=20,
+                       candidate_limit=36):
+    """Greedy independent points from a bounded search, saturated, and the regulator.
+
+    Independence is tested with the height pairing at shallow depth (cheap).  A
+    greedy basis can be a proper sublattice (3P instead of P, say), which would
+    multiply the regulator by the index squared; saturation replaces any basis
+    point by a searched n-th root for n = 2, 3, 5, 7 until none exists.
+    """
+    from weierstrass import _det
+    pts = E.search(a_max, b_max)[:candidate_limit]
+    basis = []
+    for P in pts:
+        trial = basis + [P]
+        G = [[E.pairing(X, Y, select_steps)[0] for Y in trial] for X in trial]
+        if _det(G) > 1e-3:
+            basis = trial
+        if target is not None and len(basis) >= target:
+            break
+        if len(basis) >= 4:
+            break
+    changed = True
+    while changed:
+        changed = False
+        for i, P in enumerate(basis):
+            for n in (2, 3, 5, 7):
+                for Q in pts:
+                    if E.mul(n, Q) == P:
+                        basis[i] = Q
+                        changed = True
+                        break
+                if changed:
+                    break
+            if changed:
+                break
+    if not basis:
+        return [], 1.0, 0.0
+    reg, err = E.regulator(basis, steps)
+    return basis, reg, err
+\end{Verbatim}
+\end{listingpanel}

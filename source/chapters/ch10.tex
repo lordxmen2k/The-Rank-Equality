@@ -1,0 +1,172 @@
+\chapter{From vanishing to points (Theorem 1.3)}
+\label{ch:10}
+\chapterlead{This chapter follows the reverse implication of the rank equality: if the first $m$ Taylor coefficients of $L(E,s)$ at $s=1$ vanish, then $E(\mathbb{Q})$ contains $m$ points independent modulo torsion. The construction begins over a finite field, where the count of points of a reduction becomes the intersection number of the diagonal with a graph of Frobenius on $C\times C$ and hence a coefficient of a quadratic form in two orders of vanishing. Varying those orders at fixed degree turns the coefficient into the analytic rank, and the ranks of the resulting Gram matrices produce as many orthogonal directions of translation, each of which yields a rational point. The chapter closes with what Theorem~1.3 does not assume and with the chapter map of Part~II of \src{5}.}
+
+\section{The reverse inequality}
+Let $E$ be an elliptic curve over $\mathbb{Q}$ and let $r_{\mathrm{an}}$ and $r_{\mathrm{alg}}$ be the analytic and algebraic ranks of Chapter~1. The preceding chapter followed Part~I of the manuscript, which proves $r_{\mathrm{alg}}\le r_{\mathrm{an}}$; here the other implication is at issue. \emph{Theorem 1.3 (Points from vanishing). If $c_j=0$ for $0\le j<m$, then $E(\mathbb{Q})$ contains $m$ points independent modulo torsion; thus $r_{\mathrm{an}}\le r_{\mathrm{alg}}$} \src{5}. Here $m$ is a non-negative integer, and independence is always understood modulo torsion \src{5}. The two inequalities are proved independently in \src{5}; the reverse direction occupies chapters 8 to 15 of that manuscript, and this chapter follows the sketch of Section~1.3.3.
+
+Two problems have to be solved: to make the order of vanishing visible in a dimension count, and to turn a direction of translation into a rational point of $E$, for a real vector in an inner-product space has no Weierstrass coordinates \src{5}. The manuscript answers the first by intersections on a surface over a finite field and the second in chapters 10 and 13 to 15; it constructs $r_{\mathrm{an}}$ independent points, from which any $m$ may be retained, and the empty list suffices when $r_{\mathrm{an}}=0$ \src{5}.
+
+
+
+\section{The diagonal and the graph of Frobenius}
+Let $p$ be a prime of good reduction and put $C=E_{\mathbb{F}_p}$; write $A(p^j)=1+p^j-\#C(\mathbb{F}_{p^j})$ for $j\ge1$, so that $A(p)=a_p$ \src{5}. Let $F$ denote the $p$-power Frobenius morphism\idx{Frobenius morphism} of $C$. On the surface $S=C\times C$ we consider the diagonal $\Gamma_0$ and, for each $j\ge1$, the graph $\Gamma_j$ of the $j$-th power $F^j$; the graph is the image of the section $Y\mapsto(F^jY,Y)$ of the second projection $C\times C\to C$. Let
+\begin{equation}\label{eq:ch10-fibres}
+ H=C\times\{O\}, \qquad V=\{O\}\times C,
+\end{equation}
+the fibres of the two projections through the origin. Both are fibres of morphisms from a surface to a curve, so their self-intersections vanish, and they meet transversely at $(O,O)$:
+\begin{equation}\label{eq:ch10-selfints}
+ H^2=V^2=0, \qquad H\cdot V=1 .
+\end{equation}
+The intersection pairing extends bilinearly; for two curves without common components it is the sum over the common points of the lengths of the local rings, and this is the intersection number\idx{intersection number} used below.
+
+The diagonal and $\Gamma_j$ meet where $X=Y$ and $X=F^jY$, that is at the points of $C(\mathbb{F}_{p^j})$, since the fixed points of $F^j$ are exactly the points rational over $\mathbb{F}_{p^j}$. In a local parameter at the origin the graph has equation $x=y^{p^j}$ \src{5}; at a common point the two local equations are $x-y$ and $x-y^{p^j}$, and $y-y^{p^j}$ has simple zeros in characteristic $p$; equivalently, the differential of $F^j$ vanishes \src{5}. Hence
+\begin{equation}\label{eq:ch10-gammagamma}
+ \Gamma_0\cdot\Gamma_j=\#C(\mathbb{F}_{p^j}).
+\end{equation}
+The graph meets $H$ only at $(O,O)$, for $Y=O$ forces $X=F^jO=O$. In the local equation $x=y^{p^j}$, setting $y=0$ gives a simple zero, whereas setting $x=0$ gives a zero of order $p^j$ \src{5}. Thus
+\begin{equation}\label{eq:ch10-gammafibres}
+ \Gamma_j\cdot H=1, \qquad \Gamma_j\cdot V=p^j,
+\end{equation}
+and for $j=0$ both numbers are $1$.
+
+Viewed over the second factor, the graph is the image of the section $Y\mapsto(F^jY,Y)$; at the generic point $\eta$ of $C$ it gives the rational point $F^j\eta\in C(\mathbb{F}_p(C))$ \src{5}. In the function-field analogue the same surface carries both the rational points and the counts over finite fields \src{5}.
+
+\section{A quadratic form in orders of vanishing}
+The divisor $\Gamma_0$ and the divisor $\Gamma_j$ meet in $\#C(\mathbb{F}_{p^j})$ points, and neither is orthogonal to the fibre classes. Subtract from each the components along the fibres to isolate the part that carries the count:
+\begin{equation}\label{eq:ch10-classes}
+ x=\Gamma_0-H-V, \qquad y_j=\Gamma_j-p^jH-V .
+\end{equation}
+Both classes are orthogonal to $H$ and to $V$: expanding with \eqref{eq:ch10-selfints}, \eqref{eq:ch10-gammagamma} and \eqref{eq:ch10-gammafibres} gives $x\cdot H=x\cdot V=y_j\cdot H=y_j\cdot V=0$. Their mutual intersection is
+\begin{equation}\label{eq:ch10-intersection}
+ x\cdot y_j=\#C(\mathbb{F}_{p^j})-1-p^j=-A(p^j).
+\end{equation}
+The number $-A(p^j)$ is thus an intersection number on $C\times C$; since the coefficient of $p^{-js}$ in $L'(E,s)/L(E,s)$ is $-A(p^j)\log p$ \src{5}, the analytic data of the Euler product are visible on the surface.
+
+Let now $a,b$ be non-negative integers and consider the divisor $a\Gamma_0+b\Gamma_j$, the vanishing condition of order $a$ along the diagonal and of order $b$ along the graph. The degree attached to it is $\tfrac12(a\Gamma_0+b\Gamma_j)^2$. Since the canonical class of $C\times C$ is trivial and $\Gamma_0,\Gamma_j$ are elliptic, adjunction gives $\Gamma_0^2=\Gamma_j^2=0$. Consequently
+\begin{equation}\label{eq:ch10-quadratic}
+ \begin{aligned}
+ \tfrac12(a\Gamma_0+b\Gamma_j)^2
+ &= \tfrac12a^2\Gamma_0^2+ab(\Gamma_0\cdot\Gamma_j)+\tfrac12b^2\Gamma_j^2 \\
+ &= ab\,\#C(\mathbb{F}_{p^j}).
+ \end{aligned}
+\end{equation}
+The point count is thus the coefficient of $ab$ in a quadratic form in the two orders of vanishing, as the sketch in \src{5} says.
+
+\begin{findingbox}[Intersections become inner products]
+After the two fibre classes are removed, the intersection number of the diagonal with the graph of $F^j$ is $\#C(\mathbb{F}_{p^j})-1-p^j=-A(p^j)$, and the self-intersection $\tfrac12(a\Gamma_0+b\Gamma_j)^2$ is a quadratic form in the two orders of vanishing whose mixed coefficient is $\#C(\mathbb{F}_{p^j})$. Varying two orders of vanishing together therefore produces cross terms; the polar form of the quadratic form is read off as an inner product \src{5}.
+\end{findingbox}
+
+\section{Varying the vanishing at fixed degree}
+The task of the argument is to make the coefficient of this quadratic form visible in a dimension count. In the arithmetic analogue one increases some orders of vanishing and decreases others in proportion to a parameter $t$, keeping both scalar degrees fixed \src{5}. In the plane model these are the degrees in the two variables; in the arithmetic setting they are two widths $w_1,w_2$, and the coupling is measured by a mixed degree $q$ \src{5}.
+
+The manuscript computes the loss of dimension from a determinant. Let $D$ be the Hermitian matrix whose off-diagonal entries are the mixed degrees and whose diagonal entries are the remaining widths divided by $r_{\mathrm{an}}$. In two variables the determinant whose $r_{\mathrm{an}}$-th power governs the limiting rank is, before the power is taken,
+\begin{equation}\label{eq:ch10-det2}
+ 1+u_1D_{11}+u_2D_{22}+u_1u_2\bigl(D_{11}D_{22}-|D_{12}|^2\bigr).
+\end{equation}
+On multiplying $r_{\mathrm{an}}$ copies, the coefficient of $u_1u_2$ receives one contribution from each single copy and one from each pair of distinct copies; the limiting rank is therefore
+\begin{equation}\label{eq:ch10-rank2}
+ r_{\mathrm{an}}^2D_{11}D_{22}-r_{\mathrm{an}}|D_{12}|^2=w_1w_2-r_{\mathrm{an}}|q|^2,
+\end{equation}
+with $D_{11}=w_1/r_{\mathrm{an}}$, $D_{22}=w_2/r_{\mathrm{an}}$ and $D_{12}=q$ \src{5}. Thus the loss in dimension from coupling the two variables is $r_{\mathrm{an}}|q|^2$: the coupling costs the square of its size, and the coefficient of that square is the order of vanishing \src{5}.
+
+For the application one takes the mixed degree real, $q=t$, and varies the orders of vanishing in proportion to $t$ while the two scalar degrees are held fixed \src{5}. The quadratic term then tends to $r_{\mathrm{an}}t^2$ by Theorem~1.10 of the companion paper \src{8}, as \src{5} reports it; and for small $t$ the normalised loss in dimension has the same limit \src{5}. The coefficient of the square of the variation is therefore the analytic rank.
+
+\section{Gram matrices and independence}
+A matrix of pairwise pairings detects independence. If $v_1,\dots,v_m$ are vectors in a real inner-product space and $B$ is the pairing, the Gram matrix\idx{Gram matrix} is $G_{ij}=B(v_i,v_j)$; its determinant is the squared volume of the parallelepiped spanned by the vectors, and it is non-zero exactly when the vectors are independent. In the finite model of this criterion used in the book, the computation is exact over $\mathbb{Q}$. The listing that follows is lines 182--192 of \texttt{code/flags.py}, where \texttt{gram} builds the matrix and \texttt{independent} tests its determinant.
+\begin{equation}\label{eq:ch10-gramdet}
+ \begin{aligned}
+ G &= \begin{pmatrix} B(v_1,v_1) & B(v_1,v_2) \\ B(v_2,v_1) & B(v_2,v_2) \end{pmatrix}, \\
+ \det G &= B(v_1,v_1)B(v_2,v_2)-B(v_1,v_2)^2 .
+ \end{aligned}
+\end{equation}
+
+\listing{G_gram}
+
+The two functions are exercised in the selftest of the same file (lines 217--221 of \texttt{code/flags.py}): for $v_1=(1,0,0)$, $v_2=(1,1,0)$ and $v_3=(2,1,0)$ with the standard pairing, the determinant of the Gram matrix of $v_1,v_2$ is $1$, while that of $v_1,v_2,v_3$ is $0$, because $v_3=v_1+v_2$. The criterion \eqref{eq:ch10-gramdet} is the elementary linear algebra behind the phrase, used more than once in this book, that a nonsingular matrix of pairwise intersections certifies independence \src{5}.
+
+Imposing conditions on several pairs of variables at once produces a matrix of pairwise intersections; varying two conditions together yields cross terms, and these are the inner products $B(e_i,e_j)$ \src{5}. The matrix obtained has real rank at most $4r_{\mathrm{an}}$, since each quaternion label provides four coordinates \src{5}; the mean matrix does not suffice, since the matrix $(\xi_i\xi_j)$ of independent uniform signs has mean the identity and rank one \src{5}. Instead a second moment is computed. For the Gram matrix $G_m$ of $m$ rows, and its largest eigenvalues $\lambda_1,\dots,\lambda_{4r_{\mathrm{an}}}$ after division by $m$, the estimate of Lemma~10.80 of \src{5} gives
+\begin{equation}\label{eq:ch10-secondmoment}
+ \mathbb{E}\sum_{i=1}^{4r_{\mathrm{an}}}\bigl(\lambda_i-\tfrac14\bigr)^2=O(1/m),
+\end{equation}
+and each missing direction would contribute $(0-\tfrac14)^2=\tfrac1{16}$ to the sum \src{5}. Hence the rank is $4r_{\mathrm{an}}$ with positive probability for large $m$; since there are only finitely many choices of $4r_{\mathrm{an}}$ rows, some fixed choice gives a basis on an event of positive probability \src{5}.
+
+Two further steps convert such a basis into directions for the given curve. Bases obtained on different factors need not agree; changes of basis satisfy a cocycle identity and are factored into terms defined on the individual factors, which gives common coordinates for the translations \src{5}. Then a second quaternion action, compatible with Frobenius, commutes with the phase action; since the tensor product of the quaternion algebra with its opposite is $M_4(\mathbb{R})$, the space splits into four isometric summands, and one takes $r_{\mathrm{an}}$ orthonormal vectors in the first \src{5}. The ranks of the Gram matrices thus produce $r_{\mathrm{an}}$ orthogonal directions.
+
+\begin{caveatbox}[The finite model again]
+The functions of \texttt{code/flags.py} decide the determinant criterion for a finite list of vectors over $\mathbb{Q}$. They do not compute the matrices of the argument: those are real Gram matrices built from mixed degrees, and their nonsingularity rests on the second-moment estimate \eqref{eq:ch10-secondmoment} and on the choice of a favourable list of rows. The listing fixes the meaning of independence used in the proof; it is not a verification of the proof.
+\end{caveatbox}
+
+\section{From a direction to a point}
+Let $e_1,\dots,e_r$ be the orthogonal directions constructed above, with $r=r_{\mathrm{an}}$. Each must yield a point of $E(\mathbb{Q})$, and the points must be independent modulo torsion. The construction occupies chapters 13 to 15 of \src{5}; the steps that bear on the logic of this chapter are the following.
+
+\emph{Recognising a point.} Let $L$ be a line bundle of degree $b\ge3$ on $E_{\mathbb{Q}}$. The sections of $L$ vanishing at a point $P$ form a hyperplane in $H^0(E,L)$, and the line spanned by evaluation at $P$ in $H^0(E,L)^\vee$ determines $P$ \src{5}. If instead one is given a non-zero linear functional on $H^0(E,L)$ which depends only on the first $k$ Taylor coefficients at an unknown point $P$, and $2k<b$, then the functional determines $P$. Indeed, for $Q\ne P$ Riemann--Roch gives a surjection
+\begin{equation}\label{eq:ch10-riemannroch}
+ H^0(E,L)\longrightarrow H^0(kP,L|_{kP})\oplus H^0(kQ,L|_{kQ}),
+\end{equation}
+since $\deg L(-kP-kQ)>0$, so the two expansions may be prescribed independently, and a functional depending only on the first and also only on the second would be zero \src{5}. For each direction $e_i$ the manuscript constructs the arithmetic analogue of a non-zero subspace of $H^0(E,L)^\vee$ all of whose functionals depend on the first few Taylor coefficients at a single point $P_i$ \src{5}.
+
+\emph{Finding the point.} For a variable of width $w$, translation by an integer $t_i$ in the direction $e_i$ replaces the quadratic form $w\|Z\|^2$ by $w\|Z-t_ie_i\|^2$ in the formula for the slope, the arithmetic degree divided by the rank (Theorem~13.6 of \src{5}); the slope is minus the minimum over $Z$, and each form alone has minimum zero \src{5}. One first finds large integers $t_i$ for which the translates nearly return to the origin at one good prime $p$; the packing theorem of \src{7} gives two sums whose actions are close when tested at all torsion points, and their difference gives the return \src{5}. In each direction one obtains a subbundle of positive rank whose reduction at $p$ is close to the functionals supported at the origin \src{5}.
+
+At a second large prime $\ell$, Frobenius relates the subbundles at widths $n$ and $\ell n$; on points, for a Weierstrass coordinate $u$, the relation reads $u(X)=u(Y)^{\ell}$ \src{5}. Comparing both variables with a third variable $Z$ along the diagonal turns the relation into $u(Z)=u(Z)^{\ell}$, which forces $u(Z)\in\mathbb{F}_{\ell}$; on the subbundle in the third variable the test kills at least 98 per cent of the local length once the third width is large enough (Lemma~15.12 of \src{5}). For the $x$-coordinate the congruences are met by a single binary form of degree $h$, pulling back to a section of $\mathcal{O}_E(2h[O])$ because $x$ has a double pole at $O$. If each multiplication map were injective in characteristic zero the large kernels on reduction would force the slope to increase, but its lower bound grows with $\ell(\log\ell)/\ell$, whose sum diverges, whereas the slope is bounded above \src{5}. At the first failure of injectivity the kernel is supported on the zeros of the section; choose a zero $P_i$ at which the projection of the kernel is non-zero. The diagonal comparison shows that the subbundle is supported at $P_i$ (Lemma~15.14 of \src{5}), and its functionals depend only on the first $k$ Taylor coefficients at $P_i$ with $2k<\deg L$; so $P_i$ is determined uniquely, independently of the finite set of primes \src{5}.
+
+\emph{Rationality and independence.} Now vary $\ell$ with $P_i$ fixed. Unless $P_i=O$, let $K$ be the field generated by either affine coordinate and put $d=[K:\mathbb{Q}]$. The same 98 per cent bound forces at least $0.98d$ places of degree one over every sufficiently large $\ell$ (Lemma~15.15 of \src{5}); if $d>1$ there are at least two such places at every one of these primes, which contradicts the bound $O_K(X)$ for the number of ideals of norm at most $X$ \src{5}. Thus both coordinates are rational. Finally, clearing torsion in a dependence relation would give $\sum_i v_iP_i=O$ for a non-zero $v\in\mathbb{Z}^r$. Pulling back a section of $\mathcal{O}_E(2[O])$ with divisor $2[O]$ by the sum map $E^r\to E$, $(z_i)\mapsto\sum_i v_iz_i$, gives a section vanishing at $(P_i)$, a power of which vanishes on the product of the thickenings; in the slope calculation this adds a positive multiple of $\|\sum_i v_iZ_i\|^2$, whose common minimum is at $Z_i=t_ie_i$ \src{5}. Comparing the new minimum with the slope bound at $p$ gives
+\begin{equation}\label{eq:ch10-independence}
+ \sum_i t_i^2v_i^2=\Bigl\|\sum_i v_it_ie_i\Bigr\|^2\ll_r R\sum_i v_i^2,
+\end{equation}
+as in the proof of Theorem~15.1 of \src{5}. Since $t_i^2/R$ was chosen large for every $i$, this is impossible. Hence $P_1,\dots,P_r$ are independent modulo torsion \src{5}, and Theorem~1.3 follows.
+
+The step uses the vanishing of the pairwise inner products of the $e_i$: the form $\|\sum_i v_it_ie_i\|^2$ is then the sum $\sum_i v_i^2t_i^2$ of the squares, with no mixed terms.
+
+\section{What Part II does not need}
+The statement of Theorem~1.3 has no hypothesis on $E$ beyond the vanishing of the coefficients: $E$ is an arbitrary elliptic curve over $\mathbb{Q}$, with no restriction on reduction, torsion, isogenies or complex multiplication \src{5}. Nothing in the proof of Part~II depends on Part~I \src{5}, and neither proof uses finiteness of the Tate--Shafarevich group \src{5}. The Dedekind zeta theorem enters through the companion paper \src{8}, to which the prefix I in Part~II of \src{5} refers, and the companion is used where a count of primes or of places is needed. The one auxiliary object the construction introduces, the auxiliary elliptic curve\idx{auxiliary elliptic curve} of Chapter~10 of \src{5}, is part of the construction and not a hypothesis on $E$: the vectors of a basis represent marks on it, and the degrees of line bundles pulled back by sums of marks measure the squared lengths of the corresponding sums of vectors \src{5}.
+
+Part~II has two stages: chapters 8 to 12 read the order of vanishing from a count of sections and construct that many orthogonal directions of translation, and chapters 13 to 15 construct a point of the given curve in each direction and prove that the points are rational and independent modulo torsion \src{5}. The table lists the chapters of Part~II with the titles printed in the contents of \src{5}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{The chapters of Part II of the paper, with the titles printed in its contents.}\label{tab:ch10-part2}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{0.08\textwidth}P{0.86\textwidth}@{}}
+\toprule
+Chapter & Title \\
+\midrule
+8 & The order of vanishing in a count of sections \\
+9 & Recovering degrees by varying the vanishing conditions \\
+10 & Counting independent translations on an auxiliary elliptic curve \\
+11 & Translation of vanishing conditions on the elliptic curve \\
+12 & A basis compatible with Frobenius \\
+13 & The cost of translating several variables together \\
+14 & Local conditions for recovering a point \\
+15 & Construction of independent rational points \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Chapter~16 of \src{5}, on applications of the rank formula, lies outside the table because it is not used in the proof of Theorem~1.3; some of its consequences are taken up in Chapter~11.
+
+\section{Exercises}
+\begin{exercise}
+Let $C$ be an elliptic curve over $\mathbb{F}_p$ and let $F$ be the $p$-power Frobenius. With $H=C\times\{O\}$, $V=\{O\}\times C$ and $\Gamma_j$ the graph of $F^j$ on $C\times C$, use a local parameter at $O$ in which $\Gamma_j$ has equation $x=y^{p^j}$ to compute $H^2$, $V^2$, $H\cdot V$, $\Gamma_j\cdot H$ and $\Gamma_j\cdot V$. Explain why the two last numbers are $1$ and $p^j$.
+\end{exercise}
+\begin{exercise}
+On $C\times C$ use $\Gamma_0\cdot\Gamma_j=\#C(\mathbb{F}_{p^j})$ together with $\Gamma_0\cdot H=\Gamma_0\cdot V=\Gamma_j\cdot H=1$ and $\Gamma_j\cdot V=p^j$ to verify
+\[
+ \begin{aligned}
+ (\Gamma_0-H-V)\cdot(\Gamma_j-p^jH-V)
+ &=\#C(\mathbb{F}_{p^j})-1-p^j \\
+ &=-A(p^j).
+ \end{aligned}
+\]
+Check also that both classes are orthogonal to $H$ and to $V$.
+\end{exercise}
+\begin{exercise}
+Let $\Delta$ and $\Gamma$ be divisors on a smooth surface. Expand $\tfrac12(a\Delta+b\Gamma)^2$ and identify the term linear in both $a$ and $b$. For $\Delta=\Gamma_0$ and $\Gamma=\Gamma_j$ on $C\times C$, show that $\Delta^2=\Gamma^2=0$ (adjunction, with trivial canonical class) and conclude that $\tfrac12(a\Delta+b\Gamma)^2=ab\,\#C(\mathbb{F}_{p^j})$.
+\end{exercise}
+\begin{exercise}
+For two vectors $u,v$ in a real inner-product space write the $2\times2$ Gram matrix $G$ and show that $\det G=B(u,u)B(v,v)-B(u,v)^2$ and that $\det G\ne0$ if and only if $u$ and $v$ are independent. Compute $G$ and $\det G$ for $u=(1,0,0)$, $v=(1,1,0)$ with the standard pairing, and compare with the Gram determinant of $u$, $v$ and $u+v$.
+\end{exercise}
+\begin{exercise}
+Explain why $r$ pairwise orthogonal non-zero vectors in a real inner-product space are linearly independent. Then explain why the same argument, applied through the positive definiteness of the canonical height pairing on $E(\mathbb{Q})\otimes\mathbb{R}$, shows that $r$ points recovered from pairwise orthogonal directions are independent modulo torsion.
+\end{exercise}

@@ -1,0 +1,15 @@
+\begin{listingpanel}{lean/ComparatorChallenges/TateDivisorsSurface.lean  /  lines 337--347}
+\begin{Verbatim}[numbers=left, firstnumber=337, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+/-- Integral divisor classes span the geometric Frobenius invariants in
+`H²(X̄, ℤ_ℓ(1))` in dimension at most two. -/
+theorem Comparator.tate_divisors_surface_integral :
+  ∃ P : Picard, ∀ (ℓ : ℕ) [Fact ℓ.Prime], ∃ T : Kummer P ℓ,
+    ∀ (k : Type) [Field k] [Finite k]
+      (X : Scheme.{0}) (f : X ⟶ Spec (.of k)) [Smooth f],
+    Projective f → Order.krullDim X ≤ 2 →
+    ∀ (Ω : Type) [Field Ω] [Algebra k Ω] [IsAlgClosure k Ω] (h : (ℓ : k) ≠ 0),
+    Set.range (cycleZ f Ω T h) =
+      {x | T.pullZ (galMap f (geometric k Ω)) x = x} := by
+  sorry
+\end{Verbatim}
+\end{listingpanel}

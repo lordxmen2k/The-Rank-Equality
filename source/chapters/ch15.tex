@@ -1,0 +1,311 @@
+\chapter{The leading coefficient left open}
+\label{ch:15}
+\chapterlead{The release of 19 December 2026 proves that the rank of $E(\mathbb Q)$ equals the
+order of vanishing of $L(E,s)$ at $s=1$ for every elliptic curve over $\mathbb Q$, and states
+that it does not determine the leading Taylor coefficient in general. This chapter sets out
+the refined formula in the conventions of the papers, records what Section~1.2 of the main
+manuscript reports as known before that date, and describes the paper of 7 October 2026 that
+proves the full leading-term formula whenever the full $q$-power Selmer group has corank zero
+or one at some prime $q$. It relates the Selmer corank to the rank through the Kummer
+sequence, evaluates the quotient of the refined formula for the nine curves of Chapter~7, and
+states what a proof in general would still require.}
+
+\section{The refined formula and its conventions}
+\idx{refined Birch and Swinnerton-Dyer conjecture}%
+Let $E$ be an elliptic curve over $\mathbb Q$. Write
+$r_{\mathrm{alg}} = \operatorname{rank} E(\mathbb Q)$ and
+$r_{\mathrm{an}} = \operatorname{ord}_{s=1} L(E,s)$, and let
+$c_j = L^{(j)}(E,1)/j!$ be the Taylor coefficients of $L(E,s)$ at the centre. The coefficient
+that the refined conjecture undertakes to evaluate is
+\begin{equation}\label{eq:ch15-cr}
+  c_r = \frac{L^{(r)}(E,1)}{r!},
+\end{equation}
+where $r = r_{\mathrm{alg}}$ when the rank equality holds, so that $c_r$ is the first non-zero
+coefficient. In the conventions of Section~1.1 of the companion paper of 7 October 2026
+\src{20} and of the manuscript of 19 December 2026 \src{5}, the refined formula reads
+\begin{equation}\label{eq:ch15-refined}
+  c_{r_{\mathrm{alg}}} = \frac{L^{(r_{\mathrm{alg}})}(E,1)}{r_{\mathrm{alg}}!}
+  = \frac{\Omega\, \operatorname{Reg}\, \lvert\Sha(E)\rvert\, \prod_p c_p}
+         {\bigl|E(\mathbb Q)_{\mathrm{tors}}\bigr|^2}.
+\end{equation}
+The real period $\Omega$ is the integral of $\lvert\omega\rvert$ over all of $E(\mathbb R)$
+and includes both connected components when there are two; the regulator
+$\operatorname{Reg}$ is the determinant of the height pairing on a basis of the full free group
+$E(\mathbb Q)/E(\mathbb Q)_{\mathrm{tors}}$, taken to be $1$ in rank zero; the product
+$\prod_p c_p$ runs over all finite primes and therefore includes the factors at the primes
+dividing $2\Delta$; and $\Sha(E)$ is the Tate--Shafarevich group.
+
+Wiles's official description of the problem \src{19} states the same prediction in Remark~1
+in a different normalisation, with the completed $L$-series in place of the Taylor coefficient
+and with the real-component factor displayed separately:
+\begin{equation}\label{eq:ch15-cstar}
+  c^{*} = \frac{\lvert\Sha(E)\rvert\, R_\infty\, w_\infty \prod_{p\mid 2\Delta} w_p}
+  {\bigl|C(\mathbb Q)_{\mathrm{tors}}\bigr|^2}.
+\end{equation}
+Equations \eqref{eq:ch15-refined} and \eqref{eq:ch15-cstar} are one prediction written in two
+conventions; the book uses \eqref{eq:ch15-refined} throughout and keeps \eqref{eq:ch15-cstar}
+for comparison with \src{19}. The release does not prove \eqref{eq:ch15-refined}. The
+manuscript says of the coefficient, \emph{We do not determine $c_{r_{\mathrm{alg}}}$ in
+general} \src{5}; the preprint README says that the result \emph{leaves the leading coefficient
+undetermined in general} \src{10}; and the history note of the repository records the same
+limit \src{2}. The rank equality fixes the exponent in the Taylor expansion and nothing about
+the value of the first non-zero term.
+
+\section{What was known before 19 December}
+\idx{Selmer group}%
+Section~1.2 of the manuscript of 19 December 2026 \src{5} surveys the earlier results in low
+rank. The account below follows that survey and, where it adds detail, Section~1.2 of the
+paper of 7 October 2026 \src{20}. The papers name classical theorems of the literature; this
+edition reports them as the papers report them and does not supply bibliographic identifiers
+that it has not itself verified.
+
+\emph{Complex multiplication.} Section~1.2 of \src{5} records that in the case of complex
+multiplication Coates and Wiles related nonvanishing of the $L$-series at the centre to
+finiteness of the group of rational points, and it cites Rubin for finiteness of the
+Tate--Shafarevich group in that setting. Section~1.2 of \src{20} adds that Rubin's
+main-conjecture theorem for imaginary quadratic fields gives leading-term consequences for
+curves with complex multiplication, and that Burungale and Flach prove the full rank-zero
+formula for their abelian torsion-field class, whose rational descent applies to curves with
+complex multiplication over $\mathbb Q$. In this class the extra endomorphisms make the
+Iwasawa-theoretic main conjecture available, and the leading-term formula was accordingly
+known in rank zero before the release; Section~1.3 of \src{20} disposes of the rank-one case
+in this class by its pair identity after the rank-zero formula is used. The attribution in
+these sentences is the papers' own.
+
+\emph{Ranks zero and one.} Over a suitable imaginary quadratic field $K$, Section~1.2 of
+\src{5} reports, the Gross--Zagier formula relates $L'(E/K,1)$ to the height of a Heegner
+point, and Kolyvagin's Euler system gives bounds for the rank and for the Tate--Shafarevich
+group when that point has infinite order. Choosing the quadratic twist according to the
+analytic rank makes the derivative of $L(E/K,s)$ non-zero, and the Gross--Zagier--Kolyvagin
+theorem then gives $r_{\mathrm{alg}} = r_{\mathrm{an}}$ and the finiteness of $\Sha(E/\mathbb
+Q)$ for $r_{\mathrm{an}} \le 1$. Kato's Euler system relates special values of the
+$L$-function to Selmer groups. These results supply the rank equality and finiteness in low
+rank, but, as Section~1.2 of \src{20} puts it, their rank and finiteness conclusions do not by
+themselves identify every prime valuation of the leading term.
+
+\emph{The majority of curves by height.} Section~1.2 of \src{5} reports that Bhargava, Skinner
+and Zhang proved the rank equality for a majority of elliptic curves over $\mathbb Q$ ordered
+by height. The numerical evidence discussed in \src{19} and the tables cited in \src{5} had
+supported both the rank equality and the predicted value of $c_r$ over the ranges that had
+been computed. Evidence of this kind is not a theorem: it concerns a finite sample, selected
+in a manner that the report of it does not always make precise.
+
+\emph{Parity.} Section~1.2 of \src{5} reports the parity theorem of T. Dokchitser and
+V. Dokchitser: if the $2$- and $3$-primary parts of $\Sha(E/\mathbb Q(E[2]))$ are finite, then
+$r_{\mathrm{alg}} \equiv r_{\mathrm{an}} \pmod{2}$. A parity statement constrains the two
+ranks modulo $2$ and says nothing about the leading coefficient.
+
+\section{The theorem of 7 October 2026}
+The paper \emph{Exact Birch--Swinnerton-Dyer Formula from Low Selmer Corank} is dated
+7 October 2026 and runs to 94 pages in the repository \src{20}. Let $E$ be an elliptic curve
+over $\mathbb Q$, let $q$ be a prime, and let $\operatorname{Sel}_{q^\infty}(E/\mathbb Q)$ be
+the full $q$-power Selmer group formed with the local Kummer images at every place. Write
+\begin{equation}\label{eq:ch15-sq}
+  s_q(E) = \operatorname{corank}_{\mathbb Z_q} \operatorname{Sel}_{q^\infty}(E/\mathbb Q),
+  \qquad
+  s_q(E) \in \{0,1\},
+\end{equation}
+for the hypothesis of the theorem, and write $a(E) = \operatorname{ord}_{s=1} L(E,s)$ and
+$r(E) = \operatorname{rank} E(\mathbb Q)$. Theorem~1.1 of \src{20} states that if
+$s_q(E) \in \{0,1\}$ for some prime $q$, then
+\begin{equation*}
+  r(E) = a(E) = s_q(E), \qquad \lvert\Sha(E/\mathbb Q)\rvert < \infty,
+\end{equation*}
+and the leading-term formula (1.2) of \src{20} holds; that formula is
+\eqref{eq:ch15-refined} with $r = r(E)$ and with the normalisations of Section~1.1 of
+\src{20} recorded above. The paper states that there are no additional hypotheses on
+reduction, rational torsion, isogenies, complex multiplication, or residual Galois
+representations \src{20}.
+
+Two limitations of the theorem determine its place in the present chapter. First, it is
+conditional on the Selmer corank: the paper says explicitly that the low-corank hypothesis is
+essential and is not replaced by a hypothesis on the Mordell--Weil rank alone \src{20}. A
+curve for which $s_l(E) \ge 2$ at every prime $l$ satisfies \eqref{eq:ch15-sq} at no prime, and
+Theorem~1.1 then says nothing about its leading coefficient. Second, by the Kummer sequence of
+the next section one always has $s_l(E) \ge r(E)$; hence every curve of rank at least $2$ has
+Selmer corank at least $2$ at every prime and lies outside the scope of the theorem. For a
+curve of rank $3$ the corank is at least $3$ at every prime. The theorem is therefore, in
+effect, a theorem about curves of rank zero or one whose Selmer corank is $0$ or $1$ at some
+prime. The paper also describes its own inputs: the rank and finiteness assertions are the
+unrestricted low-corank converse of one companion result, the two-primary leading-term equality
+is supplied by another, and the new assertion is the exact valuation of the leading-term
+formula at every odd prime, independently of the prime $q$ in the hypothesis \src{20}.
+
+\section{The Kummer sequence and the Selmer corank}
+\idx{Kummer sequence}%
+For a prime $l$ and an integer $n \ge 1$, the Kummer sequence gives a short exact sequence of
+abelian groups
+\begin{equation}\label{eq:ch15-kummer}
+  0 \longrightarrow E(\mathbb Q)/l^n E(\mathbb Q)
+  \longrightarrow \operatorname{Sel}_{l^n}(E/\mathbb Q)
+  \longrightarrow \Sha(E/\mathbb Q)[l^n] \longrightarrow 0,
+\end{equation}
+where $\Sha(E/\mathbb Q)[l^n]$ is the $l^n$-torsion subgroup of the Tate--Shafarevich group.
+Passing to the direct limit over $n$ and using $E(\mathbb Q) \otimes \mathbb Q_l/\mathbb Z_l
+\cong (\mathbb Q_l/\mathbb Z_l)^{r_{\mathrm{alg}}}$ gives
+$0 \to E(\mathbb Q)\otimes\mathbb Q_l/\mathbb Z_l \to
+\operatorname{Sel}_{l^\infty}(E/\mathbb Q) \to \Sha(E/\mathbb Q)[l^\infty] \to 0$; this is
+equation (2.1) of \src{20}, with the prime there denoted $p$. The corank of a cofinitely
+generated $\mathbb Z_l$-module is the $\mathbb Z_l$-rank of its Pontryagin dual, and rank is
+additive on short exact sequences of finitely generated $\mathbb Z_l$-modules. Hence
+\begin{equation}\label{eq:ch15-sl}
+  s_l = r_{\mathrm{alg}} +
+  \operatorname{corank}_{\mathbb Z_l} \Sha(E/\mathbb Q)[l^\infty].
+\end{equation}
+The formula is displayed in Section~1.2 of \src{5}; the level of precision of this section is
+that of the two papers, and the derivation from \eqref{eq:ch15-kummer} is the standard one.
+
+Three consequences are used in what follows. The corank of $\Sha(E/\mathbb Q)[l^\infty]$
+is a non-negative integer, so \eqref{eq:ch15-sl} gives $s_l \ge r_{\mathrm{alg}}$ for every
+prime $l$. The $l$-power Selmer group is a cofinitely generated $\mathbb Z_l$-module, and
+$\Sha(E/\mathbb Q)[l^\infty]$ is a quotient of it, hence also cofinitely generated; a
+cofinitely generated $\mathbb Z_l$-module has corank zero exactly when it is finite.
+Consequently $s_l = r_{\mathrm{alg}}$ if and only if $\Sha(E/\mathbb Q)[l^\infty]$ is
+finite, so a Selmer corank equal to the rank pins the $l$-primary part of $\Sha$. Finally, if
+$s_q(E) = 0$ or $1$, then $r_{\mathrm{alg}} \le s_q(E) \le 1$, which is why the hypothesis
+\eqref{eq:ch15-sq} pins the rank to $0$ or $1$; and when finiteness of
+$\Sha(E/\mathbb Q)[q^\infty]$ is also known, \eqref{eq:ch15-sl} identifies $s_q(E)$ with
+$r_{\mathrm{alg}}$ exactly.
+
+\section{The nine-curve evaluation}
+\idx{Tamagawa number}%
+The rest of the chapter returns to the nine curves of Chapter~7. The routine \texttt{analyse}
+of \texttt{code/bsd.py} (lines 199--223) computes both sides of \eqref{eq:ch15-refined}: the
+analytic rank and the leading coefficient on lines 205--206, the regulator and torsion on
+lines 207--208, the period on line 209, the product of the local factors on lines 210--212,
+and the quotient on line 214. The listing below was printed earlier in Chapter~7 and is
+repeated here because the quantity at issue is the one that it computes.
+
+\listing{B_analyse}
+
+Table~\ref{tab:ch15-nine} records the outcome for the nine curves. The first three columns and
+the last are from the main table of Chapter~7; the column of the arithmetic product is formed
+from the printed values of $\Omega$, $\operatorname{Reg}$ and $\prod_p c_p$, and the column of
+$\lvert\mathrm{tors}\rvert^2$ is the square of the printed torsion order.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{The nine curves: rank, leading coefficient, arithmetic product and quotient. The
+product is formed from the printed values of $\Omega$, $\operatorname{Reg}$ and $\prod_p c_p$;
+the quotient is the analytic coefficient multiplied by $\lvert\mathrm{tors}\rvert^2$ and
+divided by that product.}
+\label{tab:ch15-nine}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+curve & $r$ & $c_r$ & $\Omega\operatorname{Reg}\prod_p c_p$ & $\lvert\mathrm{tors}\rvert^2$
+& quotient \\
+\midrule
+11a1   & 0 & 0.25384186 & 6.34604650 & 25 & 1.00000 \\
+17a1   & 0 & 0.38676994 & 6.18831900 & 16 & 1.00000 \\
+19a1   & 0 & 0.45325324 & 4.07927919 & 9  & 1.00000 \\
+37a1   & 1 & 0.30599977 & 0.30599978 & 1  & 1.00000 \\
+43a1   & 1 & 0.34352397 & 0.34352541 & 1  & 1.00000 \\
+53a1   & 1 & 0.43586382 & 0.43586722 & 1  & 0.99999 \\
+61a1   & 1 & 0.48567365 & 0.48567536 & 1  & 1.00000 \\
+389a1  & 2 & 0.75931650 & 0.75932443 & 1  & 0.99999 \\
+5077a1 & 3 & 1.73184990 & 1.73185680 & 1  & 1.00000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The quotient is $1.00000$ in seven rows and $0.99999$ in the rows for 53a1 and 389a1. For
+53a1 the printed leading coefficient is $0.43586382$, the torsion order is $1$ and the
+arithmetic product formed from the printed factors is $0.43586722$; the ratio
+$0.43586382/0.43586722$ is $0.999992\ldots$, which is $0.99999$ to five decimal places. For
+37a1 the printed $c_1$ is $0.30599977$ and the product formed from the printed factors is
+$0.30599978$; the difference lies in the eighth decimal, where the factors themselves are
+rounded, and the quotient is printed $1.00000$. The rows $0.99999$ and the
+eighth-decimal differences are the truncation error of a finite computation, not a feature of
+the curves.
+
+The table also shows the limit of what a numerical evaluation can say about Theorem~1.1 of
+\src{20}. The rows for 389a1 and 5077a1 have rank $2$ and $3$; by \eqref{eq:ch15-sl} their
+Selmer coranks satisfy $s_l \ge 2$ and $s_l \ge 3$ at every prime $l$, so neither curve
+satisfies the hypothesis \eqref{eq:ch15-sq} at any prime and neither is covered by the
+theorem. For the rank-zero and rank-one rows the table does not compute the Selmer coranks at
+all, so the table is not an application of \src{20} in those rows either. What it offers is a
+check on the conventions: the period branch, the height normalisation, the local factors and
+the torsion combine to reproduce the analytic coefficient. An error in any of them would move
+the quotient away from $1$.
+
+\begin{caveatbox}[Numerics is not proof]
+The quotient in the last column of Table~\ref{tab:ch15-nine} is a numerical check of the
+arithmetic identity \eqref{eq:ch15-refined} on nine curves. It is not a proof of the refined
+formula for those curves, let alone for all elliptic curves. The entries $0.99999$ for 53a1
+and 389a1 show the truncation error of the finite computation: the factors are evaluated
+numerically with a bounded tail and printed to eight decimals, and the quotient to five. No
+finite set of curves can establish a statement about every curve.
+\end{caveatbox}
+
+\section{What would close the gap}
+\idx{leading coefficient}%
+Two routes would complete the proof of \eqref{eq:ch15-refined} in general. The first is a
+direct arithmetic proof: for every elliptic curve $E$ over $\mathbb Q$, prove that
+$\Sha(E/\mathbb Q)$ is finite and that the quotient
+\begin{equation*}
+  \frac{c_r\, \bigl|E(\mathbb Q)_{\mathrm{tors}}\bigr|^2}
+       {\Omega\, \operatorname{Reg}\, \prod_p c_p}
+\end{equation*}
+equals $1$. The release supplies part of the first requirement: the companion manuscript
+\src{7} reports the finiteness of $\Sha$ for every abelian variety over a number field, and
+for elliptic curves over $\mathbb Q$ as a separate theorem. Finiteness alone is not the value.
+The paper of 7 October 2026 opens its introduction with the observation that knowing the order
+of vanishing and the finiteness of the Tate--Shafarevich group does not determine the leading
+coefficient \src{20}. The missing ingredient is the integral comparison that identifies the
+quotient with $1$ at every prime, and that comparison is exactly what \src{20} supplies under
+the low-corank hypothesis \eqref{eq:ch15-sq}.
+
+The second route takes the rank equality as a starting point and proves the value of $c_r$
+from it together with $p$-adic and Selmer structure. The release supplies the rank equality
+for every curve over $\mathbb Q$ \src{5}. To pass from $r_{\mathrm{alg}} = r_{\mathrm{an}}$
+to the value of $c_r$ one needs control of the Selmer groups at every prime and enough of the
+integral structure to compare the leading Taylor coefficient with
+$\Omega\operatorname{Reg}\prod_p c_p/\lvert\mathrm{tors}\rvert^2$. The method of \src{20} is
+such a comparison; it requires a prime at which the Selmer corank is $0$ or $1$, and so
+requires a new argument for curves whose corank is at least $2$ at every prime, a class that
+by \eqref{eq:ch15-sl} includes every curve of rank at least $2$.
+
+The release does not supply such an argument, and its own texts say so: the paper \src{5},
+the README \src{10} and the history note \src{2} all leave the leading coefficient
+undetermined in general, and the scope of the Lean development places the leading coefficient
+outside its coverage \src{4}. What the release does supply for the leading coefficient is the
+low-corank theorem of \src{20} and the nine computed quotients of Table~\ref{tab:ch15-nine}.
+
+\begin{findingbox}[What the release leaves open]
+The release of 19 December 2026 proves the rank equality for every elliptic curve over
+$\mathbb Q$ \src{5}, and a companion manuscript reports finiteness of the Tate--Shafarevich
+group for every abelian variety over a number field \src{7}. The full leading-term formula is
+proved in the paper of 7 October 2026 for every curve whose full $q$-power Selmer group has
+corank $0$ or $1$ at some prime $q$ \src{20}; it is left undetermined in general \src{5}\src{10}\src{2}.
+The curves not covered by \src{20} include every curve of rank at least $2$, and for these
+the value of the leading coefficient remains open.
+\end{findingbox}
+
+\section{Exercises}
+\begin{exercise}
+Let $l$ be a prime. Starting from the Kummer exact sequence \eqref{eq:ch15-kummer}, show that
+$s_l \ge r_{\mathrm{alg}}$, where $s_l$ is the $\mathbb Z_l$-corank of the full
+$l$-power Selmer group of $E/\mathbb Q$.
+\end{exercise}
+\begin{exercise}
+Show that if $\Sha(E/\mathbb Q)[l^\infty]$ is finite then $s_l = r_{\mathrm{alg}}$.
+Conversely, show that $s_l = r_{\mathrm{alg}}$ implies that $\Sha(E/\mathbb Q)[l^\infty]$ is
+finite, using that the $l$-power Selmer group is cofinitely generated over $\mathbb Z_l$.
+\end{exercise}
+\begin{exercise}
+For 53a1 the main table of Chapter~7 gives $\Omega = 4.68764105$,
+$\operatorname{Reg} = 0.09298221$, $\prod_p c_p = 1$ and $\lvert\mathrm{tors}\rvert = 1$, and
+Table~\ref{tab:ch15-nine} gives $c_r = 0.43586382$. Recompute the quotient from these
+printed values and verify that it is $0.99999$ to five decimal places.
+\end{exercise}
+\begin{exercise}
+Explain why the complex-multiplication case was a known case before the release of
+19 December 2026, using only the statements of Section~1.2 of \src{5} and Section~1.2 of
+\src{20} as this chapter reports them.
+\end{exercise}
+\begin{exercise}
+State precisely what the hypothesis $s_q(E) \in \{0,1\}$ at some prime $q$ gives in
+Theorem~1.1 of \src{20}, and explain why it fails to cover the rank-three curve 5077a1.
+\end{exercise}

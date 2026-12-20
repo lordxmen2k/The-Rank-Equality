@@ -1,0 +1,172 @@
+\chapter{The release of 19 December 2026}
+\label{ch:02}
+\chapterlead{This chapter reads the release as a dated record. It fixes the repository, the
+commit and the hour; lists the four manuscripts and the scope of the Lean files that
+accompany them; records the one sentence in the repository that disagrees with its own
+papers; and reports the earlier withdrawal that bears on how the family should be weighed.
+The independent check is summarised here and described in Part~IV.}
+
+\section{A dated repository}
+The artifacts discussed in this book were added to the public repository
+\texttt{openai/math} on 19 December 2026 with the message \emph{Add December 19 mathematics
+manuscripts and Lean formalizations} \src{3}. Three moments of that evening are recorded.
+An earlier commit, \texttt{82134501}, attributed to Dan Roberts and stamped 00:31:14 UTC on
+20 December, holds an 893-page manuscript entitled \emph{The rank conjecture of Birch and
+Swinnerton-Dyer for elliptic curves over Q} \src{15}. The head of pull request \#10,
+\texttt{da599f2c}, is stamped 00:51:35 UTC, and the merge commit \texttt{25d68c07} is stamped
+01:19:36 UTC; it is the state of the main branch that this book pins \src{3}\src{16}. No
+later commit to the main branch had appeared by the evening of 20 December 2026 \src{16}.
+The paper was also posted to alphaXiv, where it is listed at version 2 on 19 December \src{17}.
+
+The pull request is large enough to require its counts to be stated rather than described:
+23,659 files changed, 3,761,776 additions and 120 deletions, of which 23,624 files are new
+and 23,600 of the new files are Lean sources \src{3}. The repository's own README is the
+authority on what the collection is. It calls the collection \emph{mathematical manuscripts
+and supporting proof artifacts produced by an unnamed internal OpenAI model}, describes it
+as \emph{raw research data, rather than polished academic papers}, and warns that
+\emph{some of the unformalized results could have issues} \src{1}. The same README states
+that its results were posed as about 4,000 problems and that on average each used three
+hours of compute \src{1}; it also records that no reasoning summary exists for the family
+numbered 386 \src{1}.
+
+\section{The four manuscripts}
+The family numbered 386 is described in the repository's scope document for the Lean
+development and consists of four manuscripts, the first on the rank conjecture and three
+companions \src{4}\src{5}\src{7}\src{8}\src{9}. The table records what each contains and how
+far the formalisation reaches into it.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The four manuscripts of family 386, their page counts from the merged PDFs, and the
+coverage stated in the scope document.}\label{tab:ch02-manuscripts}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}P{0.40\textwidth}P{0.13\textwidth}P{0.37\textwidth}@{}}
+\toprule
+Manuscript & Pages & Lean coverage \\
+\midrule
+\emph{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\mathbb Q$} & 896
+  & rank equals order of vanishing at 1 for every $E/\mathbb Q$; leading coefficient not covered \\
+\emph{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields} & 606
+  & every abelian variety over a number field; elliptic curves over $\mathbb Q$ as a separate theorem \\
+\emph{The Riemann hypothesis for elliptic curves over $\mathbb Q$ and their symmetric powers} & 988
+  & $E/\mathbb Q$ only, proved inside the rank argument; symmetric powers not formalised \\
+\emph{The Tate conjecture for divisors in positive characteristic} & 79
+  & dimension at most two over finite fields, with $\mathbb Q_\ell$ and $\mathbb Z_\ell$ coefficients \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The four PDFs carry 2,569 pages between them; the 896-page first manuscript is the
+\emph{nearly 1,000-page document} of the first press reports \src{6}. The gap between paper
+and formalisation is deliberate and documented: the symmetric powers of the Riemann
+hypothesis paper and arbitrary dimensions of the Tate paper are in the manuscripts and
+outside Lean \src{4}\src{11}.
+
+\section{The statement in Lean}
+\idx{Lean 4}\idx{comparator}%
+The rank equality is stated in the comparator challenge file \texttt{BSD.lean}, which
+imports only Mathlib and carries the header of the Formal Conjectures project with the
+note that the file was modified \src{21}. A comparator challenge states a theorem with
+\texttt{sorry} as its proof; a solution module proves the same theorem; the comparator
+checks that the exported proof term has exactly the stated type \src{24}\src{35}. The
+statement of the challenge is the two definitions and the theorem below. The first defines
+what it means for a function to continue the $L$-series; the second says that
+$L(E,s)$ admits a meromorphic continuation whose order at $1$ is the rank of
+$E(\mathbb Q)$.
+
+\listing{BSD_thm}
+
+Lines 44--57 of the challenge file \src{21} contain the definition of
+\texttt{WeakBSD} and the theorem \texttt{weakBSD} with its \texttt{sorry} on line 57. The
+solution module, 108 lines long, discharges the challenge; it is read in Chapter 13. The
+check of the exported proof terms is Andrew Sutherland's: 48 of 48 checks passed, six
+challenges with eight checks each, with only the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} \src{11}. Chapter 14 sets out what
+those checks do and do not establish.
+
+\begin{findingbox}[What the release carries]
+Four manuscripts (896, 606, 988 and 79 pages), a Lean 4 development that covers six
+statements in five challenge files, and an independent replay of the exported proof terms
+that reports 48 of 48 checks passed \src{4}\src{5}\src{11}. The rank equality for every
+elliptic curve over $\mathbb Q$ is the first of the six statements; the leading coefficient
+is in the papers' scope and outside the formalisation \src{4}\src{5}.
+\end{findingbox}
+
+\section{A sentence that disagrees with its own papers}
+\idx{catalogue sentence}%
+The repository's catalogue, \texttt{CONTENTS.md}, summarises family 386 with the sentence
+that it \emph{resolves the Birch and Swinnerton-Dyer conjecture in its Millennium Prize
+formulation} \src{18}. Three other texts of the same release say less. The history note
+leaves the leading coefficient undetermined in general \src{2}; the paper says \emph{We do
+not determine $c_{r_{\mathrm{alg}}}$ in general} \src{5}; and the preprint README says that
+the result \emph{leaves the leading coefficient undetermined in general} \src{10}. The
+second set of statements matches the theorem actually proved and the scope of the Lean
+statement; the catalogue sentence is the looser register. This book follows the papers, and
+records the disagreement here rather than resolving it silently.
+
+\begin{caveatbox}[Which sentence governs]
+When a repository's summary and its papers disagree, the papers govern, and the disagreement
+is itself part of the record of the release. The catalogue sentence of \src{18} is quoted in
+this book only as a statement about the catalogue.
+\end{caveatbox}
+
+\section{The earlier withdrawal}
+The repository keeps a public record of its own corrections. On 7 October 2026 it withdrew
+three manuscripts after \emph{a sign error invalidates a stabilization-trace cancellation
+argument} in one paper and in the construction that the paper supplied to two dependent
+papers, and in the same entry it revised fourteen other manuscripts \src{2}. The earlier
+editions remain visible in the repository. The fact matters here for a reason that has
+nothing to do with the Birch and Swinnerton-Dyer release: it shows that the repository's
+own warning about \emph{unformalized results} is not boilerplate, and it gives the reader a
+calibrated prior for how a fresh manuscript family should be weighed until a check exists.
+
+\section{The check and the limits}
+\idx{Sutherland}%
+The independent check is recorded on a page of Andrew Sutherland at MIT, last updated
+20 December 2026 at 13:19 UTC and credited to Sutherland with Claude Code, which opens
+\emph{All 48 checks passed} \src{11}. Six challenges are involved: the five comparator
+challenges of family 386 and a sixth extracted from the rank argument, the elliptic Riemann
+hypothesis. Each challenge has eight checks. The check machines were fresh instances with
+the network cut, and the exported proof terms were treated as untrusted, because the kernel
+rechecks every declaration \src{11}. The verdict times run from 04:00 to 06:30 UTC on
+20 December \src{11}, which is consistent with the report that the check finished \emph{close to
+1 AM Eastern time on Sunday} \src{6}.
+
+The check does not referee the 896 pages of prose, and no referee report on them exists
+\src{11}. It does not cover the symmetric powers or the Tate conjecture beyond dimension
+two \src{4}. And the identity of the challenge statement with the conjecture of the problem
+description is an argument about texts, which Sutherland makes and the kernel cannot make
+\src{11}\src{19}. Those three limits are the subject of Chapter 14 and they shape the
+verdict of Chapter 17.
+
+\section{Exercises}
+\begin{exercise}
+From the counts of pull request \#10 \src{3}, compute how many of the 23,659 changed files
+were modifications of existing files, and how many of the 23,624 new files are not Lean
+sources.
+\end{exercise}
+\begin{exercise}
+Add the page counts of the four manuscripts \src{5}\src{7}\src{8}\src{9} and compare the
+total with the 2,569 pages reported here. What fraction of the total is the first manuscript?
+\end{exercise}
+\begin{exercise}
+The commit \texttt{82134501} is stamped 00:31:14 UTC and the merge \texttt{25d68c07} at
+01:19:36 UTC on 20 December. Express the interval between them in minutes and seconds, and
+state the time of the first stamp in Eastern Standard Time (UTC$-$5).
+\end{exercise}
+\begin{exercise}
+Quote the catalogue sentence of \src{18} and the two sentences of \src{5} and \src{10}.
+Which of them is consistent with the statement \texttt{WeakBSD} of the challenge file
+listing above? Explain your answer in three or four sentences.
+\end{exercise}
+\begin{exercise}
+The README says that the repository was posed about 4,000 problems and that each result used
+on average three hours of compute \src{1}. If every problem produced one result, what total
+compute does the README statement describe?
+\end{exercise}
+\begin{exercise}
+Why does the report of an earlier withdrawal of three manuscripts bear on how the reader
+should weigh a family released with an independent machine check, and on how the reader
+should weigh the unformalised claims of that family?
+\end{exercise}

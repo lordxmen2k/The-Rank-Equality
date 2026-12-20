@@ -1,0 +1,23 @@
+\begin{listingpanel}{lean/OAI/NumberTheory/BSD/WeakBSD.lean  /  lines 30--48}
+\begin{Verbatim}[numbers=left, firstnumber=30, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+/-- The matching local polynomials determine all coefficients of Mathlib's L-series. -/
+private theorem atlas_coeff (E : WeierstrassCurve ℚ) [E.IsElliptic] (A : Atlas)
+    (hp : ∀ q : Nat.Primes, (E.baseChange ℚ_[q]).localPolynomial ℤ_[q] = A.poly q)
+    (n : ℕ) : E.LFunction n = A.coeff n := by
+  have hpair (q : Nat.Primes) : EC.pair E q = (A.trace q, A.det q) := by
+    have h := hp q
+    rw [EC.localPolynomial_eq, Atlas.poly] at h
+    have ht := congrArg (fun f : Polynomial ℤ => f.coeff 1) h
+    have hd := congrArg (fun f : Polynomial ℤ => f.coeff 2) h
+    simp only [Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_C_mul,
+      Polynomial.coeff_one, Polynomial.coeff_X, Polynomial.coeff_X_pow] at ht hd
+    exact Prod.ext (by simpa [EC.pair] using ht) (by simpa [EC.pair] using hd)
+  have he : (⟨A.coeff, A.coeff_zero⟩ : ArithmeticFunction ℤ) = euler A.trace A.det := by
+    refine (eq_euler_iff ..).2 ⟨A.coeff_one, ?_⟩
+    intro q m
+    simp only [ArithmeticFunction.coe_mk, A.coeff_rec q m, mul_ite, mul_zero, sub_add_cancel]
+  rw [EC.LFunction_eq]
+  simp only [hpair]
+  exact congrArg (fun f : ArithmeticFunction ℤ => f n) he.symm
+\end{Verbatim}
+\end{listingpanel}

@@ -1,0 +1,27 @@
+\begin{listingpanel}{code/weierstrass.py  /  lines 232--254}
+\begin{Verbatim}[numbers=left, firstnumber=232, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+    def count_points_mod(self, p):
+        """#E(F_p) for a good prime p, by the character sum (p >= 3) or brute force."""
+        a1, a2, a3, a4, a6 = self.a
+        ai = [int(v) % p for v in (a1, a2, a3, a4, a6)]
+        if p < 3:
+            cnt = 1
+            for x in range(p):
+                for y in range(p):
+                    if (y * y + ai[0] * x * y + ai[2] * y - x ** 3 - ai[1] * x * x - ai[3] * x - ai[4]) % p == 0:
+                        cnt += 1
+            return cnt
+        a1, a2, a3, a4, a6 = ai
+        # complete the square: (2y + a1x + a3)^2 = 4x^3 + b2 x^2 + 2 b4 x + b6
+        b2 = (a1 * a1 + 4 * a2) % p
+        b4 = (2 * a4 + a1 * a3) % p
+        b6 = (a3 * a3 + 4 * a6) % p
+        total = 0
+        for x in range(p):
+            v = (4 * pow(x, 3, p) + b2 * x * x + 2 * b4 * x + b6) % p
+            if v == 0:
+                continue
+            total += 1 if pow(v, (p - 1) // 2, p) == 1 else -1
+        return p + 1 + total
+\end{Verbatim}
+\end{listingpanel}

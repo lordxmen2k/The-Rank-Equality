@@ -1,0 +1,18 @@
+\begin{listingpanel}{lean/ComparatorChallenges/BSD.lean  /  lines 44--57}
+\begin{Verbatim}[numbers=left, firstnumber=44, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+/-- Weak BSD asserts that the L-series admits a meromorphic continuation
+whose order at one equals the Mordell–Weil rank. -/
+def WeakBSD : Prop :=
+  ∃ L : ℂ → ℂ, HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = Module.finrank ℤ E.Point
+
+end NumberField
+
+namespace Rat
+
+variable (E : Affine ℚ) [E.IsElliptic]
+
+/-- The **weak Birch and Swinnerton-Dyer conjecture** over `ℚ`, a Clay Millennium Prize Problem. -/
+theorem weakBSD : NumberField.WeakBSD E := by
+  sorry
+\end{Verbatim}
+\end{listingpanel}

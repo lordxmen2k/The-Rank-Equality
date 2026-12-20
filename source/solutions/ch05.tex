@@ -1,0 +1,103 @@
+% Solutions for chapter 5.
+\chapter*{Chapter 5}
+\begin{solution}
+At $j = 2$ the recurrence \eqref{eq:ch05-rec} reads $A(25) = a_5 A(5) - 5 A(1) = a_5^2 - 2\cdot 5$.
+With $A(5) = a_5 = -2$ this gives $A(25) = (-2)^2 - 10 = -6$, since $A(1) = 2$. The term of
+the sum in \eqref{eq:ch05-cor} attached to $5^2$ is $A(25)\log 5\cdot 5^{-2}(T - 2\log 5)$, and
+with the minus sign in front of the sum it is $6\log 5\,(T - 2\log 5)/25$, as the example
+states; it enters only when $5^2 < e^T$, that is $T > 2\log 5$. Equivalently, writing
+$A(p^j) = \alpha^j + \bar\alpha^j$ with $\alpha\bar\alpha = 5$, one has
+$A(25) = (\alpha+\bar\alpha)^2 - 2\alpha\bar\alpha = A(5)^2 - 2\cdot 5$.
+\end{solution}
+\begin{solution}
+Write $I = (0,L)$ after translation; this does not change lengths. Then
+$I - u = (-u, L-u)$, and $I \cap (I-u)$ is empty when $u \ge L$ or $u \le -L$. For
+$0 \le u \le L$ the intersection is $(\max(0,-u), \min(L, L-u)) = (0, L-u)$, of length
+$L - u$; for $-L \le u \le 0$ the same formula with $|u| = -u$ gives the interval
+$(-u, L)$, of length $L + u = L - |u|$. In all cases the measure is $(L - |u|)_+$, which is
+\eqref{eq:ch05-triangle}. The measure is $\int_{-\infty}^{\infty} \mathbf 1_I(x)
+\mathbf 1_I(x+u)\,dx = |\{x \in I : x + u \in I\}|$, so the weight $L - j\log p$ is the
+measure of the set of $x \in I$ for which $x + j\log p \in I$ as well. At $p^j = e^L$ one
+has $u = \log(e^L) = L$ and the weight is $(L - L)_+ = 0$. For $p^j > e^L$ the weight is
+also $0$, so adjoining the terms with $p^j = e^L$ to the sum \eqref{eq:ch05-tl} adds
+nothing and the truncation may be taken as $p^j \le e^L$.
+\end{solution}
+\begin{solution}
+Since $A(p^j) = \alpha^j + \bar\alpha^j$ with $|\alpha| = |\bar\alpha| = \sqrt p$, one has
+$|A(p^j)| \le 2p^{j/2}$, which is $|b(p^j)| \le 2$ in \eqref{eq:ch05-trace}. With
+$u = j\log p$ and $\log p \le j\log p = u$ for $j \ge 1$,
+\begin{align*}
+  \bigl|A(p^j)\log p\, p^{-j}(T - u)\bigr|
+  &\le 2p^{j/2}\log p\, p^{-j}(T-u) \\
+  &= 2e^{-u/2}\log p\,(T-u)
+  \le 2e^{-u/2}\,u\,(T-u).
+\end{align*}
+For $u = T - \delta$ this is $2e^{-(T-\delta)/2}(T-\delta)\delta$, which for fixed $\delta$
+is $O(e^{-T/2}T)$ and tends to $0$ as $T \to \infty$. The bound does not control the tail
+because the number of prime powers below $e^T$ grows with $T$: the prime powers with
+$u = j\log p \in [m, m+1]$ lie in $[e^m, e^{m+1}]$ and there are at most $e^{m+1}$ of them,
+so the sum of the bounds over all prime powers below $e^T$ is bounded above by a constant
+multiple of $\sum_m e^{m} \cdot 2e^{-m/2}m(T-m)$, which grows like $e^{T/2}$ and is far from
+$O(1)$: the absolute bound loses a factor $e^{T/2}$. The
+terms have signs, namely those of $2\cos(j\theta_p)$, and the cancellation between them is
+essential; it is supplied by the explicit formula of \src{8} used in the proof of
+Corollary~16.1, not by absolute values.
+\end{solution}
+\begin{solution}
+At $L = 4$ one has $e^4 = 54.598$, so the admissible prime powers are those below $54.598$;
+in particular $2^6 = 64$ and $3^4 = 81$ exceed $e^4$ and their weight $(4 - j\log p)_+$
+vanishes, which is why they do not appear. For 11a1, $a_2 = -2$: $A(2) = -2$,
+$A(4) = a_2A(2) - 2A(1) = 4 - 4 = 0$, $A(8) = a_2A(4) - 2A(2) = 0 + 4 = 4$,
+$A(16) = a_2A(8) - 2A(4) = -8$, $A(32) = a_2A(16) - 2A(8) = 16 - 8 = 8$. For $a_3 = -1$:
+$A(3) = -1$, $A(9) = a_3A(3) - 3A(1) = 1 - 6 = -5$,
+$A(27) = a_3A(9) - 3A(3) = 5 + 3 = 8$. Summing
+$A(p^j)\log p\, p^{-j}(4 - j\log p)$ over these terms gives
+$-2.292136 + 0 + 0.665615 - 0.425388 + 0.092581 = -1.959328$ for $p = 2$ and
+$-1.062500 - 1.100306 + 0.229215 = -1.933591$ for $p = 3$, a total of $-3.892919$. Hence
+$T_4$ restricted to the primes $2$ and $3$ is $-\frac{2}{16}(-3.892919) = 0.486615$,
+whereas Table~\ref{tab:ch05-tl} gives $0.478800$. The difference $-0.007815$ comes from the
+primes $5 \le p \le 53$, $p \ne 11$; the prime $11$ is excluded because it divides the
+conductor. The partial sums over primes are not monotone in the range: the term of $p = 5$
+adds $+0.316910$ in the unnormalised sum, so that $T_4$ restricted to $p \le 5$ is
+$0.447001$, below the value for $p \le 3$.
+\end{solution}
+\begin{solution}
+Multiplying out the definition, with $u = j\log p$ and $c_u = A(p^j)\log p\,p^{-j}$,
+\[
+  X_S(L) = -\frac{2}{L^2}\sum_{(p,j)\in S} c_u(L - u)
+  = -\frac{2}{L}\sum_{(p,j)\in S} c_u + \frac{2}{L^2}\sum_{(p,j)\in S} u\,c_u .
+\]
+Since $S$ is fixed, this is $A_S L^{-1} + B_S L^{-2}$ with
+$A_S = -2\sum_S c_u$ and $B_S = 2\sum_S u c_u$, and replacing $L$ by $cL$ gives
+$A_S(cL)^{-1} + B_S(cL)^{-2} = c^{-1}A_S L^{-1} + c^{-2}B_S L^{-2}$. So the part of the
+weight proportional to $L$ is carried by $c^{-1}$ and the part proportional to $u$ by
+$c^{-2}$: the factor $2/L^2$ is what makes the second piece homogeneous of degree $-2$ in
+$L$, while the first piece is of degree $-1$. In the normalisation \eqref{eq:ch05-tl} each
+piece is of order one as $L$ grows, the limit $r_{\mathrm{an}}$ being their difference; a
+definition carrying the weight $u$ alone, or the weight $L$ alone, would lack that
+cancellation.
+\end{solution}
+\begin{solution}
+For $a_p = 1$, $\sum_{j\ge1} p^{-j} = \frac{1}{p-1}$ and $\sum_{j\ge1} j p^{-j} =
+\frac{p}{(p-1)^2}$, so
+\[
+  \sum_{j\ge1} p^{-j}\log p\,(L - j\log p)
+  = L\frac{\log p}{p-1} - \frac{p\log^2 p}{(p-1)^2},
+\]
+whose coefficient of $L$ is $\tau_p = \log p/(p-1)$. For $a_p = -1$,
+$\sum_{j\ge1}(-1)^j p^{-j} = -\frac{1}{p+1}$ and $\sum_{j\ge1} j(-1)^j p^{-j} =
+-\frac{p}{(p+1)^2}$, so the sum is $-L\frac{\log p}{p+1} + \frac{p\log^2 p}{(p+1)^2}$ and
+its coefficient is $\tau_p = -\log p/(p+1)$. For $a_p = 0$ every term with $j \ge 1$
+vanishes. Both series converge absolutely; the restriction $j\log p < L$ removes only
+finitely many terms, whose total is $O_E(1)$ because $\sum_j j p^{-j}\log p$ converges.
+Hence the unnormalised contribution is $\tau_p L + O_E(1)$, which is $O(L)$, and its
+normalised contribution to \eqref{eq:ch05-TL-all} is $-2\tau_p/L + O_E(L^{-2})$. Removing
+the bad prime therefore changes $T_L$ by $+2\tau_p/L + O_E(L^{-2})$, which is
+\eqref{eq:ch05-TL-asymptotic} with the constant increased by $\tau_p$. Numerically
+$\tau_{11} = \log 11/10 = 0.239790$ for 11a1 (split, $a_{11} = 1$) and
+$\tau_{37} = -\log 37/38 = -0.095024$ for 37a1 (non-split, $a_{37} = -1$). At $L = 9$,
+$2\tau_{11}/9 = 0.0533$, whereas the tabulated $C$ leaves $0.273981 - 0.270254 = 0.0037$
+on the 11a1 row; the omitted term is about fourteen times that discrepancy, so the
+agreement of $T_9$ with $r_{\mathrm{an}} + 2C/9$ is a coincidence and the linear coefficient
+of the good-prime sum is $2(C + \tau_{11})/9 = 0.323541$.
+\end{solution}

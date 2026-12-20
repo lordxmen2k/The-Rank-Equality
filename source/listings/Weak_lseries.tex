@@ -1,0 +1,13 @@
+\begin{listingpanel}{lean/OAI/NumberTheory/BSD/WeakBSD.lean  /  lines 50--58}
+\begin{Verbatim}[numbers=left, firstnumber=50, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+private theorem lSeries_eq (E : WeierstrassCurve ℚ) [E.IsElliptic]
+    {L : ℂ → ℂ} (hL : EllipticRank.IsLFunction E L) (s : ℂ) (hs : 3 / 2 < s.re) :
+    L s = E.LSeries s := by
+  obtain ⟨A, _, hp⟩ := RankCircuits.LT.modularity E inferInstance
+  apply (hL.2 s hs).unique
+  change HasProd (EllipticRank.localFactor E s) (LSeries (fun n => (E.LFunction n : ℂ)) s)
+  unfold EllipticRank.localFactor
+  simp_rw [hp, atlas_coeff E A hp]
+  exact A.euler hs
+\end{Verbatim}
+\end{listingpanel}

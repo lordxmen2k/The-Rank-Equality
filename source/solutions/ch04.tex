@@ -1,0 +1,81 @@
+% Solutions for chapter 4.
+\chapter*{Chapter 4}
+\begin{solution}
+Here $a_1=a_2=a_6=0$, $a_3=1$, $a_4=-1$, so $b_2=0$, $b_4=-2$, $b_6=1$ and
+$v(x)=4x^3-4x+1$. Modulo 5:
+$x=0$ gives $v=1$, $\chi=+1$; $x=1$ gives $v=1$, $\chi=+1$; $x=2$ gives $v=32-8+1=25\equiv0$,
+$\chi=0$; $x=3$ gives $v=108-12+1=97\equiv2$, a non-square mod 5, $\chi=-1$; $x=4$ gives
+$v=256-16+1=241\equiv1$, $\chi=+1$. The sum is $1+1+0-1+1=2$, so
+$\#E(\mathbb F_5)=5+1+2=8$, as in Table~\ref{tab:ch04-ap}. As a check, the numbers of $y$ for the
+successive $x$ are $2,2,1,0,2$, which with the point at infinity give $8$.
+\end{solution}
+\begin{solution}
+At a good prime the local factor is $(1-a_pX+pX^2)^{-1}$ with $X=p^{-s}$, so
+$\sum_{k\ge0}a_{p^k}X^k=1/(1-a_pX+pX^2)$. Multiplying by $1-a_pX+pX^2$ and reading the coefficient
+of $X^1$ gives $a_p-a_p=0$; the coefficient of $X^k$ for $k\ge2$ gives
+$a_{p^k}-a_pa_{p^{k-1}}+pa_{p^{k-2}}=0$, that is
+$a_{p^k}=a_pa_{p^{k-1}}-pa_{p^{k-2}}$. At $k=2$ this is $a_{p^2}=a_p^2-p$. Equivalently, with
+$a_{p^k}=\alpha^k+\bar\alpha^k$, $\alpha+\bar\alpha=a_p$ and $\alpha\bar\alpha=p$, one has
+$a_{p^k}=(\alpha+\bar\alpha)a_{p^{k-1}}-p\,a_{p^{k-2}}$. For 11a1: $a_2=-2$ gives
+$a_4=4-2=2$ and $a_3=-1$ gives $a_9=1-3=-2$, the two entries of the last column for $p=2$ and
+$p=3$ in Table~\ref{tab:ch04-ap}.
+\end{solution}
+\begin{solution}
+Chapter~1 gives $\Delta=37$ and $c_4=48$, $c_6=-216$ for 37a1, so the only bad prime is 37 with
+$v_{37}(\Delta)=1$ and $c_4\equiv11\pmod{37}$; the reduction is multiplicative. It is split exactly
+when $-c_6$ is a square mod 37. Here $-c_6=216\equiv31\pmod{37}$, and the squares mod 37 are
+$1,4,9,16,25,36,12,27,7,26,10,33,21,11,3,34,30,28$; 31 is not among them, so the reduction is
+non-split, $w_{37}=+1$ and \eqref{eq:04-eps} gives $\epsilon=-1$. (For comparison, 11a1 has
+$-c_6=-20008\equiv1\pmod{11}$, a square, so 11 is split, $w_{11}=-1$ and $\epsilon=+1$.) Putting
+$s=1$ in $\Lambda(s)=\epsilon\Lambda(2-s)$ gives $\Lambda(1)=-\Lambda(1)$, hence $\Lambda(1)=0$;
+the prefactor $(\sqrt{37}/2\pi)^s\Gamma(s)$ is finite and non-zero at $s=1$, so $L(1)=0$ and the
+order $r=\operatorname{ord}_{s=1}L$ is at least one. Writing
+$\Lambda(s)=a(s-1)^r+O((s-1)^{r+1})$ with $a\ne0$ gives
+$\Lambda(2-s)=a(-1)^r(s-1)^r+O((s-1)^{r+1})$; comparing the coefficient of $(s-1)^r$ in the
+functional equation gives $1=\epsilon(-1)^r$, so $r$ is odd. Since $c_1=0.30599977\ne0$ we have
+$r\le1$, and $r$ odd forces $r=1$: the analytic rank is 1, as printed in the main table.
+\end{solution}
+\begin{solution}
+At a prime $p\mid N$ the reduced cubic is singular, so its points are not the points of an elliptic
+curve over $\mathbb F_p$: there is no Frobenius polynomial $P_p$ and no degree-two local factor. The
+Euler product \eqref{eq:04-euler} accordingly prescribes the linear factor
+$(1-a_pp^{-s})^{-1}$ at $p\mid N$, with $a_p=1$, $-1$ or $0$ according to whether the reduction is
+split multiplicative, non-split multiplicative or additive \src{5}; the coefficient is read from
+the reduction type, not from a point count. The derivation of \eqref{eq:04-char} counts the
+solutions of a cubic, and at a bad prime it would count the points of a singular cubic; for the two
+nodal curves of this chapter that count happens to reproduce $p+1-a_p$, but the code does not rely
+on the coincidence. In the listings, \texttt{dirichlet\_coefficients} takes $a_p$ from the
+dictionary \texttt{ap\_bad} whenever $p$ is in it (line 157 of \texttt{code/lfunction.py}), so the
+point count is never called at $p\mid N$, and the power $a_{p^k}=a_p^k$ is used at line 163 from
+the linear factor rather than the recurrence from the quadratic one.
+\end{solution}
+\begin{solution}
+Write $c_n=2\pi n/\sqrt N$, $\sigma=\operatorname{Re}s$, $\sigma^+=\max(0,\sigma-1)$ and
+$m=n_{\max}+1$, and assume $c_m>\sigma^+$. Since $\sigma^+\le\sigma$, the bound with $\sigma^+$ implies the stated one with $\sigma$. Substituting $y=1+t$ and using
+$(1+t)^{\sigma-1}\le e^{\sigma^+t}$ (since $\log(1+t)\le t$),
+\[
+  |I_n(s)| \le e^{-c_n}\int_0^\infty e^{-c_nt}(1+t)^{\sigma-1}dt
+  \le e^{-c_n}\int_0^\infty e^{-(c_n-\sigma^+)t}dt
+  = \frac{e^{-c_n}}{c_n-\sigma^+}.
+\]
+Since $c_n=c_m+(n-m)\delta$ with $\delta=2\pi/\sqrt N$, we get
+$|I_n(s)|\le e^{-c_m}e^{-(n-m)\delta}/(c_m-\sigma^+)$ for $n\ge m$, and the same bound holds for
+$I_n(2-s)$ with a second constant. Hasse's bound gives $|a_{p^k}|=|\alpha^k+\bar\alpha^k|\le2p^{k/2}$
+and hence $|a_n|\le d(n)n^{1/2}\le2n$ by multiplicativity. Therefore
+\[
+\begin{aligned}
+  \sum_{n\ge m}|a_n|\bigl(|I_n(s)|+|I_n(2-s)|\bigr)
+  &\le C_\sigma\,\frac{e^{-c_m}}{c_m-\sigma^+}\sum_{j\ge0}2(m+j)e^{-j\delta}\\
+  &= C_\sigma\,\frac{2me^{-c_m}}{c_m-\sigma^+}
+  \Bigl(\frac{1}{1-e^{-\delta}}+\frac{e^{-\delta}}{m(1-e^{-\delta})^2}\Bigr).
+\end{aligned}
+\]
+The factor $2me^{-c_m}/(c_m-\sigma^+)$ bounds the first omitted term
+($|a_m|\le2m$), and the remaining factor is
+$(1-e^{-\delta})^{-1}(1+O(m^{-1}))$, because $e^{-\delta}/(m(1-e^{-\delta}))\to0$. So the omitted
+tail is the first omitted term times $(1-e^{-2\pi/\sqrt N})^{-1}$ up to $1+O(m^{-1})$, and the
+exponential factor of the tail is $e^{-c_m}$, as the module's documentation (lines 15--16 of
+\texttt{code/lfunction.py}) states; the bound returned at line 193 is a coarser expression of the
+same exponential type, $2.9\times10^{-64}$ for 11a1 at $n_{\max}=80$. For $N=11$ one has
+$\delta=1.8945$, $e^{-\delta}=0.1504$ and $(1-e^{-\delta})^{-1}=1.177$.
+\end{solution}

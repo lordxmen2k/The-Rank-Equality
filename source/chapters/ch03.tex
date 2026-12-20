@@ -1,0 +1,378 @@
+\chapter{What the claim does not include}
+\label{ch:03}
+\chapterlead{The release of 19 December 2026 proves the equality of the two ranks for every
+elliptic curve over $\mathbb Q$ and asserts further theorems in three companion manuscripts.
+This chapter separates three layers: the rank equality, the refined formula for the leading
+coefficient, and the extensions that lie outside the conjecture. It reads Wiles's official
+description against the paper's own sentence about $c_{r_{\mathrm{alg}}}$, sets out a
+claim-by-claim matrix of what the papers prove and what the Lean development covers, and
+examines the one setting in which the release proves and formalises the whole formula.}
+
+\section{Three layers of the conjecture}
+\idx{Birch and Swinnerton-Dyer conjecture}%
+The name \emph{Birch and Swinnerton-Dyer conjecture} is used for at least three assertions
+of increasing strength, and the release of 19 December 2026 treats the three in three
+different ways \src{5}\src{7}\src{8}\src{9}. The first is the equality of the two ranks.
+The second attaches a value to the first non-zero Taylor coefficient. The third is a set of
+theorems about other objects: an abelian variety over a number field, the symmetric powers
+of the $L$-function of a curve, a variety in positive characteristic, an abelian variety
+over a function field. Only the first is the subject of Theorem~1.1 of the 896-page
+manuscript; the second is left open; the third is asserted in the companion manuscripts.
+
+\emph{The rank equality.}
+\idx{rank equality}%
+For an elliptic curve $E$ over $\mathbb Q$ write
+$r_{\mathrm{alg}} = \operatorname{rank} E(\mathbb Q)$ and
+$r_{\mathrm{an}} = \operatorname{ord}_{s=1} L(E,s)$. Theorem~1.1 of the manuscript states
+that $r_{\mathrm{alg}} = r_{\mathrm{an}}$ for every $E/\mathbb Q$ \src{5}. The theorem
+asserts nothing further: it names no period, no regulator, no local factor and no
+Tate--Shafarevich group, and it fixes no value of the leading coefficient. Its two halves,
+Theorems~1.2 and 1.3, prove the two inequalities separately \src{5}, and Part~III of this
+book follows both arguments. This is also the statement of Wiles's official description
+\src{19}; the comparison of the two texts is the business of the next section.
+
+\emph{The refined leading coefficient.}
+\idx{refined Birch and Swinnerton-Dyer conjecture}%
+The second assertion gives a value to the first non-zero coefficient. In Wiles's
+description that value is
+\begin{equation}\label{eq:ch03-cstar}
+  c^{*} = \frac{\lvert\Sha(E)\rvert\, R_\infty\, w_\infty \prod_{p\mid 2\Delta} w_p}
+  {\lvert C(\mathbb Q)_{\mathrm{tors}}\rvert^{2}},
+\end{equation}
+and the prediction is that the completed $L$-series satisfies
+$L^{*}(C,s) \sim c^{*}(s-1)^{r}$ at $s=1$ \src{19}. The manuscript, in the normalisation
+used throughout this book, writes instead
+\begin{equation}\label{eq:ch03-refined}
+  c_{r_{\mathrm{alg}}} = \frac{L^{(r_{\mathrm{alg}})}(E,1)}{r_{\mathrm{alg}}!}
+  = \frac{\Omega\, \operatorname{Reg}\, \lvert\Sha(E)\rvert\, \prod_p c_p}
+  {\lvert E(\mathbb Q)_{\mathrm{tors}}\rvert^{2}},
+\end{equation}
+where the product $\prod_p c_p$ includes the factors at the primes dividing $2\Delta$
+that \eqref{eq:ch03-cstar} omits, and $c^{*}$ is normalised by the completed series
+rather than by the Taylor coefficient alone \src{5}. The two equations are one prediction
+written in two normalisations; the book uses \eqref{eq:ch03-refined} and keeps
+\eqref{eq:ch03-cstar} for the comparison with Wiles's text. This is the layer the release
+does not prove: the paper states in its introduction, of the value of the coefficient,
+\emph{We do not determine $c_{r_{\mathrm{alg}}}$ in general} \src{5}.
+
+\emph{The extensions.}
+\idx{extension}%
+The third layer consists of theorems about other objects. The finiteness paper proves that
+the Tate--Shafarevich group is finite for every abelian variety over a number field
+\src{7}. The Riemann hypothesis paper proves that every zero of the completed $L$-function
+of $E/\mathbb Q$ has real part $1$, and that for every $m \ge 1$ every zero of the
+completed $L$-function of $\operatorname{Sym}^{m}E$ has real part $(m+1)/2$ \src{8}. The
+Tate paper proves the Tate conjecture for divisors over finitely generated fields of
+positive characteristic, and deduces from it the full Birch and Swinnerton-Dyer formula
+and finiteness of the Tate--Shafarevich group for every abelian variety over a global
+function field \src{9}. None of these changes the statement of the rank equality; several
+of them are used inside its proof, and Chapter~8 locates the point of use of each. The
+table below places the nine claims of the release side by side with what the papers prove
+and what the Lean development covers.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The claims of the release of 19 December 2026: what each paper proves and what the
+Lean development covers. The six comparator statements of the scope document are the
+first, third, fourth and ninth rows and the two halves of the seventh.}
+\label{tab:ch03-claims}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{0.21\textwidth}P{0.36\textwidth}P{0.34\textwidth}@{}}
+\toprule
+Claim & What the paper proves & What Lean covers \\
+\midrule
+Rank equality over $\mathbb Q$ &
+For every $E/\mathbb Q$, $\operatorname{rank} E(\mathbb Q) =
+\operatorname{ord}_{s=1} L(E,s)$ (Theorem~1.1) \src{5} &
+Proved: the rank-equality challenge \src{4} \\
+\addlinespace[2pt]
+Refined leading coefficient over $\mathbb Q$ &
+Not proved: \emph{We do not determine $c_{r_{\mathrm{alg}}}$ in general} \src{5} &
+Not stated \src{4} \\
+\addlinespace[2pt]
+Finiteness of $\Sha$ for $E/\mathbb Q$ &
+Special case of the theorem for every abelian variety over a number field \src{7} &
+Proved: \texttt{ShaFiniteness.lean} \src{4} \\
+\addlinespace[2pt]
+Finiteness of $\Sha$ for abelian varieties over a number field &
+Every abelian variety over every number field (Theorem~1.1) \src{7} &
+Proved: \texttt{ShaAV.lean}; also the $p$-primary Selmer corank equals the
+Mordell--Weil rank \src{4} \\
+\addlinespace[2pt]
+Riemann hypothesis for $E/\mathbb Q$ &
+Every zero of $\Lambda(E,s)$ has real part $1$ \src{8} &
+Proved inside the rank argument \src{4} \\
+\addlinespace[2pt]
+Riemann hypothesis for $\operatorname{Sym}^{m}E$ &
+For every $m \ge 1$, every zero has real part $(m+1)/2$ \src{8} &
+Not formalised \src{4} \\
+\addlinespace[2pt]
+Tate conjecture for divisors, dimension at most two &
+Surfaces over a finite field: the cycle map has image the Frobenius invariants \src{9} &
+Proved for $\dim \le 2$ over a finite field, with $\mathbb Q_\ell$ and with
+$\mathbb Z_\ell$ \src{4} \\
+\addlinespace[2pt]
+Tate conjecture, arbitrary dimension &
+Smooth proper $Y$ over a finitely generated field of characteristic $p$ \src{9} &
+Outside the scope \src{4} \\
+\addlinespace[2pt]
+Full BSD over global function fields &
+Finiteness of $\Sha$, $\operatorname{ord}_{s=1} L(A,s) = \operatorname{rk} A(K)$, and
+the leading coefficient \src{9} &
+Proved: the function-field challenge \src{4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two entries call for a word. The Riemann hypothesis for $E/\mathbb Q$ appears without a file
+of its own because the scope document places it inside the rank argument \src{4}; the Tate
+conjecture appears twice because the paper proves it for surfaces over a finite field and
+for arbitrary dimension \src{9}, and the formalisation carries the first range only
+\src{4}.
+
+\section{Wiles's coefficient and the sentence about the leading term}
+Wiles's official description defines the incomplete $L$-series $L(C,s)$ of the curve
+$C : y^2 = x^3 + ax + b$ as the Euler product over the primes $p \nmid 2\Delta$, notes that
+the holomorphic continuation is now known, and then states the conjecture as follows: the
+Taylor expansion of $L(C,s)$ at $s=1$ has the form
+\[
+  L(C,s) = c(s-1)^{r} + \text{higher order terms}
+\]
+with $c \ne 0$ and $r = \operatorname{rank} C(\mathbb Q)$ \src{19}. The word
+\emph{incomplete} is commented on by the manuscript: the finitely many Euler factors that
+Wiles omits are holomorphic and non-zero at $s = 1$, so their omission changes neither the
+order of vanishing nor the sense of the statement \src{5}. In what follows $C$ is the
+curve that the rest of this book calls $E$.
+
+The refined assertion is not part of that displayed statement. Wiles puts it in a remark
+and introduces it as a refinement: \emph{There is a refined version of this conjecture}
+\src{19}. The remark defines Euler factors at the primes dividing $2\Delta$ to obtain the
+completed series $L^{*}(C,s)$, predicts $L^{*}(C,s) \sim c^{*}(s-1)^{r}$ with $c^{*}$ as
+in \eqref{eq:ch03-cstar}, and adds that the group whose order appears there is
+\emph{not known in general to be finite although it is conjectured to be so} \src{19}. The
+placement of the formula in a remark is not an accident of exposition: the official
+description distinguishes the conjecture from a refinement of it, and the refinement is
+the one that mentions the Tate--Shafarevich group at all.
+
+It is worth setting out exactly what Theorem~1.1 of \src{5} settles about the displayed
+statement of \src{19}, because the two are sometimes described as different conjectures.
+Let $E$ be an elliptic curve over $\mathbb Q$. By modularity the series $L(E,s)$ is
+holomorphic at $s=1$, so it has a Taylor expansion
+\[
+  L(E,s) = \sum_{j \ge 0} c_j (s-1)^j
+\]
+there, as in Chapter~1. The function is not identically zero: its Euler product converges
+absolutely for $\operatorname{Re} s > 3/2$ and tends to $1$ as $s \to +\infty$ \src{5}.
+Hence the order of vanishing $r_{\mathrm{an}} = \min\{j : c_j \ne 0\}$ is a finite
+integer, and $c_{r_{\mathrm{an}}} \ne 0$ by the definition of that minimum. Suppose that
+Theorem~1.1 holds, so that $r_{\mathrm{alg}} = r_{\mathrm{an}} = r$. Then $c_j = 0$ for
+$j < r$ and $c_r \ne 0$, and the expansion reads
+\[
+  L(E,s) = c_r (s-1)^{r} + \sum_{j > r} c_j (s-1)^j,
+\]
+with $r = \operatorname{rank} E(\mathbb Q)$ and $c_r \ne 0$. This is the conjecture of
+\src{19} with $c = c_r$; the clause $c \ne 0$ is not a further hypothesis that the release
+would still owe, but the definition of the order of vanishing applied to a function that
+does not vanish identically (Exercise~1). Theorem~1.1 of \src{5} therefore proves the
+Taylor-expansion statement of \src{19}, and the paper says as much: after stating the rank
+conjecture it adds \emph{This is Wiles's formulation of the Millennium Prize Problem}
+\src{5}.
+
+What the papers do not prove is the refinement. The sentence of the paper is explicit:
+\emph{We do not determine $c_{r_{\mathrm{alg}}}$ in general} \src{5}. The preprint README
+says that the release \emph{leaves the leading coefficient undetermined in general}
+\src{10}, and the history note records the same limitation \src{2}. These are not hedges
+attached to an otherwise complete result; they describe the theorem. The paper proves an
+equality of two integers for every $E/\mathbb Q$, and the calculation just given shows
+that this equality is exactly the official statement.
+
+The catalogue entry for the family makes a stronger claim: the family \emph{resolves the
+Birch and Swinnerton-Dyer conjecture in its Millennium Prize formulation} \src{18}. The
+rest of this chapter is in part a reading of that sentence.
+
+\begin{caveatbox}[The catalogue sentence, read precisely]
+The sentence of \src{18} is true if the Millennium Prize formulation is the statement in
+the body of \src{19}, the Taylor expansion $L(C,s) = c(s-1)^{r} + \cdots$ with $c \ne 0$
+and $r = \operatorname{rank} C(\mathbb Q)$, which Theorem~1.1 of \src{5} proves. It is
+false if it is read as a claim about the refined formula \eqref{eq:ch03-cstar}, which
+Wiles introduces as \emph{a refined version of this conjecture} and which the paper, the
+README and the history note all leave undetermined in general \src{5}\src{10}\src{2}. The
+catalogue sentence is true of the official description and false as a claim about the
+refined formula.
+\end{caveatbox}
+
+\section{What the Lean development covers}
+\idx{Lean development}%
+The scope document of the formalisation lists six comparator statements in five files
+\src{4}. The files are \texttt{BSD.lean}, \texttt{ShaFiniteness.lean},
+\texttt{ShaAV.lean}, \texttt{FunctionFieldBSD.lean} and
+\texttt{TateDivisorsSurface.lean}; the last contains two statements, one with rational
+and one with integral coefficients \src{4}. Each statement is a theorem with a
+\texttt{sorry} in a challenge file; the proof is supplied by a solution module, and the
+comparator checks that the exported proof term has the stated type. Chapter~14 reports
+the independent replay of the checks.
+
+The scope of the six statements is set out in Table~\ref{tab:ch03-claims}, row by row.
+Three details belong in the text because no single row carries them. The finiteness
+theorem for abelian varieties over a number field comes with the statement that the
+$p$-primary Selmer corank equals the Mordell--Weil rank, for each prime $p$ \src{4}. The
+Tate statements are made over finite fields, for smooth projective schemes of dimension at
+most two, with $\mathbb Q_\ell$ and with $\mathbb Z_\ell$ coefficients \src{4}. The
+function-field theorem includes the finiteness of the $p$-primary part in characteristic
+$p$ \src{4}.
+
+The same document names what is outside. The extension of the Riemann hypothesis paper to
+higher symmetric powers is \emph{not part of this formalization} \src{4}; the Tate
+conjecture of \src{9} for smooth proper varieties of arbitrary dimension over finitely
+generated fields of positive characteristic is \emph{outside this scope} \src{4}; and the
+refined coefficient of \src{5} is neither proved in the paper nor stated anywhere in the
+formalisation \src{4}\src{5}. The elliptic case of the Riemann hypothesis is inside the
+development, but not as a separate comparator statement: the scope document says that
+Lean proves it \emph{as part of the rank argument} \src{4}.
+
+The challenge file states the condition through a meromorphic continuation and an equality
+of orders rather than through an analytic continuation, and it represents the rank of
+$E(\mathbb Q)$ by a module rank; Chapter~12 reads those definitions word by word. What
+matters here is that no challenge statement over $\mathbb Q$ mentions a leading coefficient
+\src{4}.
+
+\begin{findingbox}[What the release proves]
+The release proves the rank equality for every elliptic curve over $\mathbb Q$ \src{5},
+finiteness of the Tate--Shafarevich group for every abelian variety over a number field
+\src{7}, the Riemann hypothesis for $E/\mathbb Q$ and for every symmetric power
+$\operatorname{Sym}^{m}E$ \src{8}, and the Tate conjecture for divisors together with the
+full Birch and Swinnerton-Dyer formula over global function fields \src{9}. The Lean
+development carries the rank equality, the two finiteness statements, the elliptic case
+of the Riemann hypothesis inside the rank argument, and the function-field theorem; it
+carries neither the higher symmetric powers nor the Tate conjecture beyond dimension two
+\src{4}. The refined coefficient over $\mathbb Q$ is not proved in the paper and not
+stated in the formalisation \src{4}\src{5}.
+\end{findingbox}
+
+\section{Full Birch and Swinnerton-Dyer over a function field}
+\idx{global function field}%
+The one setting in which the release proves the conjecture with its leading coefficient is
+that of abelian varieties over global function fields, and it is also the one setting in
+which the formalisation carries the leading coefficient \src{4}\src{9}. Let $K$ be a global
+function field of characteristic $p$, the function field of a smooth projective curve over
+a finite field of cardinality $q$, and let $A$ be an abelian variety over $K$. The Tate
+paper proves that $\Sha(A/K)$ is finite and that
+$\operatorname{ord}_{s=1} L(A,s) = \operatorname{rk} A(K)$ for every such $A$, and it treats
+the leading coefficient at $s=1$ in a section of its own \src{9}. This is the setting of
+Wiles's Remark~3, which records the state of the question when it was written: there is an
+analogous conjecture for elliptic curves over function fields, the $L$-series has a zero of
+order at least $r$ by a theorem of Artin and Tate, the conjecture itself is reported as
+unproved, and in the function field case the conjecture is known to be equivalent to the
+finiteness of the Tate--Shafarevich group \src{19}. The release contains both ingredients that the
+remark names: finiteness of $\Sha$ for all abelian varieties over global function fields,
+and the rank formula \src{9}, both of them formalised \src{4}. The book returns to the
+equivalence in Chapter~8.
+
+The Lean statement of the function-field theorem is the only comparator statement that
+asserts a leading coefficient, and the predicted value is given by the definition
+displayed below.
+
+\listing{FF_formula}
+
+The excerpt is lines 707--717 of the challenge file \texttt{FunctionFieldBSD.lean} in
+\texttt{lean/ComparatorChallenges}; the theorem that uses it occupies lines 719--749 of
+the same file \src{4}. Three definitions are in view. The abbreviation
+\texttt{Sha} is the intersection of the kernels of the restriction maps from the global
+first cohomology group to each place of $K$: the classes that vanish locally, which is the
+Tate--Shafarevich group as \src{7} defines it for an abelian variety over a global field.
+The data \texttt{VolumeData} carry the Lie-bundle structure together with its cohomology
+dimensions, and the exponent $\chi$ is the difference of those dimensions in degrees zero
+and one; that every $c_v$ is non-zero and that only finitely many differ from $1$ are part
+of the same data. The number \texttt{M.c v} counts the geometric connected components of
+the special fibre at $v$ that are fixed by the Galois action, and it plays the part of the
+local factor at a finite prime.
+
+Written out, the definition reads
+\begin{equation}\label{eq:ch03-ff}
+  c = \frac{\lvert\Sha\rvert\, \operatorname{reg}}
+  {\lvert A_{\mathrm{tor}}\rvert\, \lvert D_{\mathrm{tor}}\rvert}\; q^{\chi}\; \prod_v c_v ,
+\end{equation}
+where $D$ is the dual abelian variety, $\operatorname{reg}$ the regulator, $A_{\mathrm{tor}}$
+and $D_{\mathrm{tor}}$ the torsion subgroups, and the product runs over the places of $K$
+with $c_v \ne 1$. For an elliptic curve, which is principally polarised, the dual $D$ is
+isomorphic to $A$, and the product of the two torsion orders is
+$\lvert A_{\mathrm{tor}}\rvert^{2}$, the square that appears in the denominator of
+\eqref{eq:ch03-refined}. Compared with the number-field formula, the archimedean place has
+disappeared, since a function field has none: the period and its factor $w_\infty$ are
+replaced by the power $q^{\chi}$ of the cardinality of the field of constants, and the
+product of the local factors at the places takes the place of $\prod_p c_p$. The
+conclusions of the theorem, read from lines 719--749, are that the $L$-function is
+meromorphic, that its order at $1$ equals the rank, that the constant $c$ is non-zero, and
+that $f(s)/(s-1)^{\operatorname{rk}}$ tends to $c$ as $s \to 1$. That is the refinement,
+with the coefficient computed rather than predicted.
+
+\section{What the omission costs over the rational numbers}
+Over $\mathbb Q$ the release therefore settles the rank equality and the finiteness of
+$\Sha$, and leaves the value of the leading coefficient open in general
+\src{5}\src{7}\src{10}. Three costs follow.
+
+The first is arithmetic. The mechanism of the refined formula is a product of invariants
+whose last factor is $\lvert\Sha\rvert$: if the coefficient $c_r$ is known analytically and
+the period, the regulator and the local factors are computed, then \eqref{eq:ch03-refined}
+determines $\lvert\Sha\rvert$. Without that identity in general, the finiteness theorem of
+\src{7} says that the group is finite but gives no general procedure for computing its
+order. The nine curves of Chapter~7 show what the identity would deliver: the quotient
+$\lvert\Sha\rvert$ recovered from the data is printed as $1.00000$ in seven rows and as
+$0.99999$ in the other two, which is the prediction of \eqref{eq:ch03-refined} to five
+decimal places. That is a numerical check on nine curves and not a theorem about all
+curves, and the chapter that reports it says so at greater length.
+
+The second is the geometry of the rational points. The regulator in \eqref{eq:ch03-refined}
+is the determinant of the height pairing on $E(\mathbb Q)/E(\mathbb Q)_{\mathrm{tors}}$, so
+the leading coefficient records the size of the lattice of rational points, while the rank
+records only its dimension. An equality of two integers therefore leaves unstated the one
+invariant in the formula that measures the Mordell--Weil group; and the statement of
+Theorem~1.3, which produces independent points from the vanishing of the coefficients
+\src{5}, carries no bound on the height of the points it asserts. The pair of inequalities
+settles the dimension and not the geometry, and Chapter~6 develops what the geometry
+requires.
+
+The third concerns the record. The catalogue sentence of \src{18} and the problem page of
+the Clay Mathematics Institute, which listed the problem as \emph{Unsolved} on 20 December
+2026 \src{12}, are both about the official description, and neither turns on the refined
+formula. Whether the release meets the conditions for the prize is treated in Chapter~16,
+and this chapter takes no view on it; what matters here is that the official description is
+the Taylor-expansion statement and that Theorem~1.1 of \src{5} proves it.
+
+\section{Exercises}
+\begin{exercise}
+Let $E/\mathbb Q$ be an elliptic curve whose $L$-series $L(E,s)$ is holomorphic at $s=1$
+and not identically zero. Show that if $r_{\mathrm{alg}} = r_{\mathrm{an}}$, then there is
+a real number $c \ne 0$ with $L(E,s) = c(s-1)^{r_{\mathrm{alg}}}$ plus terms of order at
+least $r_{\mathrm{alg}}+1$. Use the convergence of the Euler product for
+$\operatorname{Re} s > 3/2$ to justify that $L$ does not vanish identically.
+\end{exercise}
+\begin{exercise}
+In the normalisation of \src{19} the factor $w_\infty$ is the number of connected
+components of $E(\mathbb R)$, the real period being taken over the identity component.
+Compute $w_\infty$ for $E(\mathbb R)$ with one component and with two components, and
+evaluate it for the curves 11a1 and 37a1 of Chapter~1. (For $y^2 = x^3 + ax + b$, a
+negative discriminant gives one component and a positive discriminant gives two.)
+\end{exercise}
+\begin{exercise}
+State Wiles's Remark~3 in your own words \src{19}, and identify which assertion of the
+release of 19 December 2026 supplies each half of the equivalence that the remark records
+\src{9}\src{4}. Account for the remark's statement that the conjecture \emph{remains
+unproved}.
+\end{exercise}
+\begin{exercise}
+Quote the three sentences: the catalogue sentence of \src{18}, the sentence of the paper
+\src{5}, and the sentence of the README \src{10}. Say for each which of the three layers of
+Section~1 it addresses, and whether it is consistent with the rank-equality statement of
+the challenge file.
+\end{exercise}
+\begin{exercise}
+The Riemann hypothesis paper \src{8} proves its assertion for $E/\mathbb Q$ and for
+$\operatorname{Sym}^{m}E$ for every $m \ge 1$, while the Lean development covers the case
+of $E$ only, inside the rank argument \src{4}. Say what $\operatorname{Sym}^{m}E$ replaces
+in the statement, what happens to the critical line, and where the case $m=1$ is used in
+the rank argument.
+\end{exercise}
+
+

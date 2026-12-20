@@ -1,0 +1,290 @@
+\chapter{Elliptic curves, their coefficients and their L-functions}
+\label{ch:04}
+\chapterlead{This chapter builds the two objects of the conjecture from their definitions and computes them. It recalls the Weierstrass model of Chapter~1 without repeating the derivation of the invariants, counts the points over $\mathbb F_p$ by a character sum, and reads the coefficients $a_n$ of the Dirichlet series off the Euler product by a recurrence at each prime. Modularity supplies the completed function $\Lambda(E,s)$ with its sign, and the splitting of its integral at $y=1$ is the representation by which the code evaluates $\Lambda$ and $L$, with a truncation bound returned by the module. The reader should leave the chapter able to check the table by hand at the small primes and to state what the returned bound does and does not certify.}
+
+\section{The Weierstrass model and its invariants}
+\idx{Weierstrass equation}%
+An elliptic curve over $\mathbb Q$ is the smooth plane cubic of Chapter~1 written in the form
+\begin{equation}\label{eq:04-model}
+  E:\ y^2 + a_1xy + a_3y = x^3 + a_2x^2 + a_4x + a_6, \qquad a_i\in\mathbb Q,
+\end{equation}
+with the origin at infinity. The four $b$-invariants, the two $c$-invariants, the discriminant
+$\Delta$ and the $j$-invariant are those defined from the $a_i$ in Chapter~1; the formulas are not
+repeated here. Two properties of $\Delta$ are used constantly. The curve is nonsingular exactly
+when $\Delta\ne0$; and for an integral minimal model the primes of bad
+reduction\idx{bad reduction} are exactly the primes dividing $\Delta$, so that at every other prime
+the coefficients may be reduced modulo $p$ and the cubic stays smooth.
+
+Two curves supply the numbers of this chapter. The first is
+\begin{equation}\label{eq:04-11a1}
+  \text{11a1}:\ y^2 + y = x^3 - x^2 - 10x - 20,
+\end{equation}
+with $(a_1,a_2,a_3,a_4,a_6)=(0,-1,1,-10,-20)$ and $\Delta=-11^5$; the second is
+\begin{equation}\label{eq:04-37a1}
+  \text{37a1}:\ y^2 + y = x^3 - x,
+\end{equation}
+with $(a_1,a_2,a_3,a_4,a_6)=(0,0,1,-1,0)$ and $\Delta=37$. Thus 11 is the only bad prime of the
+first curve and 37 the only bad prime of the second, so that 37 is a good prime for 11a1 and 11 is
+a good prime for 37a1. The conductor\idx{conductor} of a semistable curve is the product of its bad
+primes, so the conductors are $N=11$ and $N=37$, the values printed in the main table of Chapter~7.
+
+\section{Points over \texorpdfstring{$\mathbb F_p$}{Fp}, Hasse's bound and a character sum}
+\idx{Hasse bound}\idx{Legendre symbol}%
+Let $p$ be a prime not dividing $N$. Reducing the coefficients of \eqref{eq:04-model} modulo $p$
+gives a smooth cubic over $\mathbb F_p$; let $\#E(\mathbb F_p)$ be its number of points, the point
+at infinity included, and put
+\begin{equation}\label{eq:04-ap}
+  a_p = p + 1 - \#E(\mathbb F_p).
+\end{equation}
+Hasse's bound is
+\begin{equation}\label{eq:04-hasse}
+  |a_p| \le 2\sqrt p .
+\end{equation}
+The usual proof identifies the eigenvalues $\alpha,\bar\alpha$ of Frobenius on the first cohomology
+of $E$ with $\alpha+\bar\alpha=a_p$ and $\alpha\bar\alpha=p$, whence
+$|\alpha|=|\bar\alpha|=\sqrt p$ and $|a_p|\le 2\sqrt p$ \src{5}. The same pair gives
+$a_{p^k}=\alpha^k+\bar\alpha^k$ and $\#E(\mathbb F_{p^k})=p^k+1-a_{p^k}$ for every $k\ge1$, an
+identity used in Chapter~5.
+
+For computation one wants the count without enumerating the $p+1$ points. Complete the square in
+$y$ in \eqref{eq:04-model}: multiplying by 4 and rearranging,
+\begin{equation}\label{eq:04-complete}
+  (2y + a_1x + a_3)^2 = 4x^3 + b_2x^2 + 2b_4x + b_6 .
+\end{equation}
+For odd $p$ the map $y\mapsto 2y+a_1x+a_3$ is a bijection of $\mathbb F_p$ for each fixed $x$, so
+the number of $y$ satisfying \eqref{eq:04-complete} is the number of $u\in\mathbb F_p$ with
+$u^2=v(x)$, where $v(x)=4x^3+b_2x^2+2b_4x+b_6$. That number is $1+\chi(v(x))$, with $\chi$ the
+Legendre symbol extended by $\chi(0)=0$. Adding the point at infinity and summing over $x$,
+\begin{equation}\label{eq:04-char}
+  \#E(\mathbb F_p) = p + 1 + \sum_{x\in\mathbb F_p} \chi\bigl(v(x)\bigr),
+\end{equation}
+and therefore $a_p=-\sum_{x\in\mathbb F_p}\chi(v(x))$. The sum has $p$ terms of absolute value at
+most 1, so it shows only $|a_p|\le p$; the sharper bound \eqref{eq:04-hasse} is the statement that
+the terms cancel.
+
+\listing{W_count}
+
+The listing carries out \eqref{eq:04-char} at lines 232--254 of \texttt{code/weierstrass.py}: the
+coefficients are reduced modulo $p$ at lines 234--235, the $b$-numbers are formed at lines 245--247
+as in \eqref{eq:04-complete}, the loop at lines 249--253 adds $1$ for a non-zero square and $-1$
+for a non-square while skipping $v(x)=0$ as $\chi(0)=0$ requires, and line 254 returns
+$p+1$ plus the sum. The branch at lines 236--242 counts points by brute force for $p=2$, where $2$
+is not invertible and the completion of the square is unavailable. Nothing in the function tests the
+prime against $N$: it is a count at a good prime, and the caller must supply one. The Legendre
+symbol is evaluated at line 253 by Euler's criterion, $\chi(v)\equiv v^{(p-1)/2}\pmod p$, so the
+count for a prime $p$ costs $O(p\log p)$ field operations and does not enumerate the points; the
+$p=2$ fallback at lines 236--242 tests all $p^2$ pairs instead, for the same reason that the
+completion of the square is unavailable there.
+
+\section{The Euler product at good and bad primes}
+\idx{Euler product}%
+The $L$-function of $E$ is defined by its Euler product,
+\begin{equation}\label{eq:04-euler}
+  L(E,s) = \prod_{p\nmid N} \frac{1}{1 - a_p p^{-s} + p^{1-2s}}
+           \cdot \prod_{p\mid N} \frac{1}{1 - a_p p^{-s}},
+\end{equation}
+with $a_p = p+1-\#E(\mathbb F_p)$ at a good prime and $a_p\in\{1,-1,0\}$ at a bad prime, the three
+values belonging to split multiplicative, non-split multiplicative and additive reduction \src{5}.
+This is the product of \S1.1 of the manuscript \src{5}, and it agrees with the one fixed in
+Chapter~1. The bad prime of each of the two curves is multiplicative: at 11 the model
+\eqref{eq:04-11a1} has $a_{11}=1$, the value asserted by the selftest of
+\texttt{code/lfunction.py} at lines 287--288, and at 37 the model \eqref{eq:04-37a1} has
+$a_{37}=-1$. At a good prime the local factor is $P_p(p^{-s})^{-1}$, with
+\begin{equation}\label{eq:04-local}
+  P_p(T) = 1 - a_pT + pT^2 = (1-\alpha T)(1-\bar\alpha T)
+\end{equation}
+the characteristic polynomial of Frobenius at $p$. The product converges absolutely for
+$\operatorname{Re}s>3/2$: writing $\sigma=\operatorname{Re}s>3/2$, Hasse's bound
+\eqref{eq:04-hasse} gives $|a_pp^{-s}|\le 2p^{1/2-\sigma}$, and $\sum_p p^{1/2-\sigma}$ converges,
+so each local factor may be expanded as a geometric series. The polynomial $P_p$ of
+\eqref{eq:04-local} is the numerator of the zeta function $P_p(T)/((1-T)(1-pT))$ of $E$ over
+$\mathbb F_p$, whose logarithmic derivative produces the counts $\#E(\mathbb F_{p^k})$ for every
+$k$; the Euler product is thus a product of the reciprocals of these numerators, one at each good
+prime, with the linear factor of a bad prime standing in place of the degree-two one.
+
+\section{Dirichlet coefficients and the recurrence}
+\idx{Dirichlet coefficients}%
+On the half-plane of absolute convergence the product \eqref{eq:04-euler} expands as
+$L(E,s)=\sum_{n\ge1}a_nn^{-s}$. The coefficients are multiplicative,
+\begin{equation}\label{eq:04-mult}
+  a_{mn}=a_ma_n \quad \text{for } (m,n)=1, \qquad a_1=1,
+\end{equation}
+and they are determined prime by prime. At a good prime put $X=p^{-s}$; then
+\begin{equation}\label{eq:04-rec}
+  \sum_{k\ge0} a_{p^k}X^k = \frac{1}{1-a_pX+pX^2},
+  \qquad a_{p^k} = a_p a_{p^{k-1}} - p a_{p^{k-2}} \quad (k\ge2),
+\end{equation}
+with $a_{p^0}=1$ and $a_{p}=a_p$. The recurrence is the coefficient identity
+$(1-a_pX+pX^2)\sum_{k\ge0}a_{p^k}X^k=1$, and at $k=2$ it reads $a_{p^2}=a_p^2-p$. At a bad prime
+the local factor is linear, so $a_{p^k}=a_p^k$; for the two semistable curves here $a_p=\pm1$ and
+the powers alternate in sign.
+
+\listing{L_dirc}
+
+The listing is lines 132--173 of \texttt{code/lfunction.py}. A smallest-prime-factor sieve at lines
+141--146 assigns to each $n\le n_{\max}$ its smallest prime factor. The loop at lines 147--167
+builds the list $a_1,a_p,a_{p^2},\dots$ at each prime once, taking $a_p$ from the point count at a
+good prime (line 157) and from the dictionary \texttt{ap\_bad} at a bad one, then applying
+\eqref{eq:04-rec} at line 166 or $a_{p^k}=a_p^k$ at line 163. Line 168 multiplies $a_{p^e}$ by
+$a_m$ for $n=p^em$, which is \eqref{eq:04-mult}. The caller supplies the bad-prime dictionary;
+\texttt{code/bsd.py} computes it from the reduction type, as Chapter~7 describes.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Points and coefficients of 11a1 and 37a1 at their good primes. The counts and the values
+$a_p$ are the output of the character sum \eqref{eq:04-char}; the last column is $a_{p^2}=a_p^2-p$,
+computed from the printed $a_p$ by the recurrence of \S4.}
+\label{tab:ch04-ap}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+curve & $p$ & $\#E(\mathbb F_p)$ & $a_p$ & $a_{p^2}$ \\
+\midrule
+11a1 & 2 & 5 & $-2$ & 2 \\
+11a1 & 3 & 5 & $-1$ & $-2$ \\
+11a1 & 5 & 5 & 1 & $-4$ \\
+11a1 & 7 & 10 & $-2$ & $-3$ \\
+11a1 & 13 & 10 & 4 & 3 \\
+11a1 & 17 & 20 & $-2$ & $-13$ \\
+11a1 & 19 & 20 & 0 & $-19$ \\
+11a1 & 23 & 25 & $-1$ & $-22$ \\
+11a1 & 29 & 30 & 0 & $-29$ \\
+11a1 & 31 & 25 & 7 & 18 \\
+11a1 & 37 & 35 & 3 & $-28$ \\
+\midrule
+37a1 & 2 & 5 & $-2$ & 2 \\
+37a1 & 3 & 7 & $-3$ & 6 \\
+37a1 & 5 & 8 & $-2$ & $-1$ \\
+37a1 & 7 & 9 & $-1$ & $-6$ \\
+37a1 & 11 & 17 & $-5$ & 14 \\
+37a1 & 13 & 16 & $-2$ & $-9$ \\
+37a1 & 17 & 18 & 0 & $-17$ \\
+37a1 & 19 & 20 & 0 & $-19$ \\
+37a1 & 23 & 22 & 2 & $-19$ \\
+37a1 & 29 & 24 & 6 & 7 \\
+37a1 & 31 & 36 & $-4$ & $-15$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The last column has no independent numerical input: it is the recurrence applied to the printed
+$a_p$, and it fixes the trace $a_{p^2}$ of Frobenius at $p^2$ and hence the count
+$\#E(\mathbb F_{p^2})=p^2+1-a_{p^2}$. Exercise~1 carries out one row of the table by hand, and the
+entries obey Hasse's bound \eqref{eq:04-hasse} term by term.
+
+\begin{findingbox}[What the coefficients at the primes determine]
+At a good prime the integer $a_p$ alone determines, through \eqref{eq:04-rec}, every coefficient
+$a_{p^k}$ and with it every count $\#E(\mathbb F_{p^k})=p^k+1-a_{p^k}$, that is the quantity
+$A(p^k)=p^k+1-\#E(\mathbb F_{p^k})=a_{p^k}$ of Chapter~5. At a bad prime of a
+semistable curve $a_p=\pm1$ determines $a_{p^k}=a_p^k$. By multiplicativity \eqref{eq:04-mult} the
+values $a_p$ at all primes therefore determine every $a_n$, and by \eqref{eq:04-euler} they
+determine $L(E,s)$ as a Dirichlet series; no further data at the primes enter.
+\end{findingbox}
+
+\section{Modularity and the completed function}
+\idx{modularity}\idx{root number}\idx{completed L-function}%
+By modularity, $L(E,s)$ is the $L$-function of a weight-two newform of level $N$,
+$f(z)=\sum_{n\ge1}a_ne^{2\pi inz}$, and the completed function
+\begin{equation}\label{eq:04-lambda}
+  \Lambda(E,s) = \Bigl(\frac{\sqrt N}{2\pi}\Bigr)^{s}\Gamma(s)L(E,s)
+  = \int_0^\infty f(iy/\sqrt N)\,y^{s-1}\,dy
+\end{equation}
+is entire and satisfies the functional equation
+\begin{equation}\label{eq:04-fe}
+  \Lambda(E,s) = \epsilon\,\Lambda(E,2-s), \qquad \epsilon\in\{1,-1\}
+\end{equation}
+\src{5}\src{19}. For semistable $E$ the sign is
+\begin{equation}\label{eq:04-eps}
+  \epsilon = -\prod_{p\mid N} w_p,
+\end{equation}
+with the local sign $w_p=-1$ at a split multiplicative prime and $w_p=+1$ at a non-split one. For the
+two curves of this chapter the sign is the column $\epsilon$ of the main table of Chapter~7, $+1$
+for 11a1 and $-1$ for 37a1; the reduction at 11 is split, which gives $w_{11}=-1$ and
+$\epsilon=+1$, and the reduction at 37 is non-split, which gives $w_{37}=+1$ and $\epsilon=-1$.
+
+For 37a1 the sign $-1$ has a visible consequence. Setting $s=1$ in \eqref{eq:04-fe} gives
+$\Lambda(1)=-\Lambda(1)$, so $\Lambda(1)=0$; the prefactor $(\sqrt N/2\pi)^s\Gamma(s)$ of
+\eqref{eq:04-lambda} is finite and non-zero at $s=1$, so $L(1)=0$ as well. The order of vanishing at
+the centre is thus at least one, and comparing orders on the two sides of \eqref{eq:04-fe} shows
+that it is odd. The main table of Chapter~7 prints the analytic rank $1$ for 37a1, and the first
+Taylor coefficient $c_1=0.30599977$; that coefficient is evaluated from the representation
+\eqref{eq:04-afe} below.
+
+\section{The approximate functional equation used by the code}
+\idx{approximate functional equation}%
+The integral \eqref{eq:04-lambda} has the exponential decay of $f(iy/\sqrt N)$ as $y\to\infty$ but
+not as $y\to0$, so it is split at $y=1$. On $0<y\le1$ one substitutes $y\mapsto1/y$; the Fricke
+involution of level $N$ acts as $f(-1/(Nz))=-\epsilon Nz^2f(z)$, which at $z=iy/\sqrt N$ reads
+$f(i/(y\sqrt N))=\epsilon y^2f(iy/\sqrt N)$, so the piece over $(0,1)$ becomes the piece over
+$(1,\infty)$ of $\Lambda(2-s)$. Put $c_n=2\pi n/\sqrt N$. With $\Gamma(s,c)=\int_c^\infty
+e^{-t}t^{s-1}dt$ the upper incomplete gamma function, the two pieces together give
+\begin{equation}\label{eq:04-afe}
+  \Lambda(s) = \sum_{n\ge1} a_n\Bigl[ c_n^{-s}\Gamma(s,c_n)
+  + \epsilon\,c_n^{s-2}\Gamma(2-s,c_n)\Bigr],
+\end{equation}
+where the two summands are $I_n(s)$ and $\epsilon I_n(2-s)$ for
+\begin{equation}\label{eq:04-In}
+  I_n(s) = c_n^{-s}\Gamma(s,c_n) = \int_1^\infty e^{-c_ny}y^{s-1}\,dy .
+\end{equation}
+Both decay like $e^{-c_n}$: for fixed $s$ with $\sigma=\operatorname{Re}s$ and $c_n>\sigma$ one has
+$|I_n(s)|\le C_\sigma e^{-c_n}/(c_n-\sigma)$. The series may therefore be truncated, and the
+omitted terms total at most a constant multiple of the first omitted term; Exercise~5 makes the
+constant explicit. The module documents the truncation error as bounded by the size of the first
+omitted term, at lines 15--16 of \texttt{code/lfunction.py}, and returns its own bound in the
+attribute \texttt{tail} at line 193. The selftest reports that bound as $2.9\times10^{-64}$ for
+11a1 with $n_{\max}=80$, and asserts $a_1=1$, $a_2=-2$, $a_4=2$ and $a_{11}=1$ at lines 287--288,
+values consistent with \eqref{eq:04-rec} and with the table above.
+
+\listing{L_series}
+
+The listing is lines 175--209: the class \texttt{LSeries}, its constructor at lines 183--193
+(coefficients by the routine just read; the bound \texttt{tail} at line 193), the method
+\texttt{Lambda} at lines 195--205 evaluating \eqref{eq:04-afe} term by term with the incomplete
+gamma, and the method \texttt{L} at lines 207--209 dividing by the completion factor. The default
+truncation at line 189 is $n_{\max}=\lfloor7.5\sqrt N\rfloor+30$; the selftest overrides it with
+$80$.
+
+\begin{caveatbox}[What a value at $s=1$ certifies]
+For a curve with $\epsilon=-1$ the bracket in \eqref{eq:04-afe} vanishes at $s=1$ term by term,
+since $c_n^{-1}\Gamma(1,c_n)=c_n^{-1}\Gamma(1,c_n)$. The computed zero of $L(1)$ for 37a1 is
+therefore a consequence of the sign in \eqref{eq:04-eps} and not an independent numerical finding;
+what the evaluation certifies is only that the sign is $-1$. More generally the series certifies a
+value of $\Lambda$ at $s=1$ to the size of the returned bound, under the representation
+\eqref{eq:04-afe}. It does not certify the continuation of $L(E,s)$ to $s=1$, which comes from
+modularity \eqref{eq:04-fe}; it does not certify an order of vanishing, which needs the Taylor
+coefficients of Chapter~7; and it says nothing about the conjecture. For $\epsilon=+1$ the value is
+genuinely a sum: for 11a1 the series gives $L(1)=0.25384186$, the entry of the main table of
+Chapter~7.
+\end{caveatbox}
+
+\section{Exercises}
+\begin{exercise}
+For $E: y^2+y=x^3-x$ over $\mathbb F_5$, compute $v(x)=4x^3-4x+1$ for $x=0,1,2,3,4$, evaluate the
+Legendre symbols $\chi(v(x))$, and verify from \eqref{eq:04-char} that $\#E(\mathbb F_5)=8$, in
+agreement with Table~\ref{tab:ch04-ap}.
+\end{exercise}
+\begin{exercise}
+From the local Euler factor at a good prime $p$, prove that $a_{p^2}=a_p^2-p$ and, more generally,
+that $a_{p^k}=a_pa_{p^{k-1}}-pa_{p^{k-2}}$ for $k\ge2$. Check the values for 11a1: with
+$a_2=-2$ and $a_3=-1$, compute $a_4$ and $a_9$ and compare with Table~\ref{tab:ch04-ap}.
+\end{exercise}
+\begin{exercise}
+Show that the completed function of 37a1 satisfies \eqref{eq:04-fe} with $\epsilon=-1$. Verify from
+$\Delta=37$ and $c_6=-216$ that the reduction at 37 is multiplicative and non-split, so that
+$w_{37}=+1$ and \eqref{eq:04-eps} gives $\epsilon=-1$; then deduce $\Lambda(1)=0$, that the order of
+vanishing of $L$ at $1$ is odd, and with $c_1=0.30599977$ that the analytic rank is $1$.
+\end{exercise}
+\begin{exercise}
+Explain why the primes dividing $N$ are skipped in the character sum: why the count of
+\eqref{eq:04-char} computes the coefficient $a_p$ of the Euler product only at a good prime, why
+\eqref{eq:04-euler} prescribes a linear local factor at $p\mid N$, and where in the two listings the
+bad primes are kept out of the point count.
+\end{exercise}
+\begin{exercise}
+Show that the tail bound is the first omitted term. With $c_n=2\pi n/\sqrt N$ and
+$\sigma=\operatorname{Re}s$, prove $|I_n(s)|\le Ce^{-c_n}/(c_n-\sigma)$ for $c_n>\sigma$, and
+deduce that the sum of the terms of \eqref{eq:04-afe} omitted after $n_{\max}=m-1$ is at most the
+first omitted term times $(1-e^{-2\pi/\sqrt N})^{-1}$ up to a factor $1+O(m^{-1})$, using
+$|a_n|\le2n$. Evaluate $e^{-2\pi/\sqrt N}$ for 11a1.
+\end{exercise}

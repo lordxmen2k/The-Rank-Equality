@@ -1,0 +1,44 @@
+\begin{listingpanel}{code/weierstrass.py  /  lines 191--230}
+\begin{Verbatim}[numbers=left, firstnumber=191, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+    def torsion(self, search_bound=(120, 12)):
+        """Torsion subgroup from the reduction bound and a bounded point search.
+
+        For a prime p >= 5 of good reduction the reduction map injects the torsion
+        of E(Q) into E(F_p), so the torsion order divides gcd_p #E(F_p) over the
+        first three good primes p >= 5.  Conversely we close the searched points of
+        finite order under addition (the torsion points of small height), and the
+        routine passes when the order of that subgroup divides the bound.
+        """
+        bound = 0
+        used = []
+        for p in (5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97):
+            if self.disc.numerator % p == 0:
+                continue
+            n = self.count_points_mod(p)
+            bound = n if bound == 0 else gcd(bound, n)
+            used.append((p, n))
+            if len(used) == 3:
+                break
+        pts = self.search(*search_bound)
+        gen = []
+        for P in pts:
+            if P is None:
+                continue
+            if self.order(P, limit=bound) is not None:
+                gen.append(P)
+        group = {None}
+        frontier = list(gen)
+        while frontier:
+            P = frontier.pop()
+            if P in group:
+                continue
+            for Q in list(group):
+                R = self.add(Q, P)
+                if R not in group:
+                    group.add(R)
+                    frontier.append(R)
+            group.add(P)
+        return {"bound": bound, "order": len(group), "ok": (bound % len(group) == 0),
+                "generators": gen, "primes": used}
+\end{Verbatim}
+\end{listingpanel}

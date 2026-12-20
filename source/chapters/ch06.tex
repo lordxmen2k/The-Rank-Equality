@@ -1,0 +1,442 @@
+\chapter{Heights, pairings, and the regulator}
+\label{ch:06}
+\chapterlead{This chapter builds the Euclidean lattice structure of the Mordell--Weil group
+modulo torsion. It defines the naive height of a rational point, the doubling limit that
+turns that height into the canonical height, and the bilinear form attached to the height; it
+proves the telescoping identity and the bounded error that make the limit a finite
+computation, and reads the code of the book that carries the computation out in exact
+rational arithmetic. It then defines the regulator as a Gram determinant, proves the
+criterion by which the determinant detects independence modulo torsion, and examines the
+saturation step of the point search and the error returned with a computed regulator. After
+the chapter the reader can compute the height and the pairing of a given point, prove the
+Gram criterion, and say what a printed regulator at a stated depth is worth.}
+
+\section{The height of a rational point}
+
+Let $E$ be an elliptic curve over $\mathbb Q$, given by an integral Weierstrass equation, and
+let $P\in E(\mathbb Q)$ be a point other than the origin. Write $x(P)=a/b$ with integers $a$
+and $b$, where $b>0$ and $\gcd(|a|,b)=1$, and put the \emph{naive height}\idx{naive height}
+of $P$ to be
+\begin{equation}\label{eq:ch06-hx}
+  h_x(P) = \log\max\{|a|, b\}, \qquad h_x(O) = 0 .
+\end{equation}
+This is the height convention (1.1) of the paper of 7 October 2026 \src{20}. The code computes
+it at lines 133--138 of \texttt{code/weierstrass.py}: the static method \texttt{hx} returns
+$\mathtt{0.0}$ for the origin and $\log\max\{|a|,b\}$ otherwise, taken from the exact
+numerator and the exact denominator of the rational $x$-coordinate.
+
+Negation sends $(x,y)$ to $(x,-y-a_1x-a_3)$ and leaves the $x$-coordinate unchanged, so
+$h_x(P)=h_x(-P)$ and $h_x\ge0$. The height vanishes exactly at the points whose
+$x$-coordinate, in lowest terms, has numerator of absolute value at most $1$ and denominator
+$1$; that is, at the points with $x(P)\in\{-1,0,1\}$. Every point of the height tables below
+lies there, which is why the first term of each sequence is $0$.
+
+The height depends on the model, but only by a bounded amount. An admissible change of
+variables over $\mathbb Q$ sends $x$ to $u^{-2}x+r$ with $u\in\mathbb Q^{\times}$ and
+$r\in\mathbb Q$; write $u^2=p/q$ and $r=s/t$ in lowest terms. If $x'=a'/b'$ is in lowest
+terms then $x=(tqa'+spb')/(tpb')$, and reducing a fraction does not increase the maximum of
+its numerator and denominator, so
+\[
+  h_x(P) \le h_x'(P) + \log(|tq|+|sp|+|tp|),
+\]
+and the estimate in the other direction follows by interchanging the two models. An error of
+this bounded kind is annihilated by the factor $4^{-n}$ in \eqref{eq:ch06-H}, which is the
+sense in which the height of the next section belongs to the curve rather than to the
+equation chosen for it.
+
+The height that the manuscript of 19 December 2026 attaches to a space of sections is of the
+same type, a logarithm of the size of the primitive integer data that define the space. For a
+plane cubic and a point $Q=(x:y:z)$ in primitive integer coordinates, the linear forms
+vanishing at $Q$ make up the plane $W_Q=\{(a,b,c):ax+by+cz=0\}$, whose arithmetic height is
+\begin{equation}\label{eq:ch06-covol}
+  -\deg W_Q = \log\operatorname{covol}_{\mathbb R}\bigl(W_Q\cap\mathbb Z^3\bigr)
+  = \tfrac12\log(x^2+y^2+z^2),
+\end{equation}
+as computed in \S1.3.2 of that manuscript \src{5}: a basis of $W_Q\cap\mathbb Z^3$ extends to
+a basis of $\mathbb Z^3$ by adjoining any integer vector with $ax+by+cz=1$, and the resulting
+parallelepiped then has volume one and altitude $1/\sqrt{x^2+y^2+z^2}$. The rank argument of
+Part~III translates such subspaces, and the quantity that measures the cost of a translation
+is the canonical height of the next section.
+
+\section{The doubling limit}
+
+For $n\ge0$ put
+\begin{equation}\label{eq:ch06-A}
+  A_n(P) = 4^{-n}h_x\bigl([2^n]P\bigr),
+\end{equation}
+so that $A_0(P)=h_x(P)$ and $A_n(O)=0$. The \emph{canonical height}\idx{canonical height} of
+$P$ is
+\begin{equation}\label{eq:ch06-H}
+  H(P) = \lim_{n\to\infty} A_n(P).
+\end{equation}
+The limit exists, and the reason is a telescoping sum. Define
+\begin{equation}\label{eq:ch06-e}
+  e(Q) = h_x(2Q) - 4h_x(Q).
+\end{equation}
+Since $4^{-(n+1)}h_x([2^{n+1}]P) = 4^{-n}h_x([2^n]P) + 4^{-(n+1)}e([2^n]P)$, one has
+\begin{equation}\label{eq:ch06-telescope}
+  A_{n+1}(P) - A_n(P) = 4^{-(n+1)}e\bigl([2^n]P\bigr).
+\end{equation}
+The function $e$ is bounded. The duplication formula
+\begin{equation}\label{eq:ch06-dup}
+  x(2Q) = \frac{x^4 - b_4x^2 - 2b_6x - b_8}{4x^3 + b_2x^2 + 2b_4x + b_6}
+\end{equation}
+expresses $x(2Q)$ as a rational function of $x(Q)$ of degree four, and for a rational map
+$\phi$ of degree $d$ on the projective line the naive height satisfies
+$h(\phi(R)) = d\,h(R) + O(1)$, with a constant depending only on $\phi$. Taking for $h$ the
+logarithm of the maximum of the integer coordinates of a point of $\mathbb P^1$ gives
+$h_x(2Q)=4h_x(Q)+O(1)$, with the constant depending only on the coefficients of
+\eqref{eq:ch06-dup}; this is the standard estimate for heights under a morphism, in the
+chapter that the manuscript cites for the canonical height \src{5}. Put
+$M=\sup_{Q\in E(\mathbb Q)}|e(Q)|$, which is finite by that estimate. Summing
+\eqref{eq:ch06-telescope} over $m>n$ gives the \emph{tail bound}\idx{tail bound}
+\begin{equation}\label{eq:ch06-tail}
+  \bigl|H(P) - A_n(P)\bigr| \le \sum_{m>n} 4^{-m}\,M = \frac{M}{3}\,4^{-n},
+\end{equation}
+which proves the convergence of the sequence and bounds its remainder. The height $H$ is
+therefore well defined on $E(\mathbb Q)$, it satisfies $H(O)=0$, and by the preceding section
+it does not depend on the model.
+
+The routine that evaluates all this is the listing below. The method
+\texttt{height\_sequence} at lines 140--148 of \texttt{code/weierstrass.py} forms
+$A_0,\dots,A_k$ by repeated exact doubling and division by $4^j$; the method
+\texttt{canonical\_height} at lines 150--164 returns the last value $A_k$, with
+\texttt{steps}$=9$ by default, together with a bound built from the last two terms; and the
+method \texttt{pairing} at lines 166--170 forms the bilinear form of the next section from
+three calls.
+
+\listing{W_height}
+
+Exact arithmetic is what makes the sequence meaningful. The doubling inside
+\texttt{height\_sequence} is performed on rational points of the curve, in \texttt{Fraction}
+coordinates, so that $h_x([2^n]P)$ is the logarithm of an exact numerator and an exact
+denominator and the only rounding in $A_n$ is that of the logarithm itself. The price is that
+the coordinates grow: since $h_x([2^n]P)=4^nA_n(P)$ tends to $4^nH(P)$, the numerator and
+denominator of $x([2^n]P)$ carry about $4^nH(P)/\log 10$ decimal digits, the number estimated
+in Exercise~5.
+
+The comment at lines 153--155 argues that the tail is at most $(4/3)|A_n-A_{n-1}|$, and line
+163 returns exactly that quantity at the depth reached, the added term
+$4^{-\text{steps}}10^{-9}$ being below the printed precision. Write
+$\delta_k = A_k-A_{k-1} = 4^{-k}e([2^{k-1}]P)$. If the increments decreased geometrically,
+$|\delta_{m+1}|\le\tfrac14|\delta_m|$ for $m\ge k$, then
+\[
+  |H-A_{k-1}| \le |\delta_k|\Bigl(1+\tfrac14+\tfrac1{16}+\cdots\Bigr) = \tfrac43|\delta_k|
+  = \tfrac43|A_k-A_{k-1}|,
+\]
+so the factor $4/3$ is the sum of a geometric series of ratio $1/4$. It matters which bound
+this is: it bounds the tail after $A_{k-1}$, and it is a bound only while the ratio condition
+holds. Table~\ref{tab:ch06-height} shows that the condition fails at intermediate depths.
+
+Table~\ref{tab:ch06-height} prints the sequence for $P=(0,0)$ on the curve 37a1,
+$y^2+y=x^3-x$, from \texttt{data/table\_height.tsv}: one row for each $k$ from $0$ to $9$, the
+value $A_k$, and the bound returned by the code at that depth.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The doubling sequence $A_k=4^{-k}h_x([2^k]P)$ for $P=(0,0)$ on 37a1 and the bound
+returned by the code at each depth, from \texttt{data/table\_height.tsv}. The bound printed at
+$k=0$ is \texttt{nan} in the file, since no previous term exists.}
+\label{tab:ch06-height}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$k$ & $A_k$ & bound \\
+\midrule
+0 & 0.000000000000 & --- \\
+1 & 0.000000000000 & $0$ \\
+2 & 0.043321698785 & $5.776\times10^{-2}$ \\
+3 & 0.050294934764 & $9.298\times10^{-3}$ \\
+4 & 0.051100633562 & $1.074\times10^{-3}$ \\
+5 & 0.051100783480 & $1.999\times10^{-7}$ \\
+6 & 0.051101366615 & $7.775\times10^{-7}$ \\
+7 & 0.051103419991 & $2.738\times10^{-6}$ \\
+8 & 0.051110649291 & $9.639\times10^{-6}$ \\
+9 & 0.051111408154 & $1.012\times10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first two terms vanish: $x(P)=0$ gives $h_x(P)=\log\max\{0,1\}=0$, and $2P=(1,0)$ gives
+$h_x(2P)=\log\max\{1,1\}=0$ as well, so $A_0=A_1=0$. The first non-zero term is
+$A_2=0.043321698785$; Exercise~1 shows that it equals $\tfrac1{16}\log 2$, because
+$4P=(2,-3)$ and $\log2/16 = 0.043321698785\ldots$. From $k=2$ onward the sequence increases to
+$0.051111408154$ at $k=9$, and that value agrees at all eight printed places with the
+regulator $0.05111141$ printed for 37a1 in the main table of Chapter~7. The regulator of a
+rank-one curve is $H$ of a generator, as the next section shows, and
+$H(0,0)=0.0511114082$ to ten decimals.
+
+The last column is the number returned by the routine, and it is not always a bound. The
+increments read off the table are $1.499\times10^{-7}$ at $k=5$, $5.831\times10^{-7}$ at
+$k=6$, $2.053\times10^{-6}$ at $k=7$ and $7.229\times10^{-6}$ at $k=8$, so the ratio condition
+fails repeatedly, and at $k=5$ the returned bound $1.999\times10^{-7}$ is $53$ times smaller
+than $A_9-A_5=1.062\times10^{-5}$. What is true is \eqref{eq:ch06-tail}. On the tabulated
+range of this orbit the values of $e$ are at most $\log2=0.693147\ldots$ in absolute value,
+attained at $Q=2P$; if that value bounds $e$ on the whole orbit, \eqref{eq:ch06-tail} gives
+$|H-A_9|\le\log2\cdot4^{-9}/3 = 8.8\times10^{-7}$, of the same order as the printed
+$1.012\times10^{-6}$. The true remainder is smaller still: the code at depth $10$ returns
+$0.051111408154118$ against $A_9=0.051111408154$, a difference of about
+$9.7\times10^{-15}$. The lesson deserves a name: the shape of a truncation bound does not make
+it a bound, and for an orbit whose increments fluctuate one increment is not the constant that
+\eqref{eq:ch06-tail} requires.
+
+For a curve of higher rank the same routine is run at a shallower depth.
+Table~\ref{tab:ch06-5077} gives the value at $k=8$ for the three basis points of 5077a1, the
+curve $y^2+y=x^3-7x+6$, whose depth is $8$ in the curve file of the book. The three numbers
+approximate $H(-1,-4)$, $H(0,-3)$ and $H(1,-1)$, and their product, about $0.798$, is not the
+regulator. The regulator is the determinant of the matrix of pairings, which at this depth is
+$0.41714522$ (Table~\ref{tab:ch06-reg}); the off-diagonal entries
+$B(P,Q)=\tfrac12(H(P+Q)-H(P)-H(Q))$ are not zero, and they bring the determinant down to about
+half the product of the diagonal ones.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The value $A_8=4^{-8}h_x([2^8]P)$ and the returned bound for the three basis points
+of 5077a1 at the depth used for that curve, from \texttt{data/table\_height.tsv}.}
+\label{tab:ch06-5077}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+$P$ & $A_8$ & bound \\
+\midrule
+$(-1,-4)$ & 1.205080653022 & $5.474\times10^{-6}$ \\
+$(0,-3)$  & 0.990905122260 & $5.477\times10^{-6}$ \\
+$(1,-1)$  & 0.668204059763 & $5.349\times10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The pairing}
+
+The canonical height is a quadratic form, and its polar form is the height pairing. For
+$P,Q\in E(\mathbb Q)$ define
+\begin{equation}\label{eq:ch06-pairing}
+  B(P,Q) = \frac{H(P+Q)-H(P)-H(Q)}{2}.
+\end{equation}
+This is the pairing of (1.1) of \src{20} and of \S2 of \src{5}; it is the bilinear form whose
+Gram matrices this chapter studies. Two identities are immediate. Since $h_x(-R)=h_x(R)$ the
+limit satisfies $H(-R)=H(R)$, and since $h_x([2^{n+1}]R)=4^{n+1}A_{n+1}(R)$ it satisfies
+$H(2R)=4H(R)$. With them,
+\begin{equation}\label{eq:ch06-BPP}
+  B(P,P) = \frac{H(2P)-2H(P)}{2} = \frac{4H(P)-2H(P)}{2} = H(P).
+\end{equation}
+Bilinearity needs one further line. On a plane cubic the addition law writes the coordinates
+of $R+S$ as rational functions of the coordinates of $R$ and $S$, so that
+$|h_x(R+S)-h_x(R)-h_x(S)|\le C$ for a constant $C$ depending only on the curve; applying this
+with $R=2^nu$ and $S=2^nv$ to the combination
+$h_x(R+S)+h_x(R-S)-2h_x(R)-2h_x(S)$ gives a quantity bounded by $2C$ independently of $n$.
+Dividing by $4^n$ and letting $n\to\infty$ yields the parallelogram identity
+\begin{equation}\label{eq:ch06-para}
+  H(u+v)+H(u-v) = 2H(u)+2H(v) \qquad\bigl(u,v\in E(\mathbb Q)\bigr),
+\end{equation}
+and \eqref{eq:ch06-para}, with $H(-w)=H(w)$, implies that $B$ is symmetric and additive in
+each argument; after extension by scalars, $B$ is a bilinear form on
+$E(\mathbb Q)\otimes\mathbb R$. In the same space the canonical height is a positive definite
+quadratic form \src{5}, so $H(P)\ge0$ with equality exactly at the torsion points, and $B$ is
+the associated inner product. The normalisation used throughout is that of \eqref{eq:ch06-H}
+and \eqref{eq:ch06-pairing} together with $B(P,P)=H(P)$, the one shared by the two papers
+\src{5}\src{20}; no other normalisation of the canonical height is used.
+
+The code forms the pairing at lines 166--170 of \texttt{code/weierstrass.py}: three calls to
+\texttt{canonical\_height} at $P$, $Q$ and $P+Q$ are combined as
+$(H(P+Q)-H(P)-H(Q))/2$, and the bound $(e_1+e_2+e_3)/2$ is returned with the value. The
+routines that build a regulator keep the value and drop the bound, and Section~6 returns to
+what that costs.
+
+\section{The Gram matrix and independence}
+
+For points $P_1,\dots,P_m\in E(\mathbb Q)$ the \emph{Gram matrix}\idx{Gram matrix} of the
+\emph{height pairing}\idx{height pairing} is $G(P_1,\dots,P_m)=(B(P_i,P_j))_{1\le i,j\le m}$.
+For a vector $c=(c_1,\dots,c_m)\in\mathbb Q^m$ with $T=\sum_ic_iP_i$ one has
+\begin{equation}\label{eq:ch06-quad}
+  c^{\mathsf T}Gc = \sum_{i,j}c_ic_jB(P_i,P_j) = H(T) \ge 0,
+\end{equation}
+with equality if and only if $T$ is torsion. So $G$ is positive semidefinite, and
+\begin{equation}\label{eq:ch06-criterion}
+  \det G(P_1,\dots,P_m) \ne 0 \quad\Longleftrightarrow\quad
+  P_1,\dots,P_m \text{ are independent modulo torsion.}
+\end{equation}
+The proof is short. If some non-trivial combination $T=\sum_ic_iP_i$ were torsion, the
+right-hand side of \eqref{eq:ch06-quad} would vanish at a non-zero $c$; and for a positive
+semidefinite matrix $G$ the equality $c^{\mathsf T}Gc=0$ forces $Gc=0$, since
+$0\le(c+tv)^{\mathsf T}G(c+tv)=2t\,v^{\mathsf T}Gc+t^2v^{\mathsf T}Gv$ for every $v$ and small
+$t$ leaves $v^{\mathsf T}Gc=0$. Hence $\det G=0$. Conversely, if $\det G=0$ there is $c\ne0$
+with $Gc=0$, and then $H(\sum_ic_iP_i)=c^{\mathsf T}Gc=0$, so that $\sum_ic_iP_i$ is torsion
+by the positive definiteness of $H$ and the points are dependent modulo torsion. This proves
+\eqref{eq:ch06-criterion}; the first direction alone is Exercise~4.
+
+Two remarks connect the criterion with the manuscript. The matrix $(B(P_i,P_j))$ of a basis
+has rank $r_{\mathrm{alg}}$, and \S2 of \src{5} records that in an orthonormal basis for the
+pairing each vector contributes one to the trace of the pairing matrix, so that the trace in
+an orthonormal basis is $r_{\mathrm{alg}}$. The determinant of the same matrix for a basis is
+the regulator, to which the next section turns.
+
+\section{The regulator of a basis}
+
+Let $P_1,\dots,P_r$ be a basis of the free group
+$E(\mathbb Q)/E(\mathbb Q)_{\mathrm{tors}}$. The \emph{regulator}\idx{regulator} of $E$ is
+\begin{equation}\label{eq:ch06-reg}
+  \operatorname{Reg}(E) = \det\bigl(B(P_i,P_j)\bigr)_{1\le i,j\le r},
+  \qquad \operatorname{Reg}(E)=1 \text{ when } r=0.
+\end{equation}
+This is the convention of (1.1) of \src{20}, and it is the $\operatorname{Reg}$ of the refined
+identity of Chapters~1 and 7 \src{5}. In rank one it is $H(P_1)$ by \eqref{eq:ch06-BPP}; in
+rank zero the determinant of the empty matrix is $1$, which is why the three rank-zero curves
+of the main table print $1.00000000$.
+
+The determinant is a property of the lattice and not of the basis. If
+$P_i'=\sum_jm_{ij}P_j$ with $M=(m_{ij})\in\operatorname{GL}_r(\mathbb Z)$, then
+\begin{equation}\label{eq:ch06-index}
+  \det\bigl(B(P_i',P_j')\bigr) = (\det M)^2\det\bigl(B(P_i,P_j)\bigr)
+  = \det\bigl(B(P_i,P_j)\bigr).
+\end{equation}
+More generally, if $L'\subset L$ is a subgroup of index $d$, a basis of $L'$ is given by a
+matrix $M$ with $|\det M|=d$, and the determinant attached to $L'$ is $d^2$ times that
+attached to $L$; this is the sentence of \src{20} saying that an index-$d$ sublattice has
+pairing determinant $d^2\operatorname{Reg}(E)$. Geometrically, $\operatorname{Reg}(E)$ is the
+square of the covolume\idx{covolume} of the \emph{Mordell--Weil lattice}\idx{Mordell--Weil
+lattice} $E(\mathbb Q)/E(\mathbb Q)_{\mathrm{tors}}$ in $E(\mathbb Q)\otimes\mathbb R$ for
+the inner product $B$.
+
+The bases and the regulators of the nine curves are produced by the routine
+\texttt{rank\_and\_regulator} of \texttt{code/bsd.py}, which is the listing below; Table~
+\ref{tab:ch06-reg} records its output for the nine curves, with the depth at which the heights
+were taken and the bound that the routine returns with the determinant.
+
+\listing{B_rank}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The rank, the depth of the heights (from \texttt{data/curves.tsv}), the regulator
+and the bound returned with it, for the nine curves of the book. The regulators are the
+$\operatorname{Reg}$ column of the main table of Chapter~7.}
+\label{tab:ch06-reg}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+curve & $r_{\mathrm{alg}}$ & depth & $\operatorname{Reg}$ & bound \\
+\midrule
+11a1   & 0 & 9 & 1.00000000 & $0$ \\
+17a1   & 0 & 9 & 1.00000000 & $0$ \\
+19a1   & 0 & 9 & 1.00000000 & $0$ \\
+37a1   & 1 & 9 & 0.05111141 & $4\times10^{-9}$ \\
+43a1   & 1 & 9 & 0.06281677 & $4\times10^{-9}$ \\
+53a1   & 1 & 9 & 0.09298221 & $4\times10^{-9}$ \\
+61a1   & 1 & 9 & 0.07918801 & $4\times10^{-9}$ \\
+389a1  & 2 & 8 & 0.15246177 & $8\times10^{-8}$ \\
+5077a1 & 3 & 8 & 0.41714522 & $1.2\times10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For three of the rows the basis is recorded in the tables. The rank-one curve 37a1 is
+generated by $(0,0)$, with $H(0,0)=0.0511114082$; the rank-two curve 389a1 has basis
+$(-1,-2)$, $(0,-1)$; and the rank-three curve 5077a1 has basis $(-1,-4)$, $(0,-3)$, $(1,-1)$,
+the three points of Table~\ref{tab:ch06-5077}. For 5077a1 the Gram matrix at depth $8$ is a
+$3\times3$ matrix whose diagonal entries $B(P,P)=(H(2P)-2H(P))/2$ differ from the $A_8$ of
+Table~\ref{tab:ch06-5077} in the sixth or seventh decimal place, whose off-diagonal entries
+are of the same size as the diagonal ones, and whose determinant is the printed
+$0.41714522$.
+
+\begin{findingbox}[The lattice and its determinant]
+For a basis $P_1,\dots,P_r$ of $E(\mathbb Q)/E(\mathbb Q)_{\mathrm{tors}}$ the Gram matrix
+$(B(P_i,P_j))$ of the height pairing has determinant $\operatorname{Reg}(E)$, which is
+positive exactly when the points are independent modulo torsion, equals the squared covolume
+of the Mordell--Weil lattice, and multiplies by $d^2$ when the basis is replaced by one of an
+index-$d$ sublattice \src{20}. For the nine curves of the book the determinants are those of
+Table~\ref{tab:ch06-reg}: $1.00000000$ in rank zero, values from $0.05111141$ to $0.09298221$
+in rank one, $0.15246177$ in rank two and $0.41714522$ in rank three.
+\end{findingbox}
+
+\section{Saturation and the returned error}
+
+The listing of the previous section has three stages, and the second and third of them are
+what the reader has to watch. The first stage, at line 165, is a bounded point search
+described by the method \texttt{search} at lines 107--130 of \texttt{code/weierstrass.py}:
+candidates are the points with $x=a/b^2$, $|a|\le400$ and $1\le b\le20$, sorted by naive
+height, of which the routine keeps the first 36. The second stage, at lines 166--175, is the
+\emph{greedy basis}\idx{greedy basis}: a candidate $P$ is appended to the basis when the
+determinant of the trial Gram matrix, computed with \texttt{pairing} at depth
+\texttt{select\_steps} $=5$, exceeds $10^{-3}$, and the loop stops when the basis has reached
+the \texttt{target} number of points or four points. The third stage, at lines 176--189, is
+the \emph{saturation}\idx{saturation}: for each basis point $P$ and for $n=2,3,5,7$ in turn
+the routine looks through the same 36 searched points for a $Q$ with $nQ=P$, replaces $P$ by
+$Q$ on finding one, and begins again. Line 192 then passes the basis to the method \texttt{regulator} at
+lines 184--189 of \texttt{code/weierstrass.py}, which returns the Gram determinant together
+with the number $4\cdot10^{-\text{steps}}n$ at its line 189.
+
+The reason for the third stage is \eqref{eq:ch06-index}. If the greedy basis generates a
+proper sublattice $L'\subset L$ of index $d$, its Gram determinant is
+$d^2\operatorname{Reg}(E)$ and the regulator is too large by the square of an integer. When
+the index is divisible by a prime $n\le7$ the sublattice can arise because the basis holds
+$nQ$ in place of $Q$: the greedy test compares determinants as candidates are offered in
+order of naive height, and a multiple of a point can be accepted at a stage at which its root
+was rejected. The replacement $P\mapsto Q$ divides $H(P)$ by $n^2$, so the sum of the heights
+of the basis strictly decreases at each replacement and the loop terminates. What the loop
+guarantees at its end is exactly what it tests: no basis point is the image under
+multiplication by $2$, $3$, $5$ or $7$ of one of the 36 searched points. It does not test a
+general index. In $\mathbb Z^2$ the sublattice generated by $(1,0)$ and $(1,2)$ has index $2$,
+yet neither generator is twice a point of $\mathbb Z^2$; a basis of that kind would pass the
+loop with a determinant four times too large. Saturation in the sense that catches every
+index requires a search for roots in the lattice, not only for roots of the basis elements.
+
+The bound returned with the determinant is the number at the end of line 189 of
+\texttt{code/weierstrass.py}, $4\cdot10^{-\text{steps}}n$ with $n$ the rank. It is not built
+from the height errors: the method \texttt{regulator} at lines 184--189 forms the determinant
+of the matrix of pairings and
+discards the bounds returned by \texttt{pairing}, which are $(e_1+e_2+e_3)/2$ for the three
+heights involved. The two scales differ by a factor of about forty. For 5077a1 at depth $8$
+the bounds on the three heights of Table~\ref{tab:ch06-5077} are about $5\times10^{-6}$, while
+the number returned with the regulator is $4\cdot10^{-8}\cdot3=1.2\times10^{-7}$. Increasing
+the depth by one changes the determinant: the regulator of 389a1, printed as $0.15246177$ at
+the depth $8$ used for that curve, becomes $0.15246261$ at depth $9$ (computed by the code of
+this chapter at depth $9$), a change of $8.4\times10^{-7}$ against a returned bound of
+$4\cdot10^{-8}\cdot2=8\times10^{-8}$; the regulator of 5077a1, printed as $0.41714522$ at
+its depth $8$, becomes $0.41714390$ at depth $9$ (computed by the same code), a change of
+$1.3\times10^{-6}$ against the returned bound $4\cdot10^{-8}\cdot3=1.2\times10^{-7}$. The
+digits of a regulator at depth $8$ are therefore
+good to about six decimal places and not to the eight that the table prints, and the returned
+number is a bookkeeping figure rather than an error estimate.
+
+\begin{caveatbox}[A finite search is a search]
+The basis is a maximal subset, taken in the greedy order, of the 36 shortest points inside the
+box $|a|\le400$, $1\le b\le20$ of $x=a/b^2$, and the loop stops as soon as the basis reaches
+the analytic rank it was given as a target, so the rank of the searched points can never
+exceed $r_{\mathrm{an}}$ and the agreement of the two rank columns of the main table is by
+construction rather than an independent check. The saturation pass tests only roots of the
+basis points among the same 36 points, so a root outside the box leaves an index in place,
+and the number returned with the determinant is not derived from the height bounds. A
+regulator computed this way is a numerical value at a stated depth and a stated box, not a
+certified value of $\operatorname{Reg}(E)$: for 389a1 and 5077a1 the printed digits
+change in the sixth decimal place when the depth rises from $8$ to $9$.
+\end{caveatbox}
+
+\section{Exercises}
+\begin{exercise}
+For the curve 37a1, $y^2+y=x^3-x$, and the point $P=(0,0)$, compute $2P$ and $4P$ by the
+chord-and-tangent law, and deduce from \eqref{eq:ch06-A} that $A_1(P)=0$ and
+$A_2(P)=\tfrac1{16}\log 2=0.043321698785\ldots$.
+\end{exercise}
+\begin{exercise}
+Show that if $P$ is a torsion point then $H(P)=0$, and that conversely $H(P)=0$ implies that
+$P$ is torsion. The converse uses the place of the canonical height among the quadratic forms
+on $E(\mathbb Q)\otimes\mathbb R$ as stated in Section~3.
+\end{exercise}
+\begin{exercise}
+Prove from \eqref{eq:ch06-H} that $H(2P)=4H(P)$ for every $P\in E(\mathbb Q)$, and deduce
+from \eqref{eq:ch06-pairing} that $B(P,P)=H(P)$.
+\end{exercise}
+\begin{exercise}
+Let $P_1,\dots,P_m\in E(\mathbb Q)$, and suppose that some non-trivial integer combination of
+the points is torsion. Show that the Gram matrix $(B(P_i,P_j))$ is singular. Where is positive
+definiteness used when the converse is added?
+\end{exercise}
+\begin{exercise}
+Estimate the number of decimal digits in the numerator and in the denominator of
+$x([2^9]P)$ for $P=(0,0)$ on 37a1, using $A_9=0.051111408154$ of
+Table~\ref{tab:ch06-height}. How many digits would $x([2^{11}]P)$ have, and why does the
+module take \texttt{steps}$=9$ as its default?
+\end{exercise}

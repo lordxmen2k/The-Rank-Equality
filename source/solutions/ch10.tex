@@ -1,0 +1,25 @@
+% Solutions for chapter 10.
+\chapter*{Chapter 10}
+\begin{solution}
+The fibre $H$ is a fibre of the first projection and $V$ of the second, so both have self-intersection $0$; they meet transversely at $(O,O)$, hence $H\cdot V=1$. For the graph, in the local parameter at $O$ the equation is $x=y^{p^j}$. On the graph the function $y$ has a simple zero at $O$, so $\Gamma_j\cdot H=1$; the function $x$ has a zero of order $p^j$ at $O$, so $\Gamma_j\cdot V=p^j$. The graph meets $H$ and $V$ only at $(O,O)$, because $Y=O$ implies $X=F^jO=O$. For $j=0$ the graph is the diagonal and both numbers are $1=p^0$.
+\end{solution}
+\begin{solution}
+Expanding,
+\[
+ \begin{aligned}
+ (\Gamma_0-H-V)\cdot(\Gamma_j-p^jH-V)
+ &= \Gamma_0\cdot\Gamma_j-p^j\Gamma_0\cdot H-\Gamma_0\cdot V \\
+ &\quad -\Gamma_j\cdot H+H\cdot V-\Gamma_j\cdot V+p^jV\cdot H ,
+ \end{aligned}
+\]
+using $H^2=V^2=0$, $H\cdot V=1$ and $\Gamma_0\cdot H=\Gamma_0\cdot V=\Gamma_j\cdot H=1$; the sum is $\#C(\mathbb{F}_{p^j})-p^j-1-1+1-p^j+p^j=\#C(\mathbb{F}_{p^j})-1-p^j=-A(p^j)$. For orthogonality, $(\Gamma_0-H-V)\cdot H=1-0-1=0$ and $(\Gamma_0-H-V)\cdot V=1-1-0=0$; $(\Gamma_j-p^jH-V)\cdot H=1-0-1=0$ and $(\Gamma_j-p^jH-V)\cdot V=p^j-p^j-0=0$.
+\end{solution}
+\begin{solution}
+$\tfrac12(a\Delta+b\Gamma)^2=\tfrac12a^2\Delta^2+ab(\Delta\cdot\Gamma)+\tfrac12b^2\Gamma^2$, so the mixed term is $ab(\Delta\cdot\Gamma)$. On $C\times C$ the canonical class is the pullback of the canonical classes of the two elliptic factors, hence trivial; adjunction for a smooth curve $D$ gives $D^2=2g(D)-2-D\cdot K$, and $\Gamma_0$ and $\Gamma_j$ are elliptic, so $\Gamma_0^2=\Gamma_j^2=0$. Then $\tfrac12(a\Gamma_0+b\Gamma_j)^2=ab(\Gamma_0\cdot\Gamma_j)=ab\,\#C(\mathbb{F}_{p^j})$.
+\end{solution}
+\begin{solution}
+$G=\begin{pmatrix}B(u,u)&B(u,v)\\ B(v,u)&B(v,v)\end{pmatrix}$, and symmetry of $B$ gives $\det G=B(u,u)B(v,v)-B(u,v)^2$. If $u,v$ are dependent, one is a multiple of the other and the rows of $G$ are proportional, so $\det G=0$; if they are independent, $G$ is positive definite, so $\det G>0$. For $u=(1,0,0)$ and $v=(1,1,0)$ one has $B(u,u)=1$, $B(v,v)=2$ and $B(u,v)=1$, so $G=\begin{pmatrix}1&1\\1&2\end{pmatrix}$ and $\det G=1$. For $u$, $v$ and $u+v=(2,1,0)$ the Gram matrix is $\begin{pmatrix}1&1&2\\1&2&3\\2&3&5\end{pmatrix}$, whose determinant is $0$; this is the value $0$ printed by the selftest of \texttt{code/flags.py}.
+\end{solution}
+\begin{solution}
+If $\sum_i a_iv_i=0$, taking the inner product with $v_k$ gives $a_k\|v_k\|^2=0$ because the cross terms vanish; since $v_k\ne0$, $a_k=0$ for every $k$, so the vectors are independent. For points, the canonical height pairing is positive definite on $E(\mathbb{Q})\otimes\mathbb{R}$, so a non-torsion point $P_k$ has $\hat h(P_k)>0$. If the points $P_1,\dots,P_r$ lifted from pairwise orthogonal directions are pairwise orthogonal for the height pairing, then a relation $\sum_i a_iP_i$ whose sum is torsion satisfies $0=\langle\sum_i a_iP_i,P_k\rangle=a_k\hat h(P_k)$ for each $k$, hence $a_k=0$, and the points are independent modulo torsion. In the slope argument of the paper the same orthogonality gives $\sum_i t_i^2a_i^2=\|\sum_i a_it_ie_i\|^2\ll_r R\sum_i a_i^2$, which is impossible for large $t_i^2/R$.
+\end{solution}

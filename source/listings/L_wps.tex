@@ -1,0 +1,32 @@
+\begin{listingpanel}{code/lfunction.py  /  lines 243--270}
+\begin{Verbatim}[numbers=left, firstnumber=243, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+def weighted_prime_sum(E, N, L, primes, ap_bad=None):
+    """T_L = -(2/L^2) sum_{p nmid N, j>=1, p^j < e^L} A(p^j) log p p^{-j} (L - j log p).
+
+    A(p^j) = 1 + p^j - #E(F_{p^j}) is computed from A(p) = a_p by the Frobenius
+    recurrence A(p^j) = a_p A(p^{j-1}) - p A(p^{j-2}), A(p^0) = 2.
+    """
+    X = exp(L)
+    ap_bad = ap_bad or {}
+    total = 0.0
+    for p in primes:
+        if p > X:
+            break
+        if N % p == 0:
+            continue
+        ap = ap_bad.get(p)
+        if ap is None:
+            ap = p + 1 - E.count_points_mod(p)
+        A_prev2, A_prev = 2, ap
+        j = 1
+        while p ** j < X:
+            if j == 1:
+                A = ap
+            else:
+                A = ap * A_prev - p * A_prev2
+                A_prev2, A_prev = A_prev, A
+            total += A * log(p) / (p ** j) * (L - j * log(p))
+            j += 1
+    return -(2.0 / (L * L)) * total
+\end{Verbatim}
+\end{listingpanel}

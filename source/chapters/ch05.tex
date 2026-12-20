@@ -1,0 +1,447 @@
+\chapter{The analytic rank as a limit of prime sums}
+\label{ch:05}
+\chapterlead{This chapter expresses the analytic rank as the limit of a finite weighted count
+of point counts over finite fields. Chapter~4 produced the coefficients $a_p$ and the Euler
+product; here the same data are summed over prime powers with the triangular weight
+$L - j\log p$, and the resulting quantity $T_L$ has limit $r_{\mathrm{an}}$ with a linear
+correction determined by the conductor. The chapter states Corollary~16.1 of the manuscript,
+sketches its proof, accounts for the primes of bad reduction whose omission the manuscript
+mentions only to order $L^{-1}$, and explains where the constant of the corollary comes
+from. It then puts the limit beside the partial product that Birch and Swinnerton-Dyer
+tabulated, and reads the table of $T_L$ at $L = 4,\dots,9$ for the nine curves of the book.
+The reader should leave able to derive the triangular weight, to quote the corollary with
+its error term, and to say exactly what six values of a limit do and do not show.}
+
+\section{Prime-power point counts and the Euler product at the centre}
+\idx{prime-power point count}%
+At a good prime $p$ the count of Chapter~4 determines more than the single integer $a_p$.
+For $j \ge 1$ the curve over $\mathbb F_{p^j}$ has
+\begin{equation}\label{eq:ch05-A}
+  A(p^j) := p^j + 1 - \#E(\mathbb F_{p^j}),
+\end{equation}
+and it is convenient to set $A(1) := 2$, the trace of the zero-th power of Frobenius. Let
+$\alpha,\bar\alpha$ be the eigenvalues of Frobenius at $p$, so that $\alpha + \bar\alpha = a_p$
+and $\alpha\bar\alpha = p$; the identity $\#E(\mathbb F_{p^j}) = p^j + 1 - (\alpha^j +
+\bar\alpha^j)$ recorded in Chapter~4 says that $A(p^j) = \alpha^j + \bar\alpha^j$ is the sum
+of the $j$-th powers of the two roots. In particular $A(p) = a_p$, and at a good prime
+$A(p^j)$ is exactly the Dirichlet coefficient $a_{p^j}$ of Chapter~4 at the prime power
+$p^j$. The recurrence of the local factor therefore holds for $A$:
+\begin{equation}\label{eq:ch05-rec}
+  A(p^j) = a_p\, A(p^{j-1}) - p\, A(p^{j-2}) \quad (j \ge 2), \qquad A(1) = 2,\quad A(p) = a_p .
+\end{equation}
+Every value $A(p^j)$ is thus determined by the one integer $a_p$; Exercise~4 checks the first
+values for 11a1 against the definition.
+
+At the centre the Euler product of Chapter~1 has a simple form in these counts. The local
+factor at a good prime is $(1 - a_p p^{-s} + p^{1-2s})^{-1}$, and at $s = 1$
+\begin{equation}\label{eq:ch05-centre}
+  1 - \frac{a_p}{p} + \frac{1}{p}
+  = \frac{p + 1 - a_p}{p} = \frac{\#E(\mathbb F_p)}{p}.
+\end{equation}
+Thus the product that Birch and Swinnerton-Dyer examined is nothing other than the Euler
+product at the centre with the bad factors and the archimedean completion factor removed
+\src{5}. Differentiating the logarithm of the product on its half-plane of absolute
+convergence gives
+\begin{equation}\label{eq:ch05-ldir}
+  -\frac{L'}{L}(E,s) = \sum_{p \nmid N} \sum_{j \ge 1} A(p^j)\,\log p\; p^{-js},
+  \qquad \operatorname{Re} s > \tfrac32 .
+\end{equation}
+The identity is the derivative of
+$\log\bigl(1 - a_p p^{-s} + p^{1-2s}\bigr)^{-1} = \sum_{j\ge1} A(p^j) p^{-js}/j$, term by
+term. Since $L(E,s)$ has a zero of order $r_{\mathrm{an}}$ at $s = 1$, the left side of
+\eqref{eq:ch05-ldir} has there a pole with principal part $-r_{\mathrm{an}}/(s-1)$, and the
+chapter is about reading that pole off the double sum on the right.
+
+\section{The triangular weight}
+\idx{triangular weight}%
+Let $I$ be an interval of length $L > 0$ and let $u$ be a real number. The set of positions
+$x$ for which both $x$ and $x+u$ lie in $I$ is $I \cap (I - u)$, and its measure is
+\begin{equation}\label{eq:ch05-triangle}
+  |I \cap (I - u)| = \int_I \mathbf 1_I(x+u)\,dx = (L - |u|)_+ ,
+  \qquad (x)_+ := \max(x,0).
+\end{equation}
+For the proof, translate $I$ to $(0,L)$; then $I - u = (-u, L - u)$ and the intersection is
+the interval with endpoints $\max(0,-u)$ and $\min(L, L-u)$, which has length $L - |u|$ when
+$|u| \le L$ and is empty otherwise. The graph of $u \mapsto |I \cap (I-u)|$ on $[-L,L]$ is
+therefore a triangle of height $L$ with its base on the horizontal axis, and the weight
+$(L - |u|)_+$ is called the triangular weight.
+
+The weight enters a sum over prime powers through a comparison of frequencies, and the
+comparison is the one the manuscript records from Mestre \src{5}. Over $\mathbb F_p$ one has
+the graphs $\Gamma_i$ of the powers of Frobenius: among $M$ consecutive graphs, exactly $M-j$
+pairs have frequencies in the ratio $p^j$, and each such pair contributes the same count
+$\#E(\mathbb F_{p^j})$. Over $\mathbb Q$ the frequency $s = e^x$ is any positive real
+number, and the analogue of the pair $(\Gamma_i, \Gamma_{i+j})$ is the pair $(s, p^j s)$,
+whose logarithms are separated by $u = j\log p$. The interval $I = (-L,0)$ plays the role of
+the block of $M$ consecutive graphs, and the number of positions $x \in I$ for which both
+frequencies fall in $I$ is \eqref{eq:ch05-triangle} with $u = j\log p$, that is
+$L - j\log p$ when $j\log p < L$, and $0$ otherwise. In particular a term with
+$j\log p \ge L$, a prime power $p^j \ge e^L$, carries weight zero: the restriction
+$p^j < e^L$ in the definition below excludes nothing that would contribute.
+
+\section{The weighted prime sum}
+\idx{weighted prime sum}%
+The quantity of the chapter is
+\begin{equation}\label{eq:ch05-tl}
+  T_L := -\frac{2}{L^2}
+  \sum_{\substack{p \nmid N,\; j \ge 1 \\ p^j < e^L}} A(p^j)\,\log p\; p^{-j}\,(L - j\log p).
+\end{equation}
+The factor $2/L^2$ normalises a sum whose leading term is quadratic in $L$
+(Corollary~16.1 below), so that $T_L$ tends to a finite limit, which is the analytic rank.
+The condition $p \nmid N$ restricts the sum to primes of good reduction; the following
+section computes what that restriction costs. The listing below is the routine that
+evaluates \eqref{eq:ch05-tl}.
+
+\listing{L_wps}
+
+The listing is lines 243--270 of \texttt{code/lfunction.py}. The docstring at lines 244--247
+restates \eqref{eq:ch05-tl} and the recurrence \eqref{eq:ch05-rec}; line 249 sets the
+cut-off $X = e^L$; lines 252--254 stop the loop at the first prime above $X$; lines 255--256
+skip the primes dividing the conductor; the value $a_p$ is read from the dictionary
+\texttt{ap\_bad} at line 257 when it is supplied and otherwise comes from the point count at
+line 259; the seed $(A(p^0), A(p)) = (2, a_p)$ is placed at line 260 and the recurrence
+\eqref{eq:ch05-rec} is applied at line 266; the summand is accumulated at line 268 in the
+form $A(p^j)\log p\, p^{-j}(L - j\log p)$, and the normalisation by $-2/L^2$ is applied once
+at line 270. The prime list passed to the routine is a sieve to $20000$; since
+$e^9 = 8103.08$, the break at lines 253--254 is the effective truncation at every value of
+$L$ used in the table below, and the list is never exhausted. At $L = 9$ the sum runs over
+the $1{,}019$ primes below $e^9$, one of which, $p = 11$, is skipped in the 11a1 row.
+
+\section{Corollary 16.1 and its linear term}
+\idx{explicit formula}%
+The theorem behind the limit is a corollary of the rank formula in the manuscript. It is
+stated for all primes: at a bad prime the paper sets $A(p^j) := a_p^j$, with $a_p \in
+\{1,-1,0\}$ as in Chapter~1 \src{5}. Let $\gamma$ be Euler's constant and $N_E$ the
+conductor.
+
+\emph{Corollary~16.1 of \src{5}.} For every elliptic curve $E/\mathbb Q$ of conductor $N_E$
+and rank $r_{\mathrm{alg}}$, and every $T > 0$,
+\begin{equation}\label{eq:ch05-cor}
+  -\sum_{p^j < e^T} A(p^j)\,\log p\; p^{-j}\,(T - j\log p)
+  = \frac{r_{\mathrm{alg}}}{2}\,T^2
+  + \Bigl(\log\frac{2\pi}{\sqrt{N_E}} + \gamma\Bigr) T + O_E(1),
+\end{equation}
+the sum being over primes $p$ and positive integers $j$.
+
+Theorem~1.1 of \src{5} gives $r_{\mathrm{alg}} = r_{\mathrm{an}}$ (Chapter~1), so the
+quadratic coefficient may be written $r_{\mathrm{an}}/2$. Dividing \eqref{eq:ch05-cor} by
+$-L^2/2$ puts the corollary in normalised form. For the sum over all primes, with
+$A(p^j) = a_p^j$ at $p \mid N$ and $C := \log(2\pi/\sqrt{N_E}) + \gamma$, it reads
+\begin{equation}\label{eq:ch05-TL-all}
+  T_L^{\mathrm{all}} := -\frac{2}{L^2}\sum_{p^j < e^L} A(p^j)\,\log p\; p^{-j}\,
+  (L - j\log p)
+  = r_{\mathrm{an}} + \frac{2C}{L} + O_E(L^{-2}),
+\end{equation}
+and in particular $T_L^{\mathrm{all}} = r_{\mathrm{an}} + O_E(L^{-1})$.
+
+The sum \eqref{eq:ch05-tl} of this chapter, like the one displayed in Section~1.3 of the
+paper \src{5}, omits the primes dividing $N$. That omission is not free. At a bad prime
+$A(p^j) = a_p^j$ with $a_p \in \{1,-1,0\}$, so the contribution of one bad prime to the sum
+in \eqref{eq:ch05-cor} is a geometric sum
+\begin{equation}\label{eq:ch05-bad}
+  \sum_{j:\, j\log p < L} a_p^j\,\log p\; p^{-j}(L - j\log p)
+  = \tau_p\, L + O_E(1),
+  \qquad
+  \tau_p :=
+  \begin{cases}
+    \dfrac{\log p}{p-1}, & a_p = 1, \\[6pt]
+    -\dfrac{\log p}{p+1}, & a_p = -1, \\[4pt]
+    0, & a_p = 0,
+  \end{cases}
+\end{equation}
+because $\sum_{j\ge1} p^{-j} = 1/(p-1)$ and $\sum_{j\ge1} (-1)^j p^{-j} = -1/(p+1)$, the
+terms $j\log p \ge L$ contributing only to the bounded remainder. Subtracting
+\eqref{eq:ch05-bad} from \eqref{eq:ch05-TL-all} gives, for the good-prime sum
+\eqref{eq:ch05-tl},
+\begin{equation}\label{eq:ch05-TL-asymptotic}
+  T_L = r_{\mathrm{an}}
+  + \frac{2}{L}\Bigl(C + \sum_{p\mid N} \tau_p\Bigr) + O_E(L^{-2}).
+\end{equation}
+This is the form in which the corollary applies to the quantity the book tabulates: the
+linear coefficient is $2C/L$ for the sum over all primes and $2(C + \sum_{p\mid N}
+\tau_p)/L$ for the sum over good primes. Section~1.3 of the paper states only the weaker
+consequence $T_L = r_{\mathrm{an}} + O_E(L^{-1})$ and remarks that the omitted primes of bad
+reduction contribute only $O_E(L^{-1})$ after normalisation \src{5}; the calculation above
+records the coefficient of that contribution, which the paper's estimate does not give, and
+Exercise~6 asks for it. The size of the correction is not negligible. For 11a1 the bad prime
+$11$ is split, $a_{11} = 1$, and $\tau_{11} = \log 11/10 = 0.239790$, so
+$2\tau_{11}/L = 0.479580/L$, which is $0.0533$ at $L = 9$; for 37a1 the bad prime is
+non-split, $a_{37} = -1$, and $\tau_{37} = -\log 37/38 = -0.095024$, so
+$2\tau_{37}/L = -0.190048/L$, which is $-0.0211$ at $L = 9$. At $L = 9$ the corrections $0.0533$ and $-0.0211$ are of the
+same size as the $O_E(L^{-2})$ remainder visible in the table of Section~7 ($0.0496$ and
+$-0.0231$ there), so the omission cannot be absorbed into that remainder. For these semistable curves
+with one bad prime the sign of $a_N$ is the root number $\epsilon$ of Chapter~4, so
+$\tau_N = \log N/(N-1)$ when $\epsilon = +1$ and $-\log N/(N+1)$ when $\epsilon = -1$.
+
+The proof that the manuscript prints is three sentences long, and it is worth reading them
+because they show what is imported. In Corollary~1.4 of the companion manuscript on the
+Riemann hypothesis \src{8}, the paper's reference [36], the normalised trace $b(p^j)$ is
+$p^{-j/2} A(p^j)$ at every prime, so that $p^{-j/2} b(p^j)$ contributes the factor
+$A(p^j)/p^j$ of \eqref{eq:ch05-cor}; the term with $p^j = e^T$ may be omitted, its weight
+being zero; and by Theorem~1.1 the quadratic coefficient is
+$r_{\mathrm{an}}/2 = r_{\mathrm{alg}}/2$. The normalised trace is the bounded quantity
+\begin{equation}\label{eq:ch05-trace}
+  b(p^j) = p^{-j/2} A(p^j) = 2\cos(j\theta_p), \qquad a_p = 2\sqrt p \cos\theta_p,
+  \qquad |b(p^j)| \le 2,
+\end{equation}
+and it is this boundedness that makes the prime-power sum amenable to an explicit formula:
+the terms of \eqref{eq:ch05-cor} are small unless $j\log p$ is small, as Exercise~3 makes
+quantitative. The two citations supply, then, the explicit formula for the completed
+$L$-function and the equality of ranks; the triangular weight turns the one into the other.
+Chapter~9 meets the same sum again as the mean of the correction $Q$ in the proof of
+Theorem~1.2, and the leading term $r_{\mathrm{an}}$ of \eqref{eq:ch05-TL-asymptotic} is the
+limit of that mean.
+
+The corollary is accompanied in the manuscript by an example which is quoted here for the
+arithmetic rather than for the curve. For $E : y^2 = x^3 - 342x$ and $p = 5$ the abscissas
+$0, 1, 4$ are said to give one point each over $\mathbb F_5$ and $2, 3$ two each, so that
+the curve has eight points including the origin and $A(5) = -2$; then
+$A(25) = A(5)^2 - 2\cdot 5 = -6$, and the term of the sum for $25 < e^T$ is
+$\frac{6\log 5}{25}(T - 2\log 5)$ \src{5}. A referee's note is in order. The printed
+equation does not give the count that the example records: a direct count of
+$y^2 = x^3 - 342x$ over $\mathbb F_5$ gives ten points and $A(5) = -4$, and a count over
+$\mathbb F_{25}$ gives $A(25) = 6$. The counts of the example are those of
+$y^2 = x^3 - 1156x = x^3 - 34^2 x$, which has eight points over $\mathbb F_5$, $A(5) = -2$
+and $A(25) = -6$; and the later Example~16.8 of the same chapter speaks of the curve of
+Example~16.2 and takes $n = 34$, the curve of the congruent-number family $y^2 = x^3 - n^2x$.
+This edition reads the printed $342$ as a superscript lost from $34^2$. The recurrence
+\eqref{eq:ch05-rec} and the term $\frac{6\log 5}{25}(T - 2\log 5)$ are correct for the
+counts the example states, which is all that the example uses.
+
+\section{The constant}
+Corollary~16.1 prints $\log(2\pi/\sqrt{N_E}) + \gamma$ without deriving it; its proof cites
+Corollary~1.4 of the companion as its own reference [36] \src{5}. The bookkeeping is short,
+and it says why no other constant can appear. Put $c_u := A(p^j)\log p\; p^{-j}$ for
+$u = j\log p$, and let $S(T) := \sum_{u < T} c_u (T - u)$, so that the left side of
+\eqref{eq:ch05-cor} is $-S(T)$. From \eqref{eq:ch05-ldir},
+\begin{equation}\label{eq:ch05-laplace}
+  \int_0^\infty e^{-wu} c(u)\,du = \frac{1}{w}\Bigl(-\frac{L'}{L}\Bigr)(1+w),
+  \qquad \operatorname{Re} w > \tfrac12,
+\end{equation}
+where $c$ is the step function with jumps $c_u$. Since $S(T) = \int_0^T c(u)\,du$, the
+inverse Laplace transform gives
+\begin{equation}\label{eq:ch05-residue}
+  S(T) = \frac{1}{2\pi i} \int_{\operatorname{Re} w = c} e^{Tw}
+  \Bigl(-\frac{L'}{L}\Bigr)(1+w)\,\frac{dw}{w^2}, \qquad c > \tfrac12 .
+\end{equation}
+Let $r = r_{\mathrm{an}}$ and write $L(1+w) = w^r u(w)$ with $u$ holomorphic and non-zero
+near $0$. Then $-(L'/L)(1+w) = -r/w + b + O(w)$ with $b = -u'(0)/u(0)$. Every zero of
+$L(E,s)$ in the critical strip has real part $1$ \src{8}, so a line $\operatorname{Re} w = -\sigma$ with
+$0 < \sigma < \tfrac12$ carries no zero of $L$; moving \eqref{eq:ch05-residue} to that line
+leaves only the residue at $w = 0$, and the integral on the new line is $O(e^{-\sigma T})$.
+The residue at $w = 0$ is $-rT^2/2 + bT$, so
+$S(T) = -rT^2/2 + bT + O(1)$ and it remains to evaluate $b$.
+
+From the completion of Chapter~4, $\Lambda(1+w) = (\sqrt N/2\pi)^{1+w}\Gamma(1+w)L(1+w)$, so
+logarithmic differentiation gives
+\begin{equation}\label{eq:ch05-logderiv}
+  -\frac{L'}{L}(1+w) = -\frac{\Lambda'}{\Lambda}(1+w)
+  + \log\frac{\sqrt N}{2\pi} + \frac{\Gamma'}{\Gamma}(1+w).
+\end{equation}
+The functional equation $\Lambda(1+w) = \epsilon\,\Lambda(1-w)$ implies
+$\epsilon(-1)^r = 1$, and then $v(w) := \Lambda(1+w)/w^r$ is even: writing
+$\Lambda(1-w) = (-w)^r v(-w)$ gives $v(w) = \epsilon(-1)^r v(-w) = v(-w)$. Hence
+$v'(0) = 0$, and the constant term of $-\Lambda'/\Lambda(1+w) = -r/w - v'(w)/v(w)$
+vanishes. The remaining two terms of \eqref{eq:ch05-logderiv} at $w = 0$ are
+$\log(\sqrt N/2\pi) = -\log(2\pi/\sqrt N)$ and $\Gamma'/\Gamma(1) = -\gamma$. Therefore
+$b = -\log(2\pi/\sqrt N) - \gamma$, and
+$-S(T) = (r/2)T^2 + (\log(2\pi/\sqrt N) + \gamma)T + O(1)$, which is \eqref{eq:ch05-cor}
+with $r_{\mathrm{alg}} = r_{\mathrm{an}}$.
+
+The two constants are thus the two archimedean pieces of the completed function: the
+scaling constant $\sqrt{N}/2\pi$, which enters $\Lambda$ as the factor
+$(\sqrt{N}/2\pi)^s$, and $\Gamma'/\Gamma(1) = -\gamma$. A third constant, the value
+$v'(0)/v(0)$, would contribute a linear term depending on the curve; the functional
+equation makes it vanish, and it is in this sense that the linear coefficient of
+Corollary~16.1 is determined by the conductor alone.
+
+\section{Birch and Swinnerton-Dyer, Goldfeld, Sheth and Bober}
+\eqref{eq:ch05-cor} is the precise form of an asymptotic that Birch and Swinnerton-Dyer
+found numerically. In the formulation recorded in Section~1.1 of \src{5}, the partial product
+of reciprocal Euler factors at the centre satisfies
+\begin{equation}\label{eq:ch05-bsd}
+  \prod_{\substack{p \le x \\ p \nmid N}} \frac{\#E(\mathbb F_p)}{p}
+  \sim C_0\,(\log x)^{r_{\mathrm{alg}}} \qquad (C_0 > 0)
+\end{equation}
+as $x \to \infty$; omitting the primes of bad reduction changes only the constant
+$C_0$, since each such prime contributes a fixed factor. Three results surround
+\eqref{eq:ch05-bsd}, and all three are reported in Section~1.1 of \src{5}, whose
+attributions are followed here. As recalled by Sheth (Theorem~1.3 of that citation),
+Goldfeld showed that \eqref{eq:ch05-bsd} implies both $r_{\mathrm{an}} = r_{\mathrm{alg}}$
+and the Riemann hypothesis for $L(E,s)$. Conversely, assuming both conclusions, Sheth
+obtains the asymptotic outside a set of finite logarithmic measure (Corollary~B). Under the
+Riemann hypothesis for $L(E,s)$, Bober recovers the order of vanishing at the centre as the
+limit of the normalised sum (pp.~138--139, (2) and the ensuing limit). The manuscript adds
+that the weight $T - j\log p$ of \eqref{eq:ch05-cor} yields a formula without an
+exceptional set, and with the linear term displayed; the device of the weight is recorded
+from Mestre \src{5}.
+
+A word on what the two statements are. The partial product \eqref{eq:ch05-bsd} describes
+the growth of the Euler product; the sum \eqref{eq:ch05-cor} is a finite sum of point
+counts, quadratic in $T$, whose leading coefficient is the rank. Neither implies the other
+by an elementary manipulation, and the manuscript derives the corollary from the explicit
+formula and Theorem~1.1, not from \eqref{eq:ch05-bsd}; this edition does not identify the
+constant $C_0$ of \eqref{eq:ch05-bsd} with either coefficient of \eqref{eq:ch05-cor}, and the
+paper does not do so. The comparison explains why a weighting is wanted: before the release
+the rank appeared in the growth of a product only through an asymptotic that Goldfeld, and
+later Sheth, could extract only under the Riemann hypothesis or outside an exceptional set.
+Wiles's official description states the conjecture as the order of vanishing of $L(E,s)$ at
+$s = 1$ \src{19}; the quadratic coefficient of \eqref{eq:ch05-cor} is that order, and the
+linear term is the extra information the weighted sum carries.
+
+\section{The computed limit for nine curves}
+The table below applies \eqref{eq:ch05-tl} to the nine curves of the book at
+$L = 4,5,6,7,8,9$, beside the analytic rank and the constant
+$C = \log(2\pi/\sqrt N) + \gamma$ of \eqref{eq:ch05-TL-all}. It is the numerical content of
+the chapter, and it is read in two ways.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{$T_L$ at $L = 4,\dots,9$ for the nine curves, beside the analytic rank and
+$C = \log(2\pi/\sqrt N) + \gamma$. The entries are computed from \eqref{eq:ch05-tl} by the
+routine of the listing, and $C$ from the conductor. The linear coefficient of $T_L$ is
+$2(C + \tau_N)/L$ with $\tau_N$ of \eqref{eq:ch05-bad}, not $2C/L$.}
+\label{tab:ch05-tl}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+curve & $r_{\mathrm{an}}$ & $C$ & $T_4$ & $T_5$ & $T_6$ & $T_7$ & $T_8$ & $T_9$ \\
+\midrule
+11a1   & 0 &  1.216145 & 0.478800 & 0.415002 & 0.370010 & 0.331026 & 0.299089 & 0.273981 \\
+17a1   & 0 &  0.998486 & 0.350959 & 0.319911 & 0.297149 & 0.262044 & 0.231915 & 0.215334 \\
+19a1   & 0 &  0.942873 & 0.327812 & 0.292759 & 0.264857 & 0.243503 & 0.220812 & 0.198978 \\
+37a1   & 1 &  0.609634 & 1.142622 & 1.132590 & 1.124307 & 1.109812 & 1.100632 & 1.091262 \\
+43a1   & 1 &  0.534493 & 1.100811 & 1.117382 & 1.102359 & 1.088252 & 1.084056 & 1.079022 \\
+53a1   & 1 &  0.429947 & 1.057820 & 1.073678 & 1.068196 & 1.058686 & 1.059327 & 1.059399 \\
+61a1   & 1 &  0.359656 & 1.047670 & 1.058907 & 1.046699 & 1.050638 & 1.046958 & 1.037339 \\
+389a1  & 2 & -0.566697 & 1.603748 & 1.722903 & 1.766270 & 1.801541 & 1.839234 & 1.850947 \\
+5077a1 & 3 & -1.851145 & 2.032524 & 2.287649 & 2.342427 & 2.477241 & 2.538242 & 2.579125 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Reading down a row, the six values move towards $r_{\mathrm{an}}$: the three rank-zero rows
+decrease (11a1 from $0.478800$ to $0.273981$), the four rank-one rows decrease towards $1$
+(37a1 from $1.142622$ to $1.091262$), and the two rows of higher rank increase (389a1 from
+$1.603748$ to $1.850947$, 5077a1 from $2.032524$ to $2.579125$). The motion is not monotone
+in every row: the 53a1 row rises to $1.073678$ at $L = 5$ before falling again, and the
+61a1 row changes direction three times. Reading across a row, the size of the remaining
+term is governed by \eqref{eq:ch05-TL-asymptotic}. At $L = 9$ the row of 11a1 gives
+$T_9 = 0.273981$ where the two-term value $r_{\mathrm{an}} + 2(C + \tau_{11})/9$ is
+$0 + 0.323541$, and the row of 37a1 gives $1.091262$ where
+$1 + 2(C + \tau_{37})/9$ is $1 + 0.114358$. With $C$ alone, as if the corollary applied to
+the good-prime sum, the two-term values would be $2C/9 = 0.270254$ for 11a1 and
+$1 + 0.135474$ for 37a1; the first of these is nearer to the computed value, and that
+nearness is a coincidence of $L = 9$, since the omitted bad-prime term $2\tau_{11}/9 =
+0.0533$ is itself larger than the difference. Over the nine rows the corrected two-term
+value $r_{\mathrm{an}} + 2(C + \tau_N)/9$ lies within $0.050$ of the computed entry, the
+largest discrepancy being $0.0496$, on the 11a1 row.
+
+The sign of $C$ is informative. Since $C = \log(2\pi/\sqrt N) + \gamma$, it is negative
+exactly when $N > (2\pi e^{\gamma})^2 = 125.23$, which among the nine curves means 389a1
+and 5077a1. The linear term is then negative, and these are precisely the two rows that
+approach their rank from below at the values of $L$ shown; the other seven rows, with a
+positive linear term, approach $r_{\mathrm{an}}$ from above. The most negative constant is
+that of 5077a1, $C = -1.851145$, whose row rises from $2.032524$ to $2.579125$ and is still
+$0.420875$ below its rank $3$ at $L = 9$, its linear term $2(C + \tau_{5077})/9$ being
+$-0.411739$; at these conductors the linear term is almost the whole distance.
+
+The figure displays the same data in two panels. The left panel draws $T_L$ against $L$ with
+dotted lines at the analytic ranks; the right panel draws $L(T_L - r_{\mathrm{an}})/(2C)$
+against $L$, which by \eqref{eq:ch05-TL-asymptotic} tends to $1 + \tau_N/C$ and not to $1$:
+$1.197$ for 11a1 and $0.844$ for 37a1. The dashed line at $1$ is thus the limit of the sum
+over all primes, not of the good-prime sum; at $L \le 9$ the offset of order $1/C$ still
+competes with the $O(L^{-2})$ term, and the nine points at $L = 9$ lie between $0.47$ and
+$1.19$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_tl.pdf}
+\caption{The weighted prime sum of Table~\ref{tab:ch05-tl}. Left: $T_L$ against $L$ for the
+nine curves, with dotted horizontal lines at the analytic ranks. Right: the second-order
+term $L(T_L - r_{\mathrm{an}})$ against $L$, measured in units of its predicted limit $2C$:
+the quantity $L(T_L - r_{\mathrm{an}})/(2C)$ is plotted against $L$, and the dashed line
+at $1$ marks the predicted limit $2C$. The data are generated by
+\texttt{build/make\_figures.py} from \texttt{data/table\_tl.tsv}.}
+\label{fig:ch05-tl}
+\end{figure}
+
+\begin{findingbox}[The limit and its correction]
+For every elliptic curve $E/\mathbb Q$ of conductor $N$ and analytic rank
+$r_{\mathrm{an}}$, the sum of Corollary~16.1 of \src{5} over all primes satisfies
+$T_L^{\mathrm{all}} = r_{\mathrm{an}} + 2C/L + O_E(L^{-2})$ with
+$C = \log(2\pi/\sqrt N) + \gamma$, and the sum \eqref{eq:ch05-tl} over good primes satisfies
+$T_L = r_{\mathrm{an}} + 2(C + \sum_{p\mid N} \tau_p)/L + O_E(L^{-2})$, with $\tau_p$ the
+bad-prime term \eqref{eq:ch05-bad}. The analytic rank is therefore the limit of finite sums
+of point counts over finite fields, and the first correction is read from the conductor and
+the splitting at the bad primes. At $L = 9$ the nine rows of Table~\ref{tab:ch05-tl} agree
+with $r_{\mathrm{an}} + 2(C + \tau_N)/9$ to within $0.050$.
+\end{findingbox}
+
+\begin{caveatbox}[What the table shows]
+The table contains six values of a limit, computed from the definition at $L \le 9$ with the
+primes sieved to $20000$. Since the terms with $p^j \ge e^L$ have weight zero, the
+definition has no truncation error, and the list to $20000$ exceeds $e^9 = 8103.08$; the
+only errors in the printed entries are rounding to six decimals and the omitted $O(L^{-2})$
+term, whose constant Corollary~16.1 does not give and which is not small: for 11a1 the
+discrepancy from the corrected two-term value is $0.249$ at $L = 4$ against $0.050$ at
+$L = 9$. That the constant should be $C + \tau_N$ rather than the tabulated $C$ is argued
+here from \eqref{eq:ch05-bad} and supported by the table, not proved by it: the scaled
+residual $L^2\bigl(T_L - r_{\mathrm{an}} - 2(C + \tau_N)/L\bigr)$ stays between $-4.2$ and
+$0.8$ over the six values of $L$ in all nine rows, whereas with $C$ in place of $C + \tau_N$
+it drifts by $2.4$ within a single row (11a1: from $-2.07$ at $L = 4$ to $+0.30$ at
+$L = 9$). Six values of a sequence cannot establish a limit. What they show is that the
+computed sums are consistent with \eqref{eq:ch05-TL-asymptotic} at this scale, and that the
+linear term has the predicted sign and order of magnitude. The limit itself rests on
+Corollary~16.1, not on the table.
+\end{caveatbox}
+
+\section{Exercises}
+\begin{exercise}
+The manuscript's Example~16.2 quotes $A(5) = -2$ and $A(25) = -6$ at $p = 5$. Verify the
+recurrence \eqref{eq:ch05-rec} at $j = 2$, that is $A(25) = A(5)^2 - 2\cdot 5$, and deduce
+that the term of the sum in Corollary~16.1 carried by $5^2$ is $\frac{6\log 5}{25}
+(T - 2\log 5)$ for $25 < e^T$. (The count $A(5) = -2$ and the curve to which it belongs are
+discussed in the text.)
+\end{exercise}
+\begin{exercise}
+Let $I$ be an interval of length $L > 0$ and let $u \in \mathbb R$. Prove
+\eqref{eq:ch05-triangle}, $|I \cap (I-u)| = (L - |u|)_+$. Deduce that the weight
+$L - j\log p$ is the measure of the set of $x \in I$ for which $x + j\log p$ also lies in
+$I$, that the weight is zero when $p^j = e^L$, and that the truncation $p^j < e^L$ of
+\eqref{eq:ch05-tl} may be replaced by $p^j \le e^L$.
+\end{exercise}
+\begin{exercise}
+Put $u = j\log p$ and use $|A(p^j)| \le 2p^{j/2}$ from \eqref{eq:ch05-trace} to show that
+the term of the sum in \eqref{eq:ch05-cor} attached to the prime power $p^j$ has absolute
+value at most $2e^{-u/2} u (T - u)$. Deduce that a single term with $p^j = e^{T-\delta}$,
+$\delta \ge 0$, is at most $2e^{-T/2} e^{\delta/2} (T - \delta)\delta$, which tends to zero
+as $T \to \infty$ for fixed $\delta$; and explain why this bound, applied term by term,
+does not by itself show that the tail of the sum is small.
+\end{exercise}
+\begin{exercise}
+For 11a1 one has $a_2 = -2$ and $a_3 = -1$ (the table of Chapter~4). Compute $A(p^j)$ for
+$p = 2$, $j \le 5$ and for $p = 3$, $j \le 3$ from \eqref{eq:ch05-rec}, sum the terms with
+$p = 2$ and $p = 3$ in \eqref{eq:ch05-tl} at $L = 4$, and compare the result with the entry
+$0.478800$ of Table~\ref{tab:ch05-tl}. Which primes supply the difference, and why do
+$2^6 = 64$ and $3^4 = 81$ not appear?
+\end{exercise}
+\begin{exercise}
+Fix a finite set $S$ of indices $(p,j)$ with $p \nmid N$, write $u = j\log p$ and
+$c_u = A(p^j)\log p\; p^{-j}$, and let
+$X_S(L) := -\frac{2}{L^2}\sum_{(p,j)\in S} c_u (L - u)$. Show that
+$X_S(L) = -\frac{2}{L}\sum_S c_u + \frac{2}{L^2}\sum_S u c_u$, and that on replacing $L$ by
+$cL$, with $c > 0$ and $S$ held fixed, the first sum is multiplied by $c^{-1}$ and the
+second by $c^{-2}$. What does this say about the pairing of the weight $L - u$ with the
+normalisation $2/L^2$?
+\end{exercise}
+\begin{exercise}
+At a prime $p \mid N$ the paper sets $A(p^j) = a_p^j$ with $a_p \in \{1,-1,0\}$. Verify
+\eqref{eq:ch05-bad}: sum the geometric series $\sum_{j\ge1} a_p^j p^{-j}$ and
+$\sum_{j\ge1} j a_p^j p^{-j}$, obtain $\tau_p$ for $a_p = 1$ and for $a_p = -1$, and show
+that the contribution of the one bad prime is $O(L)$ in the unnormalised sum, so that
+removing it changes $T_L$ by $2\tau_p/L + O_E(L^{-2})$. Evaluate $\tau_{11}$ for 11a1 and
+$\tau_{37}$ for 37a1, and compare $2\tau_{11}/9$ with the discrepancy $0.0037$ that the
+tabulated $C$ leaves on the 11a1 row at $L = 9$.
+\end{exercise}

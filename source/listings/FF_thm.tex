@@ -1,0 +1,35 @@
+\begin{listingpanel}{lean/ComparatorChallenges/FunctionFieldBSD.lean  /  lines 719--749}
+\begin{Verbatim}[numbers=left, firstnumber=719, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+/-- Full Birch and Swinnerton-Dyer for every abelian variety over a global function field,
+including finiteness of Sha, the rank identity and the leading coefficient at one. -/
+theorem Comparator.birch_swinnerton_dyer :
+    ∃ (P : Picard) (T : AllPrimes), ∀ B : Curve, ∃ _ : B.Good,
+      letI : B.Generic := B.canonical
+      ∃ (_ : B.Completions) (d : B.Degrees P),
+        (∀ v : B.Place, v.Setup) ∧
+        ∀ A : AV B.K, ∃ (R : Restrictions A) (V : ∀ M : Neron A, VolumeData M),
+          Finite (Sha A R) ∧
+          Module.Finite ℤ A.points ∧
+          Finite A.tor ∧
+          (∃ D F, Dual P A D F) ∧
+          (∀ D F, Dual P A D F →
+            A.rank = D.rank ∧
+            (∃! h, NT d A D F h) ∧
+            (∀ h, NT d A D F h → ∃! reg, Regulator A D h reg)) ∧
+          Nonempty (Neron A) ∧
+          (∃! pol, LocalPolynomials T A pol) ∧
+          (∀ pol, LocalPolynomials T A pol → ∃ num den, Continuation pol num den) ∧
+          ∀ D F, Dual P A D F →
+          ∀ h, NT d A D F h →
+          ∀ reg, Regulator A D h reg →
+          ∀ pol, LocalPolynomials T A pol →
+          ∀ num den, Continuation pol num den →
+          ∀ M : Neron A,
+            let f := L B num den
+            let c : ℂ := formula A R D reg M (V M)
+            Meromorphic f ∧
+            meromorphicOrderAt f 1 = A.rank ∧
+            c ≠ 0 ∧ Tendsto (fun s => f s / (s - 1)^A.rank) (𝓝[≠] 1) (𝓝 c) := by
+  sorry
+\end{Verbatim}
+\end{listingpanel}

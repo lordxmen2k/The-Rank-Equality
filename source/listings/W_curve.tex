@@ -1,0 +1,16 @@
+\begin{listingpanel}{code/weierstrass.py  /  lines 25--36}
+\begin{Verbatim}[numbers=left, firstnumber=25, numbersep=6pt, xleftmargin=2.1em, fontsize=\fontsize{7.3}{9.0}\selectfont, breaklines, breakanywhere, breakautoindent=false, breakindent=2.1em, breaksymbolleft={}]
+class Curve:
+    def __init__(self, a1, a2, a3, a4, a6):
+        self.a = tuple(_q(v) for v in (a1, a2, a3, a4, a6))
+        a1, a2, a3, a4, a6 = self.a
+        self.b2 = a1 * a1 + 4 * a2
+        self.b4 = 2 * a4 + a1 * a3
+        self.b6 = a3 * a3 + 4 * a6
+        self.b8 = a1 * a1 * a6 + 4 * a2 * a6 - a1 * a3 * a4 + a2 * a3 * a3 - a4 * a4
+        self.c4 = self.b2 * self.b2 - 24 * self.b4
+        self.c6 = -self.b2 ** 3 + 36 * self.b2 * self.b4 - 216 * self.b6
+        self.disc = -self.b2 ** 2 * self.b8 - 8 * self.b4 ** 3 - 27 * self.b6 ** 2 + 9 * self.b2 * self.b4 * self.b6
+        self.j = self.c4 ** 3 / self.disc if self.disc != 0 else None
+\end{Verbatim}
+\end{listingpanel}
