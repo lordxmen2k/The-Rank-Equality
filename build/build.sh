@@ -64,6 +64,13 @@ write_generated() {
 EOF
 }
 
+for f in figures/cover_front.pdf figures/cover_back.pdf; do
+  if [ ! -f "$f" ]; then
+    echo "ERROR: $f is missing; run sh build/make_covers.sh first" >&2
+    exit 1
+  fi
+done
+
 echo "== 6. the book, passes with the index"
 write_generated 0 "$WORDS"
 cd source
@@ -79,8 +86,9 @@ settled=0
 for pass in 1 2 3 4; do
   write_generated "$PAGES" "$WORDS"
   ( cd source && xelatex -interaction=nonstopmode -halt-on-error main.tex > _main.stdout 2>&1 )
-  NEW=$(pdfinfo "source/main.pdf" | awk '/^Pages:/{print $2}')
-  echo "  pass $pass: pages $PAGES -> $NEW"
+  TOTAL=$(pdfinfo "source/main.pdf" | awk '/^Pages:/{print $2}')
+  NEW=$((TOTAL - 2))
+  echo "  pass $pass: pages $PAGES -> $NEW (total $TOTAL with the two cover leaves)"
   if [ "$NEW" = "$PAGES" ]; then settled=1; break; fi
   PAGES=$NEW
 done

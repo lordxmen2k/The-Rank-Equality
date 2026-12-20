@@ -2,13 +2,42 @@
 \input{preamble.tex}
 \begin{document}
 
-\frontmatter
+% =====================================================================
+%  Front cover: page 1 of the book, full bleed, no folio
+% =====================================================================
+\setcounter{page}{1}
+\fullbleed{../figures/cover_front.pdf}
+\thispagestyle{empty}
+\null
+\newpage
+
+% =====================================================================
+%  Front matter: roman folios from i on the half-title
+% =====================================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
 \input{frontmatter.tex}
 
-\mainmatter
+% =====================================================================
+%  Main matter: arabic folios from 1.  The numbering is switched by hand,
+%  as in the series, so that the cover leaf does not provoke a blank
+%  leaf before the first part.
+% =====================================================================
+\clearpage
+\pagenumbering{arabic}
+\makeatletter\@mainmattertrue\makeatother
 \input{body.tex}
 
 \backmatter
 \input{backmatter.tex}
+
+% =====================================================================
+%  Back cover: final page of the book, full bleed, no folio
+% =====================================================================
+\clearpage
+\fullbleed{../figures/cover_back.pdf}
+\thispagestyle{empty}
+\null
+\ClearShipoutPictureBG
 
 \end{document}

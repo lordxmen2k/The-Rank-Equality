@@ -39,3 +39,13 @@ Chronological decision record. Newest at the bottom.
 - The nine-curve table was recomputed after adding a `steps` column to `data/curves.tsv`
   (eight height steps for 389a1 and 5077a1); all nine quotients are 1 to five decimals except
   53a1 and 389a1, which print 0.99999.
+- Covers bound into the book, after the owner's correction that they were left outside the PDF:
+  `source/main.tex` now opens with `\fullbleed{../figures/cover_front.pdf}` on page 1 and closes
+  with `\fullbleed{../figures/cover_back.pdf}` on the last page, both `\thispagestyle{empty}`,
+  following the series convention read in `/workspace/The-Verifiability-Gap/source/main.tex`
+  (there: 350 pages = one front cover, 348 interior, one back cover; `\bookPages` = total - 2).
+  The main matter switches folios by hand (`\pagenumbering{arabic}` and `\@mainmattertrue`)
+  rather than with `\mainmatter`, which on a twoside `openany` book inserts a blank leaf after
+  the cover leaf. The half-title is page 2 and carries folio i; `\bookPages` prints 219 and the
+  finished book has 221 pages, the interior having lost the one blank leaf that the old
+  pagination needed before Part I.

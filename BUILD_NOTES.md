@@ -28,7 +28,15 @@ take a few minutes each for the T_L table and the nine-curve table.
 The colophon prints `\bookPages` numbered pages and `\bookWords` words.
 Injecting them changes the colophon's text, which can repaginate the book, so
 the build iterates: it writes the counts, compiles, reads the page count back,
-and stops only when the number has not moved. The word count is taken from the
+and stops only when the number has not moved. The number read back is
+`pdfinfo`'s total less the two cover pages, because the covers are bound into
+the PDF: `source/main.tex` opens with `\fullbleed{../figures/cover_front.pdf}`
+on page 1 and closes with `\fullbleed{../figures/cover_back.pdf}` on the last
+page, both `\thispagestyle{empty}`, so `\bookPages` counts the interior only,
+as in the previous edition. The main matter switches to arabic folios with
+`\pagenumbering{arabic}` and `\@mainmattertrue` by hand rather than
+`\mainmatter`, which on a twoside `openany` book would insert a blank leaf
+after the cover leaf. The half-title is page 2 and carries folio i. The word count is taken from the
 book's own `.tex` files with control words stripped and the listings excluded,
 so it counts prose and not code.
 
@@ -70,6 +78,10 @@ scrim strips drawn in LaTeX rather than baked into the art. The front sets its
 type on the slate-blue strip and in the dark top and bottom fields; the back
 sets its blurb above the first band and its credits in the bottom fifth, and
 the contrast gate measures those fields on each plate separately.
+
+`build/make_covers.sh` builds each cover document twice with xelatex and writes
+`figures/cover_front.pdf` and `figures/cover_back.pdf`; those files are page 1
+and the last page of the book, so the main build will not start without them.
 
 Both plates pass `build/check_plates.py` (calm top quarter and bottom fifth,
 front different from back) and `build/check_contrast.py` (worst field

@@ -75,7 +75,11 @@ poppler utilities (`pdftotext`, `pdffonts`, `pdfinfo`); `makeindex`.
 The build recomputes the arithmetic tables from `code/`, regenerates the
 listings, runs the manuscript and plate gates, typesets the book, writes the
 page and word counts into `source/generated.tex`, copies the PDF to
-`output/The Rank Equality.pdf` and runs `build/verify.py` on it. No Lean
+`output/The Rank Equality.pdf` and runs `build/verify.py` on it. It refuses to
+run until `figures/cover_front.pdf` and `figures/cover_back.pdf` exist, because
+the book includes them: the front cover is page 1 of the book PDF, full bleed
+and without a folio, and the back cover is its final page. `\bookPages` counts
+the interior, that is the total less those two pages, as in the series. No Lean
 toolchain is required: the book reads a stored snapshot of the files at the
 pinned commit and says where the kernel replay is Sutherland's.
 
