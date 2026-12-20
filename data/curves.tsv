@@ -1,0 +1,12 @@
+# Curves for this book's tables: label|a1|a2|a3|a4|a6|height steps
+# Semistable, all bad primes >= 5, integral minimal models (checked by code/bsd.py).
+# The last column is the pairing depth used for the canonical height (see code/bsd.py).
+11a1|0|-1|1|-10|-20|9
+17a1|1|-1|1|-1|-14|9
+19a1|0|1|1|-9|-15|9
+37a1|0|0|1|-1|0|9
+43a1|0|1|1|0|0|9
+53a1|1|-1|1|0|0|9
+61a1|1|0|0|-2|1|9
+389a1|0|1|1|-2|0|8
+5077a1|0|0|1|-7|6|8
